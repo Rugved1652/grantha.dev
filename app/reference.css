@@ -1,0 +1,477 @@
+.reference {
+  display: grid;
+  grid-template-columns: minmax(0, 1.07fr) minmax(360px, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+.manual,
+.guide {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.trail {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  min-height: 30px;
+  margin-bottom: 15px;
+}
+.trail > span,
+.trail > a:hover {
+  color: var(--accent-ink);
+}
+.trail > .copy {
+  margin-inline-start: auto;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+  color: var(--body);
+}
+.trail > .copy svg {
+  width: 13px;
+}
+h1 {
+  font-weight: 690;
+  font-size: clamp(32px, 2.7vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -1.55px;
+}
+.endpoint {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-block: 9px 9px;
+  padding-inline: 14px 11px;
+  border-radius: var(--round);
+  border: 1px solid var(--line);
+  background: var(--side);
+  margin: 20px 0 17px;
+  font-weight: 530;
+  font-size: 14px;
+}
+.endpoint .method {
+  font-size: 12px;
+  line-height: 23px;
+  padding-inline: 8px;
+  border-radius: 5px;
+}
+.endpoint .copy,
+.endpoint > svg {
+  margin-inline-start: auto;
+}
+.description,
+.prose {
+  color: var(--body);
+  line-height: 1.7;
+}
+.description > p + p {
+  margin-top: 10px;
+}
+.description :is(a, pre),
+.prose > a:not(.endpoint),
+.prose p a,
+.prose li a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lead {
+  font-size: 15px;
+}
+.manual > section {
+  margin-top: 33px;
+}
+.manual h2,
+.prose h2 {
+  font-weight: 635;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.56px;
+  color: var(--ink);
+}
+.manual > section > h2 {
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.notice {
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 530;
+}
+:is(.description p, .authInfo, .prose > p, .prose li) code {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink);
+  font: 485 0.88em/1.6 var(--mono);
+  padding: 1px 5px;
+}
+.authInfo {
+  padding-block: 12px;
+  color: var(--body);
+}
+.alternative {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.alternative::after {
+  content: '';
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+section > .description {
+  margin-top: 15px;
+}
+.authInfo strong,
+.pager a,
+.jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pager:empty {
+  display: none;
+}
+.pager a,
+.jump {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--accent-ink);
+}
+.pager a {
+  min-height: 68px;
+  gap: 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow-sm);
+}
+.pager small {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font: 450 12px/1.5 var(--font);
+}
+.pager [rel='next'] {
+  grid-column: 2;
+  justify-content: flex-end;
+  text-align: end;
+}
+.pager a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+@media (min-width: 801px) {
+  .reference {
+    grid-template-rows: 1fr auto;
+    min-height: calc(100dvh - var(--header) - 108px);
+  }
+  .reference > .pager {
+    grid-area: 2 / 1;
+  }
+  #playground {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+@media (max-width: 460px) {
+  .pager {
+    gap: 8px;
+  }
+  .pager a {
+    padding: 9px 10px;
+    gap: 7px;
+  }
+}
+.jump {
+  display: none;
+}
+.guide {
+  max-width: 770px;
+  margin: auto;
+}
+.guide .trail {
+  color: var(--accent-ink);
+}
+.guide .prose {
+  font-size: 16px;
+}
+.prose > :is(p, ul, ol, aside, div, figure, pre) {
+  margin-block: 18px;
+}
+.prose :is(ol, ul) {
+  padding-inline-start: 23px;
+}
+.prose li {
+  margin-block: 9px;
+}
+.prose h2 {
+  margin: 38px 0 14px;
+  font-size: 23px;
+}
+.prose h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.prose .note {
+  font-size: 14px;
+  border-radius: var(--round);
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.prose .note[data-variant='info'] {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+}
+.note[data-variant='info'] > [aria-hidden] {
+  color: var(--accent-ink);
+}
+.note > [aria-hidden] {
+  display: flex;
+  align-items: center;
+  min-height: 1.6em;
+}
+.prose :is(.note, .guideDetails, .guideTabs) p + p {
+  margin-top: 0.8em;
+}
+.guideDetails {
+  border: 1px solid var(--border);
+  border-radius: var(--round);
+  overflow-wrap: anywhere;
+  color: var(--body);
+  font-size: 0.92em;
+}
+.guideDetails > button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: start;
+  font-weight: 600;
+  padding: 14px 16px;
+  color: var(--ink);
+  border-radius: inherit;
+}
+.guideDetails > button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.guideDetails > button:hover {
+  color: var(--accent-ink);
+}
+.guideDetails > div {
+  padding: 0 16px 16px;
+}
+.guideTabs [role='tablist'] {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.guideTabs [role='tab'] {
+  padding-block: 12px;
+  margin-bottom: 0;
+}
+.guideTabs [role='tab']:focus-visible {
+  outline-offset: -3px;
+}
+.guideTabs [role='tabpanel']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--round);
+}
+.guideTabs [role='tabpanel'] > * + *,
+.guideDetails > div > * + * {
+  margin-top: 14px;
+}
+.prose .endpoint {
+  color: var(--ink);
+  min-height: 48px;
+}
+.prose a.endpoint:hover {
+  border-color: var(--accent);
+}
+.prose :is(figure, pre):not(.codeBlock) {
+  margin-inline: 0;
+  overflow-x: auto;
+}
+.prose pre:not(.codeBlock) {
+  padding: 18px;
+  border-radius: var(--round);
+  background: var(--soft);
+  font-size: 13px;
+}
+.guide .pager {
+  margin-top: 38px;
+}
+#playground,
+h2 {
+  scroll-margin-top: calc(var(--header) + 18px);
+}
+@media (max-width: 1230px) {
+  .reference {
+    gap: 26px;
+  }
+  .trail {
+    gap: 6px;
+  }
+}
+@media (max-width: 800px) {
+  .reference {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 620px;
+    margin: auto;
+  }
+  .jump {
+    display: inline-flex;
+    padding: 8px 0;
+    margin-top: 9px;
+  }
+  .manual > section {
+    margin-top: 24px;
+  }
+  .trail > .copy span {
+    display: none;
+  }
+  .guide .prose {
+    font-size: 15px;
+  }
+}
+
+.guideShell {
+  max-width: 1050px;
+  margin: auto;
+}
+.guideShell .guide {
+  width: 100%;
+}
+.toc {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .guideShell:has(.toc) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    align-items: start;
+    gap: clamp(40px, 6vw, 95px);
+  }
+  .toc {
+    display: block;
+    position: sticky;
+    top: calc(var(--header) + 42px);
+    max-height: 70vh;
+    overflow: auto;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .toc div {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    color: var(--ink);
+    font-weight: 560;
+    margin-bottom: 13px;
+  }
+  .toc a {
+    display: block;
+    padding-block: 6px 6px;
+    padding-inline: 14px 0;
+    border-inline-start: 1px solid var(--line);
+  }
+  .toc a:is([data-depth='3'], [data-depth='4'], [data-depth='5'], [data-depth='6']) {
+    padding-inline-start: 26px;
+  }
+  .toc a:hover,
+  .toc a[aria-current] {
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+}
+.prose :is(h3, h4, h5, h6) {
+  scroll-margin-top: calc(var(--header) + 18px);
+}
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--line);
+  text-align: start;
+  padding: 8px 12px;
+}
+.prose th {
+  background: var(--soft);
+  color: var(--ink);
+}
+.prose .shiki,
+.prose .shiki span {
+  color: var(--shiki-light);
+}
+.dark .prose .shiki,
+.dark .prose .shiki span {
+  color: var(--shiki-dark);
+}
+.prose .shiki code {
+  font: 400 13px/1.75 var(--mono);
+}
+
+.guideCode {
+  position: relative;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+}
+.guideCode > div {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-block: 5px 5px;
+  padding-inline: 16px 7px;
+  border-bottom: 1px solid var(--line);
+  font: 500 12px/22px var(--mono);
+  color: var(--body);
+}
+.guideCode > div > span {
+  margin-inline-end: auto;
+  overflow-wrap: anywhere;
+}
+.prose .guideCode pre:not(.codeBlock) {
+  background: var(--page);
+  padding: 15px 16px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.guideCode pre[data-wrap='true'] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.guideCode button {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  color: var(--body);
+}
+.guideCode button:hover {
+  background: var(--hover);
+}
+.guideCode [aria-pressed='true'] {
+  color: var(--accent-ink);
+}
+.guideCode .copy.copied {
+  color: var(--success);
+}

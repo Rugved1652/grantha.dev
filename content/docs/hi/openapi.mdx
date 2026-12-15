@@ -1,0 +1,44 @@
+---
+title: OpenAPI जोड़ें
+description: OpenAPI 3.0–3.2 या Swagger 2.0 फ़ाइल से API संदर्भ बनाएँ।
+---
+
+हर [API संस्करण](/guides/versions) के लिए एक OpenAPI दस्तावेज़ रखें। हर ऑपरेशन को एक अलग `operationId` दें। पहला टैग साइडबार का समूह तय करता है। `summary` पेज का शीर्षक बनता है और `description` में आप Markdown लिख सकते हैं।
+
+[OpenAPI एक्सप्लोरर](/specification) में दस्तावेज़ खोजें, स्थानीय संदर्भ देखें और JSON कॉपी करें। इंस्टॉल करने की कमांड, कोड और MCP टूल जोड़ने के लिए [SDK और MCP की गाइड](/guides/integrations) पढ़ें।
+
+## अपनी फ़ाइल जोड़ें
+
+एक फ़ाइल में पूरा दस्तावेज़ हो तो उसे `content/openapi.yaml`, `content/openapi.yml` या `content/openapi.json` में रखें। इनमें से एक ही फ़ाइल रखें। `--spec` से प्रोजेक्ट बनाते समय CLI यह काम अपने आप करता है।
+
+कई फ़ाइलों वाला दस्तावेज़ हो तो उसकी मुख्य फ़ाइल इम्पोर्ट करें। Grantha उसी फ़ोल्डर में मौजूद स्थानीय संदर्भ जोड़ देता है।
+
+```sh title="टर्मिनल"
+npm run import:spec -- ../api/openapi.yaml
+npm run check:spec
+npm run dev
+```
+
+पुरानी इम्पोर्ट की गई फ़ाइल बदलने के लिए ही `--force` चुनें। `GRANTHA_SPEC` में किसी स्थानीय फ़ाइल का पथ देने पर केवल वही दस्तावेज़ दिखेगा।
+
+<Note title="प्रकाशित करने से पहले">
+  [OpenAPI दस्तावेज़](/openapi.json) कोई भी पढ़ सकता है। उदाहरणों, सर्वर URL और एक्सटेंशन में निजी डेटा या असली कुंजियाँ न रखें।
+</Note>
+
+## छोटा उदाहरण
+
+```yaml title="content/openapi.yaml"
+openapi: 3.0.3
+info: { title: Status API, version: "1.0" }
+servers: [{ url: /api }]
+paths:
+  /ping:
+    get:
+      operationId: ping
+      summary: सेवा की स्थिति जाँचें
+      responses:
+        "200":
+          description: सेवा उपलब्ध है
+```
+
+लाइव अनुरोध के लिए `/api/ping` पर अपना सर्वर चलाएँ। अब [MDX गाइड में यह एंडपॉइंट जोड़ें](/guides/writing-mdx)।

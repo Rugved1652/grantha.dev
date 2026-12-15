@@ -1,0 +1,26 @@
+name: Suggest an improvement
+description: Share a use case for a new feature or documentation change.
+title: '[Idea] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search for an existing discussion first. This is a public issue. Please leave out secrets and private API data.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe who needs this and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How would you like Grantha to help?
+      description: A small example with fictional data is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: How do you handle it now?

@@ -1,0 +1,184 @@
+.interestDialog {
+  width: min(490px, calc(100% - 28px));
+  max-height: calc(100dvh - 32px);
+  border-radius: var(--plan-round);
+  overscroll-behavior: contain;
+}
+.interestBody {
+  padding: var(--plan-pad);
+}
+.interestHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: var(--accent-ink);
+}
+.interestHeading button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--body);
+  margin-right: -7px;
+}
+.interestHeading button:hover {
+  background: var(--soft);
+}
+.product .interestDialog h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin-bottom: 24px;
+}
+.interestForm {
+  display: grid;
+  gap: 18px;
+  font-size: 14px;
+}
+.interestField {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.interestField label {
+  font-weight: 585;
+}
+.interestField label span {
+  font-weight: 400;
+  color: var(--body);
+}
+.interestField :is(input:not([hidden]), textarea, .vayuSelect) {
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--round);
+  background: var(--page);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  font: 400 15px/1.5 var(--font);
+  padding: 11px 13px;
+}
+.interestField .vayuSelect {
+  text-overflow: ellipsis;
+  padding-right: 25px;
+}
+.interestField :is(input, textarea)::placeholder {
+  color: var(--muted);
+}
+.interestField :is(input, textarea, .vayuSelect):hover {
+  border-color: var(--muted);
+}
+.interestField :is(input, textarea, .vayuSelect):focus {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+.interestField [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.interestNotice,
+.interestField p,
+.interestForm [role='alert'] {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--body);
+}
+.interestNotice a,
+.privacyPage p a {
+  font-weight: 560;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.interestForm [role='alert'] {
+  color: var(--danger);
+}
+.interestSuccess {
+  padding: 12px 0;
+  line-height: 1.5;
+}
+.interestSuccess > svg {
+  color: var(--success);
+}
+.interestSuccess h3 {
+  margin: 9px 0 5px;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+.interestSuccess p {
+  color: var(--body);
+  font-size: 15px;
+}
+.interestSuccess button {
+  margin-top: 22px;
+}
+.feedbackPage {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(28px, 6vw, 92px);
+  align-items: start;
+  padding-block: var(--product-space);
+}
+.feedbackPage > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.feedbackPage .textAction {
+  margin-top: 18px;
+}
+.feedbackPage .textAction + .textAction {
+  margin-top: 4px;
+}
+.feedbackPanel {
+  padding: var(--plan-pad);
+  border: 1px solid var(--border);
+  border-radius: var(--plan-round);
+  background: var(--product-tint);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.privacyPage {
+  max-width: 720px;
+  padding-block: var(--product-space);
+}
+.product .privacyPage h1 {
+  margin: 0;
+}
+.product .privacyPage h2 {
+  font-size: clamp(25px, 2.2vw, 32px);
+  letter-spacing: -0.035em;
+  margin-top: 38px;
+}
+.privacyPage ul {
+  padding-left: 20px;
+}
+.privacyPage li::marker {
+  color: var(--accent-ink);
+}
+.privacyPage li + li {
+  margin-top: 12px;
+}
+.privacyPage .textAction {
+  margin-top: 16px;
+}
+@media (max-width: 800px) {
+  .feedbackPage {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 610px;
+    padding-block: 45px;
+  }
+  .feedbackPage h1 {
+    margin-left: 0;
+  }
+  .interestField :is(input:not([hidden]), textarea, .vayuSelect) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 390px) {
+  .feedbackPanel {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}

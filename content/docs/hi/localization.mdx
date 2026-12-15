@@ -1,0 +1,80 @@
+---
+title: भाषाएँ
+description: एक ही API को कई भाषाओं में समझाएँ और अनुवादों को अपने सोर्स में रखें।
+---
+
+साइडबार से भाषा चुनें। [हिन्दी](/hi/v2/reference/list-users) और [अंग्रेज़ी](/en/v2/reference/list-users) में एक ही ऑपरेशन खोलकर देखें। हर भाषा और संस्करण के लिए अलग लिंक, खोज और OpenAPI दस्तावेज़ मिलता है।
+
+## भाषा जोड़ें
+
+`grantha.config.ts` में `documentation` के अंदर `i18n` जोड़ें। [API संस्करण](/guides/versions) पहले से तय हैं तो उसी ऑब्जेक्ट में `versions` भी रखें।
+
+```ts title="grantha.config.ts"
+export const documentation: DocumentationConfig = {
+  i18n: {
+    defaultLocale: 'en',
+    fallbackLocale: 'en',
+    locales: ['en', 'hi', { code: 'ar', label: 'العربية', dir: 'rtl' }],
+  },
+}
+```
+
+भाषा के लिए `hi`, `fr` या `pt-BR` जैसे कोड इस्तेमाल करें। Grantha भाषा के आधार पर नाम और लिखने की दिशा चुनता है। `label` और `dir` से इन्हें बदल सकते हैं। कॉन्फ़िगरेशन बदलने के बाद डेव सर्वर फिर से शुरू करें।
+
+एक ही दस्तावेज़ होने पर हिन्दी का पता `/hi/latest/reference` है। कई संस्करण हों तो `/hi/v2/reference` जैसे लिंक इस्तेमाल करें। पुराने लिंक डिफ़ॉल्ट भाषा और संस्करण खोलते हैं।
+
+## गाइड का अनुवाद करें
+
+फ़ाइल का नाम वही रखें। शीर्षक, विवरण और सामग्री का अनुवाद करें।
+
+| सामग्री | फ़ाइल |
+| --- | --- |
+| सभी के लिए गाइड | `content/docs/setup.mdx` |
+| हिन्दी गाइड | `content/docs/hi/setup.mdx` |
+| v2 के लिए हिन्दी गाइड | `content/docs/v2/hi/setup.mdx` |
+| एंडपॉइंट के नोट | `content/docs/hi/operations/list-users.mdx` |
+| हिन्दी होमपेज | `content/home/hi.mdx` |
+
+Grantha पहले चुने हुए संस्करण का फ़ोल्डर देखता है। फिर साझा फ़ोल्डर में खोजता है। हर फ़ोल्डर में पहले चुनी हुई भाषा, फिर `fallbackLocale` और अंत में साझा फ़ाइल देखी जाती है। आंतरिक लिंक जैसे `/guides/setup` में सक्रिय भाषा और संस्करण अपने आप जुड़ते हैं।
+
+## बटन और मेनू बदलें
+
+`content/i18n/hi.json` में अंग्रेज़ी शब्द और उनके अनुवाद हैं। नई भाषा के लिए इस फ़ाइल की कॉपी बनाएँ। `{version}` जैसे प्लेसहोल्डर बनाए रखें।
+
+```json title="content/i18n/hi.json"
+{
+  "Guides": "गाइड",
+  "Copy cURL": "cURL कॉपी करें",
+  "Switch to {version}": "{version} पर जाएँ"
+}
+```
+
+## OpenAPI के विवरण बदलें
+
+टैग का नाम और `operationId` कुंजी के रूप में इस्तेमाल करें। अनुरोध के मान, URL और फ़ील्ड के नाम वही रखें।
+
+```yaml title="content/translations/hi.yaml"
+tags:
+  Users: उपयोगकर्ता
+operations:
+  listUsers:
+    summary: उपयोगकर्ताओं की सूची
+    description: एक पेज के उपयोगकर्ता देखें।
+```
+
+किसी एक संस्करण में विवरण बदलने के लिए `content/translations/v2/hi.yaml` लिखें। [OpenAPI दस्तावेज़](/openapi.json) में नतीजा देखें।
+
+## पैरामीटर का अनुवाद करें
+
+`.overlay.yaml` फ़ाइल में किसी खास पैरामीटर या स्कीमा का विवरण बदलें।
+
+```yaml title="content/translations/v2/hi.overlay.yaml"
+overlay: 1.1.0
+info: { title: Hindi labels, version: "1" }
+actions:
+  - target: "$.paths['/v2/users'].get.parameters[0]"
+    update:
+      description: एक पेज पर दिखने वाले उपयोगकर्ताओं की संख्या।
+```
+
+Grantha में Overlay 1.0 और 1.1 के टेक्स्ट अपडेट का सीमित समर्थन है। केवल `summary`, `description`, `title` और `x-displayName` बदल सकते हैं। लक्ष्य में नाम, इंडेक्स या वाइल्डकार्ड दें। हटाना, कॉपी करना, फ़िल्टर और स्क्रिप्ट उपलब्ध नहीं हैं। अनुवाद के बाद `npm run check:spec` चलाएँ।

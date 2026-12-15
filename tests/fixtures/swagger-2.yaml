@@ -1,0 +1,51 @@
+swagger: '2.0'
+info: {title: Books, version: '1.0'}
+basePath: /api
+host: library.example.test
+schemes: [https]
+produces: [application/json]
+securityDefinitions:
+  key: {type: apiKey, name: X-API-Key, in: header}
+security:
+  - key: []
+paths:
+  /books/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        type: integer
+    put:
+      operationId: updateBook
+      consumes: [application/json]
+      parameters:
+        - name: fields
+          in: query
+          type: array
+          items: {type: string}
+          collectionFormat: pipes
+        - name: book
+          in: body
+          required: true
+          schema: {$ref: '#/definitions/Book'}
+      responses:
+        '200':
+          description: Updated book
+          headers:
+            ETag: {type: string}
+          schema: {$ref: '#/definitions/Book'}
+          examples:
+            application/json: {title: Dune}
+  /cover:
+    post:
+      operationId: uploadCover
+      consumes: [multipart/form-data]
+      parameters:
+        - {name: cover, type: file, in: formData, required: true}
+      responses:
+        '204': {description: Uploaded}
+definitions:
+  Book:
+    type: object
+    properties:
+      title: {type: string, example: Dune}

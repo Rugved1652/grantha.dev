@@ -1,0 +1,54 @@
+{
+  "name": "create-grantha",
+  "version": "0.1.0",
+  "description": "Create a Grantha.dev site powered by Vayu UI, with MDX guides, OpenAPI reference pages and a live Next.js playground.",
+  "homepage": "https://grantha.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rugved1652/grantha.dev.git",
+    "directory": "packages/create-grantha"
+  },
+  "bugs": {
+    "url": "https://github.com/Rugved1652/grantha.dev/issues"
+  },
+  "author": "emerald tech labs",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-grantha": "bin/create-grantha.mjs"
+  },
+  "files": [
+    "bin/create-grantha.mjs",
+    "bin/starter.json"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "grantha",
+    "vayu-ui",
+    "openapi",
+    "mdx",
+    "api-documentation",
+    "websockets",
+    "webhooks",
+    "mcp",
+    "nextjs",
+    "create-app"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "prepack": "npm --prefix ../.. run build:cli"
+  },
+  "dependencies": {
+    "@apidevtools/json-schema-ref-parser": "^16.1.1",
+    "@seriousme/openapi-schema-validator": "^2.12.0",
+    "ajv": "^8.20.0",
+    "ajv-draft-04": "^1.0.0",
+    "ajv-formats": "^2.1.1",
+    "yaml": "^2.9.1"
+  }
+}

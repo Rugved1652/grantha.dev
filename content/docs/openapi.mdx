@@ -1,0 +1,71 @@
+---
+title: Connect OpenAPI
+description: Import OpenAPI 3.0–3.2 or Swagger 2.0 and connect a live endpoint.
+---
+
+Grantha.dev reads one OpenAPI document per [API version](/guides/versions). Give each operation a unique `operationId` to keep its link stable. The first tag determines the sidebar group. Summaries become page titles, and descriptions support Markdown.
+
+Open the [OpenAPI explorer](/specification) to search the published document, follow local references and copy a JSON definition. The [SDKs and MCP guide](/guides/integrations) explains how to add install commands, language examples and MCP tools.
+
+## Use your existing spec
+
+For a self-contained spec, add **one** of `content/openapi.yaml`, `content/openapi.yml` or `content/openapi.json`. Restart the development server when you switch sources. If you used `--spec`, the CLI has already written `content/openapi.json`.
+
+For a split document, import the entry file instead. This bundles referenced JSON and YAML files under the source directory. Remote references are disabled.
+
+```sh title="Terminal"
+npm run import:spec -- ../api/openapi.yaml
+npm run check:spec
+```
+
+Use `--force` on the import command only to replace an earlier import. You can also set `GRANTHA_SPEC` to a local, self-contained file path. This takes priority over files in `content/`.
+
+<Note>
+  Grantha.dev publishes the selected document at [`/openapi.json`](/openapi.json). Check examples, descriptions, server URLs and vendor extensions for sensitive data before deployment.
+</Note>
+
+## Try a small API
+
+To try the complete flow without a backend, start with the default starter. Save this file as `content/openapi.yaml`.
+
+```yaml title="content/openapi.yaml"
+openapi: 3.1.0
+info: { title: Status API, version: "1.0" }
+servers: [{ url: /api }]
+paths:
+  /ping:
+    get:
+      operationId: ping
+      summary: Check service health
+      responses:
+        "200":
+          description: Service is online
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean, example: true }
+```
+
+Selecting your own document turns off the sample sandbox. For this example, create `app/api/ping/route.ts` to serve the request from Next.js.
+
+```ts title="app/api/ping/route.ts"
+export const GET = () => Response.json({ ok: true });
+```
+
+Restart Next.js and open [the ping page](http://localhost:3000/reference/ping). **Send request** calls `/api/ping`. The status should be `200 OK`.
+
+```sh title="Terminal"
+npm run check:spec
+npm run dev
+```
+
+## Connect a remote API
+
+Set `servers` to your public API or test environment. Requests go directly from the browser to the selected server. Configure CORS on the API for your docs origin, methods and headers. A relative server URL uses the documentation origin.
+
+Add `example` or named `examples` for requests and responses. Define `components.securitySchemes` and apply `security` to the relevant operations to enable the auth form. Try [the webhook example](/reference/list-webhooks) with the public test value `grantha_demo`.
+
+The next guide shows how to [embed an operation in MDX](/guides/writing-mdx).

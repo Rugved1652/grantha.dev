@@ -1,0 +1,92 @@
+---
+title: Customize the site
+description: Edit your homepage, navigation and colors.
+---
+
+In your generated project, edit `content/home/index.mdx` to change the homepage. Run `npm run dev` and open the local URL printed in your terminal to preview your changes. You can reorder sections, write Markdown and embed playgrounds.
+
+## Build your homepage
+
+```mdx title="content/home/index.mdx"
+---
+title: Developer hub
+description: Learn the API and try a request.
+---
+
+<Hero
+  title="Build your integration"
+  description="Set up access and test your first call."
+  primary="Read the guides"
+  secondary="Try a request"
+/>
+
+<GuideLinks title="Tutorials" limit={3} />
+
+<Resources title="API reference" />
+```
+
+By default, `Hero` uses your OpenAPI title and description. Its buttons open the first guide and the first operation. Use `primaryHref` and `secondaryHref` for custom destinations. Pass `illustration={false}` to hide the illustration.
+
+`GuideLinks` lists your MDX guides. `Resources` groups operations by tag and links to the [filterable endpoint index](/reference).
+
+## Edit the navigation
+
+Change `navigation.docs` in `grantha.config.ts` to rename, reorder or add links in the docs header and mobile menu.
+
+```ts title="grantha.config.ts"
+export const navigation = {
+  docs: [
+    { label: 'Guides', href: '/guides' },
+    { label: 'API Reference', href: '/reference' },
+    { label: 'SDKs', href: '/sdks' },
+    { label: 'Support', href: 'https://example.com/support' },
+  ],
+}
+```
+
+Links to guides and built-in pages follow the reader's locale and version. Grantha hides `/sdks`, `/websockets` and `/mcp` when that edition has no matching resource. Use a specific guide path such as `/guides/setup` to pin an article. Add a translation for your label in `content/i18n/hi.json`.
+
+## Edit the playground overview
+
+Open `content/reference/index.mdx` to change the page title, introduction and examples above the endpoint list. Keep `<ApiIntro />` to display `info.description`. Use `<QuickTry />` to show the built-in sandbox or `<Playground id="ping" />` to embed an operation from your own API. Replace `ping` with the matching `operationId`.
+
+The [version folder rules](/guides/versions) work here too. For a Hindi v2 introduction, create `content/reference/v2/hi/index.mdx`.
+
+## Add your branding
+
+- Set `brand` in `grantha.config.ts` to override the name derived from `info.title`.
+- Replace `app/icon.svg` to change the navbar mark and browser icon.
+- Edit `--accent`, `--accent-ink` and `--action` in `app/globals.css`. Review the colors in both themes.
+- Edit the Tailwind mappings in `app/vayu.css` to theme the shared components. The component source lives in `ui/components/`.
+- Edit `ui/components/Stack.tsx` to change the starter illustration.
+
+## Choose sidebar icons
+
+Grantha matches the guide slug or title and the OpenAPI tag name to a small set of Lucide icons. For example, `introduction` uses `BookOpen` and the `Users` tag uses `Users`. A translated guide can inherit the same icon. Unknown guides use a file icon and unknown API groups use a box.
+
+Set an explicit icon in the guide frontmatter to override the default.
+
+```mdx title="content/docs/setup.mdx"
+---
+title: First connection
+icon: Rocket
+---
+
+Choose a server to start.
+```
+
+Add `x-icon` to a top-level OpenAPI tag to customize an API group.
+
+```yaml title="OpenAPI tags"
+tags:
+  - name: Billing
+    x-icon: Layers
+```
+
+The starter registers `BookOpen`, `Rocket`, `Braces`, `FilePenLine`, `Palette`, `PanelsTopLeft`, `CloudUpload`, `KeyRound`, `Layers`, `Users`, `Boxes`, `Folder`, `Webhook`, `Activity`, `FileText`, `CircleAlert`, `Languages`, `GitBranch` and `History`. Import another Lucide icon and add it to the `icons` map in `ui/components/TopicIcon.tsx` to extend the list.
+
+To tailor your homepage to a release or language, see [API versions](/guides/versions) and [Languages](/guides/localization).
+
+## Review before publishing
+
+Look at the site on a narrow screen, search for a guide, open a request example and check the contents of the public OpenAPI download. The [deployment guide](/guides/deployment) explains how to control live requests.

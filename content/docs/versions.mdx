@@ -1,0 +1,90 @@
+---
+title: API versions
+description: Publish multiple API versions and keep older guides and examples available.
+icon: GitBranch
+---
+
+Use the version menu above the sidebar to switch between the stable sandbox and the v2 preview. Open [List users](/reference/list-users), switch versions and compare the request path and response fields. In v2, `total` counts matches across pages.
+
+## Version guides by folder
+
+One API can have several editions of its guides. With a single `content/openapi.yaml` or imported `content/openapi.json`, add `content/docs/v1/` and `content/docs/v2/` and restart the server. Both editions use the same API. Grantha discovers numbered folders and opens the highest version by default.
+
+```text title="content/"
+docs/
+  welcome.mdx
+  v1/welcome.mdx
+  v2/welcome.mdx
+  v2/hi/welcome.mdx
+  v2/operations/list-users.mdx
+reference/
+  index.mdx
+  v2/index.mdx
+```
+
+Shared files apply to every edition. A file with the same path in a version folder replaces it for that release. After [enabling Hindi](/guides/localization), `v2/hi/welcome.mdx` appears at `/hi/v2/guides/welcome`. Use `content/reference/` for the introduction to the playground and `content/home/` for the homepage.
+
+Try switching versions in the [event guide](/guides/events). The demo keeps these files in `examples/docs/`. Write your own in `content/docs/`. When using multiple OpenAPI files, folder names must match those version IDs. To name a version `beta` or pin the default, set `documentation.versions` as shown below.
+
+## Add two versions
+
+Keep a complete OpenAPI document for each release. Drop `v1.yaml` and `v2.yaml` in `content/openapi/`. Grantha also accepts `.yml` and `.json`. The filename before the extension is the version ID used in links.
+
+If you started with `--spec`, move `content/openapi.json` to `content/openapi/v1.json` first. For a split spec, import the entry file so Grantha bundles its local references.
+
+```sh title="From a new starter"
+npm run import:spec -- ../api/v1/openapi.yaml --version v1
+npm run import:spec -- ../api/v2/openapi.yaml --version v2
+npm run check:spec
+npm run dev
+```
+
+Use a unique ID for each version. With automatic discovery, the highest filename in numeric sort order is the default, so `v10` comes before `v2`. Keep one file per ID. Remove `GRANTHA_SPEC` when you want to publish several versions.
+
+## Choose the default release
+
+For a predictable release order, edit the exported `documentation` object in `grantha.config.ts`. Include every version you want to publish. The first example marks v1 as deprecated and offers readers a link to v2.
+
+```ts title="grantha.config.ts"
+export const documentation: DocumentationConfig = {
+  versions: {
+    default: 'v2',
+    items: [
+      { id: 'v2', label: 'v2.0', latest: true },
+      { id: 'v1', label: 'v1.8', deprecated: true },
+    ],
+  },
+}
+```
+
+- Use `preview: true` for a release under development. Use `latest: true` on one stable release.
+- Set `spec: 'specs/payments.yaml'` on an item to use a different local file.
+- Keep `info.version` in each spec accurate. The label controls the menu. The spec's `servers` and `paths` control where the playground sends requests.
+- Keep the same `operationId` across versions when an endpoint moves. If it is missing in the selected version, readers land on that version's API reference.
+
+Restart the development server after changing versions. Existing links such as `/reference` use the default language and release. For a pinned link, use `/en/v1/reference` or `/en/v2/reference`. Each has its own `openapi.json` and `search.json`.
+
+<Note title="Changing versions">
+  Switching versions or languages opens a fresh playground. In-memory keys, draft requests and results stay out of the new page.
+</Note>
+
+## Publish a migration guide
+
+Shared guides belong in `content/docs/`. Put release-specific instructions in `content/docs/v2/` using the same slug. Keep the most precise information in the version folder, including any [translations](/guides/localization).
+
+```mdx title="content/docs/v2/changelog.mdx"
+---
+title: Moving to v2
+icon: History
+---
+
+The list response includes `total` across all pages.
+
+<Endpoint id="listUsers" />
+```
+
+Add `content/docs/v2/operations/list-users.mdx` to show the change directly on the operation. Use operation IDs that exist in that release. Compare the [v1 response](/en/v1/reference/list-users) with the [v2 response](/en/v2/reference/list-users) or read the [v2 changelog](/en/v2/guides/changelog).
+
+## Verify a release
+
+Run `npm run verify`. Check versioned guides, spec downloads, authentication and cURL against the intended server. The [deployment guide](/guides/deployment) covers both Next.js hosting and static exports.

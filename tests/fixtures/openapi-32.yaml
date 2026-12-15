@@ -1,0 +1,84 @@
+openapi: 3.2.1
+$self: https://example.test/catalog/openapi.yaml
+info:
+  title: Catalog API
+  version: '2026-11-01'
+  summary: Search available titles.
+  license: {name: MIT, identifier: MIT}
+externalDocs: {url: https://example.test/help, description: Library help}
+servers:
+  - url: https://api.example.test
+    name: Main catalog
+tags:
+  - name: titles
+    summary: Book titles
+    externalDocs: {url: https://example.test/catalog}
+paths:
+  /books:
+    query:
+      tags: [titles]
+      operationId: searchBooks
+      summary: Search books
+      externalDocs: {url: https://example.test/query, description: Query syntax}
+      parameters:
+        - name: filters
+          in: querystring
+          content:
+            application/x-www-form-urlencoded:
+              schema:
+                type: object
+                properties:
+                  author: {type: string}
+              examples:
+                names:
+                  dataValue: {author: Jane Doe}
+                  serializedValue: author=Jane+Doe
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: {type: string, minLength: 3}
+            examples:
+              exact:
+                summary: Exact title
+                dataValue: {title: Dune}
+                serializedValue: '{"title":"Dune"}'
+              online:
+                summary: More examples
+                externalValue: https://example.test/examples.json
+      responses:
+        '200':
+          description: Matching books
+          headers:
+            X-Count: {description: Result count, schema: {type: integer}}
+          content:
+            application/x-ndjson:
+              $ref: '#/components/mediaTypes/BookStream'
+          links:
+            report: {operationId: reportBooks, description: Export this result}
+    additionalOperations:
+      REPORT:
+        operationId: reportBooks
+        responses:
+          '200': {description: Report generated}
+webhooks:
+  bookChanged:
+    post:
+      operationId: onChange
+      requestBody:
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Book'}
+      responses:
+        '204': {description: Event acknowledged}
+components:
+  schemas:
+    Book:
+      type: object
+      properties:
+        title: {type: string, example: Dune, externalDocs: {url: https://example.test/book}}
+  mediaTypes:
+    BookStream:
+      itemSchema: {$ref: '#/components/schemas/Book'}

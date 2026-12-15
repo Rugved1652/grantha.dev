@@ -1,0 +1,94 @@
+openapi: 3.0.3
+info:
+  title: Library API
+  version: 2.0.0
+  description: Find a book by ISBN.
+servers:
+  - url: https://{region}.example.test/api/
+    description: Catalog
+    variables:
+      region: {default: us, enum: [us, eu]}
+  - url: /test
+    description: Test
+security:
+  - token: []
+  - publicKey: []
+paths:
+  /books/{isbn}:
+    parameters:
+      - name: isbn
+        in: path
+        schema: {type: string, example: '9780123456789'}
+        required: true
+      - name: edition
+        in: query
+        schema: {type: integer, default: 1}
+    get:
+      tags: [Books]
+      summary: Retrieve a book
+      operationId: findBook
+      parameters:
+        - name: edition
+          in: query
+          schema: {type: integer, default: 2}
+        - name: include
+          in: query
+          schema: {type: array, items: {type: string}}
+        - name: X-Language
+          in: header
+          schema: {type: string, default: en}
+      responses:
+        '200':
+          description: The selected title.
+          content:
+            application/json:
+              schema:
+                $ref: './book.yaml'
+            text/plain:
+              schema: {type: string}
+              example: The Glass City
+        '404':
+          description: Book not found.
+          content:
+            application/problem+json:
+              examples:
+                missing:
+                  value: {title: Book not found.}
+                archived:
+                  summary: Out of print
+                  value: {title: This title is out of print.}
+    put:
+      summary: Update metadata
+      operationId: find-book
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: './book.yaml'}
+          text/plain:
+            schema: {type: string}
+            example: A new title
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                title: {type: string}
+                cover: {type: string, format: binary}
+            examples:
+              first:
+                value: {title: The Glass City}
+              second:
+                summary: Second edition
+                value: {title: The Glass City II}
+      responses:
+        '204': {description: Updated.}
+components:
+  securitySchemes:
+    token:
+      type: http
+      scheme: bearer
+    publicKey:
+      type: apiKey
+      name: key
+      in: query

@@ -1,0 +1,22 @@
+// text.tsx
+// UI: presentational text wrapper
+
+'use client';
+
+import { clsx } from 'clsx';
+import { forwardRef } from 'react';
+import type { TextProps } from './types';
+
+const Text = forwardRef<HTMLSpanElement, TextProps>(
+  ({ children, className, wrap, ...props }, ref) => {
+    return (
+      <span ref={ref} className={clsx(!wrap && 'truncate', className)} {...props}>
+        {children}
+      </span>
+    );
+  }
+);
+
+Text.displayName = 'Button.Text';
+
+export default Text;

@@ -1,0 +1,43 @@
+name: Report a bug
+description: Share a small example that reproduces a problem in Grantha.
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is public. Use fictional data. Remove credentials, cookies, customer data and private URLs from code, logs and screenshots. For a security issue, follow SECURITY.md instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did you see the problem?
+      options:
+        - create-grantha or project setup
+        - OpenAPI reference
+        - Playground or snippets
+        - MDX or search
+        - Vayu UI or navigation
+        - Build or static export
+        - Grantha.dev website
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a new project if possible. Include a short, sanitized MDX or OpenAPI example.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Environment
+      description: Include the CLI or commit version, Node.js version, operating system and browser.
+    validations:
+      required: true

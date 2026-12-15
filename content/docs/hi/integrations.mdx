@@ -1,0 +1,128 @@
+---
+title: SDK, इवेंट और MCP
+description: क्लाइंट सेटअप, कोड के उदाहरण और MCP सर्वर की जानकारी अपने OpenAPI दस्तावेज़ में जोड़ें।
+icon: Plug
+---
+
+[API संदर्भ](/reference) से **OpenAPI एक्सप्लोरर** खोलें। दोनों संस्करणों में [SDK](/sdks), [WebSockets](/websockets), [MCP](/mcp) और [वेबहुक रिसीवर](/reference/test-webhook) मिलते हैं। इन्हें साथ आज़माने के लिए [इवेंट गाइड](/guides/events) पढ़ें। Grantha ये पेज आपकी फ़ाइल से बनाता है। अलग से Next.js पेज बनाने की ज़रूरत नहीं है।
+
+## पहले से मौजूद गाइड का लिंक दें
+
+OpenAPI 3.0, 3.1 और 3.2 में [`externalDocs`](https://spec.openapis.org/oas/v3.2.1.html#external-documentation-object) दिया गया है। इसे दस्तावेज़, टैग, ऑपरेशन या स्कीमा में रख सकते हैं।
+
+```yaml title="openapi.yaml"
+externalDocs:
+  description: क्लाइंट गाइड
+  url: https://docs.example.com/clients
+```
+
+SDK इंस्टॉल करने या MCP टूल बताने के लिए OpenAPI में मानक फ़ील्ड नहीं हैं। इसके लिए Grantha के ओपन सोर्स स्टार्टर में ये वैकल्पिक एक्सटेंशन उपलब्ध हैं।
+
+## SDK का सेटअप
+
+`x-sdks` Grantha का एक्सटेंशन है। इसे फ़ाइल के सबसे ऊपरी स्तर पर जोड़ें। हर क्लाइंट का `name` दें। ज़रूरत के हिसाब से `language`, `version`, `package`, `description`, `install`, `usage`, `documentation` और `repository` जोड़ें।
+
+```yaml title="openapi.yaml"
+x-sdks:
+  - name: openapi-fetch
+    language: TypeScript
+    description: पहले OpenAPI दस्तावेज़ को openapi.json में सेव करें।
+    install: |-
+      npm install openapi-fetch
+      npm install --save-dev openapi-typescript typescript
+      npx openapi-typescript ./openapi.json -o ./schema.d.ts
+    usage: |-
+      import createClient from 'openapi-fetch';
+      import type { paths } from './schema';
+
+      const client = createClient<paths>({ baseUrl: '/sandbox' });
+    documentation: https://openapi-ts.dev/openapi-fetch/
+```
+
+यह उदाहरण ब्राउज़र और सैंडबॉक्स को एक ही साइट पर चलाता है। दूसरी साइट पर [openapi-fetch](https://openapi-ts.dev/openapi-fetch/) इस्तेमाल करते समय `baseUrl` में अपने API सर्वर का पता दें।
+
+## ऑपरेशन में कोड जोड़ें
+
+ऑपरेशन में [`x-codeSamples`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-code-samples) या पुराना नाम `x-code-samples` इस्तेमाल करें। हर उदाहरण की भाषा और कोड दें।
+
+```yaml title="paths → /v1/users → get"
+x-codeSamples:
+  - lang: TypeScript
+    label: दो उपयोगकर्ता देखें
+    source: |-
+      const { data } = await client.GET('/v1/users', {
+        params: { query: { limit: 2 } },
+      });
+      console.log(data);
+```
+
+क्लाइंट या कोड का उदाहरण मिलने पर `/sdks` पेज बनता है। प्लेग्राउंड के **कोड** टैब में अपना उदाहरण या मौजूदा अनुरोध चुनें। अनुरोध बदलने पर अपने आप बने cURL, JavaScript और Python स्निपेट बदलते हैं। आपके लिखे उदाहरण वैसे ही रहते हैं।
+
+## MCP सर्वर की जानकारी
+
+[Model Context Protocol](https://modelcontextprotocol.io/specification/latest) में सर्वर, टूल, संसाधन और प्रॉम्प्ट की अलग परिभाषाएँ हैं। Grantha प्रयोग के तौर पर उपलब्ध [`x-mcp` फ़ॉर्मैट](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-mcp) को पढ़कर `/mcp` बनाता है। नीचे सर्वर का पता सिर्फ़ उदाहरण है।
+
+```yaml title="openapi.yaml"
+x-mcp:
+  protocolVersion: '2025-06-18'
+  servers:
+    - url: /sandbox/v1/mcp
+  capabilities:
+    tools: {}
+    resources: {}
+    prompts: {}
+  tools:
+    - name: getUser
+      description: आईडी से किसी सदस्य की प्रोफ़ाइल देखें।
+      inputSchema:
+        type: object
+        properties:
+          user_id: { type: string }
+        required: [user_id]
+      outputSchema: { $ref: '#/components/schemas/User' }
+  resources:
+    - name: directory
+      uri: workspace://users
+      description: कार्यक्षेत्र के सदस्य।
+      mimeType: application/json
+  prompts:
+    - name: summarize-profile
+      description: प्रोफ़ाइल का सारांश बनाएँ।
+      arguments:
+        - { name: user_id, required: true }
+```
+
+अपने सर्वर का प्रोटोकॉल संस्करण और अपने दस्तावेज़ के स्कीमा का संदर्भ दें। टूल का नाम किसी `operationId` से मिलने पर Grantha एंडपॉइंट का लिंक दिखाता है। लिंक छिपाने के लिए ऑपरेशन या पाथ में `x-mcp: { docs: { hide: true } }` जोड़ें। इससे सार्वजनिक दस्तावेज़ में मौजूद डेटा नहीं हटता।
+
+[MCP प्लेग्राउंड](/mcp) में **अनुरोध चलाएँ** चुनें या सर्वर का URL अपने MCP क्लाइंट में डालें।
+
+<Note>
+  लाइव MCP अनुरोध सिर्फ़ डेमो में चलते हैं। इम्पोर्ट की हुई फ़ाइल के MCP सर्वर का विवरण दिखता है, उससे कनेक्शन नहीं बनता। इंस्टॉल करने की कमांड और SDK का कोड पाठक खुद चलाते हैं। [openapi.json](/openapi.json) में उदाहरण और एक्सटेंशन सार्वजनिक हैं। असली कुंजियाँ कभी न डालें।
+</Note>
+
+## वेबहुक जोड़ें
+
+OpenAPI 3.1 या बाद के संस्करण में सबसे ऊपर `webhooks` में बताएं कि रिसीवर को कौन सा अनुरोध मिलेगा और उसका जवाब क्या होना चाहिए। प्लेग्राउंड से अनुरोध भेजने के लिए `paths` में रिसीवर का ऑपरेशन रखें। [डेमो रिसीवर](/reference/test-webhook) इवेंट जाँचकर रसीद देता है और किसी दूसरी सेवा को डेटा नहीं भेजता।
+
+## WebSocket चैनल जोड़ें
+
+`x-websockets` Grantha का एक्सटेंशन है। हर चैनल के लिए एक अलग `name` और `url` दें। `messages` में भेजे जाने वाले JSON संदेश और `incoming` में मिलने वाले संदेश का उदाहरण लिखें।
+
+```yaml title="openapi.yaml"
+x-websockets:
+  - name: workspace
+    title: वर्कस्पेस के इवेंट
+    url: /sandbox/v1/socket
+    messages:
+      - title: सदस्यता लें
+        example: {type: subscribe, topic: user.created}
+      - title: पिंग
+        example: {type: ping}
+    incoming: {type: user.created, user_id: usr_01HQ8X}
+```
+
+`npm run dev` या `npm run start` से डेमो सर्वर चलाएँ। [WebSockets](/websockets) में **कनेक्ट करें** चुनें। अपनी API जोड़ते समय अपने सर्वर का पाथ या पूरा `wss://` URL दें।
+
+## बदलाव जाँचें
+
+`npm run check:spec` और `npm run dev` चलाएँ। हर [संस्करण](/guides/versions) में लिंक और कोड जाँचें। विवरण अनुवाद करने के लिए [ओवरले](/guides/localization) में `$['x-sdks'][0]` या `$['x-mcp'].tools[0]` चुनें। अगर चुने गए संस्करण में पेज नहीं है तो API संदर्भ खुलेगा।

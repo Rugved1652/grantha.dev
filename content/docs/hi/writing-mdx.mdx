@@ -1,0 +1,72 @@
+---
+title: MDX गाइड लिखें
+description: अपने लेख में एंडपॉइंट, उदाहरण और प्लेग्राउंड जोड़ें।
+---
+
+`content/docs/` में एक `.mdx` फ़ाइल बनाएँ। उसका नाम पेज का पथ तय करता है। `title` ज़रूरी है। शीर्षक बदलने पर भी उसी फ़ाइल का लिंक काम करेगा।
+
+## पहला लेख जोड़ें
+
+[OpenAPI के उदाहरण](/guides/openapi) में दिए गए `ping` ऑपरेशन के लिए यह गाइड लिखें।
+
+```mdx title="content/docs/status.mdx"
+---
+title: सेवा की स्थिति
+description: जाँचें कि सेवा चालू है।
+icon: Activity
+---
+
+## कनेक्शन जाँचें
+
+<Endpoint id="ping" />
+
+<Playground id="ping" />
+```
+
+`Endpoint` संदर्भ का लिंक और `Playground` अनुरोध भेजने का फ़ॉर्म दिखाता है। बिना `id` के पहला ऑपरेशन खुलेगा। `ApiIntro` से आप OpenAPI का विवरण दिखा सकते हैं।
+
+## इंटरैक्टिव उदाहरण जोड़ें
+
+ये ब्लॉक बिना इम्पोर्ट किए चलते हैं। डेमो को `npm run dev` से चलाएँ और दो उपयोगकर्ताओं की सूची माँगें।
+
+<Tabs label="अनुरोध की भाषा">
+  <Tab title="cURL">
+    ```sh title="टर्मिनल"
+    curl 'http://localhost:3000/sandbox/v1/users?limit=2'
+    ```
+  </Tab>
+  <Tab title="JavaScript">
+    ```js title="ब्राउज़र कंसोल"
+    const response = await fetch('/sandbox/v1/users?limit=2')
+    const users = await response.json()
+    console.log(users)
+    ```
+  </Tab>
+</Tabs>
+
+नई सुविधा पर <Badge variant="muted">बीटा</Badge> का लेबल लगा सकते हैं।
+
+<Details title="अनुरोध की सीमा पार हो जाए तो क्या करें?">
+  `429 Too Many Requests` आने पर `Retry-After` हेडर में दिए गए समय तक रुकें।
+</Details>
+
+<Note type="warning" title="टेस्ट टोकन का इस्तेमाल करें">उदाहरणों में निजी कुंजी न डालें।</Note>
+
+```mdx title="MDX ब्लॉक"
+<Tabs label="क्लाइंट">
+  <Tab title="cURL">टर्मिनल में अनुरोध भेजें।</Tab>
+  <Tab title="JavaScript">ब्राउज़र में fetch का इस्तेमाल करें।</Tab>
+</Tabs>
+
+<Badge variant="muted">बीटा</Badge>
+
+<Details title="फिर कब भेजूँ?">Retry-After हेडर देखें।</Details>
+```
+
+## एंडपॉइंट के साथ नोट जोड़ें
+
+`content/docs/operations/ping.mdx` में अतिरिक्त निर्देश लिखें। ये सीधे उस ऑपरेशन के पेज पर दिखेंगे। फ़ाइल का नाम संदर्भ के URL से लें।
+
+## साइडबार में क्रम बदलें
+
+`grantha.config.ts` में `site.guideOrder` की सूची बदलें। उपफ़ोल्डर भी इस्तेमाल कर सकते हैं। [दूसरी भाषा में गाइड लिखें](/guides/localization)।

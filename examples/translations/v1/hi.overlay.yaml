@@ -1,0 +1,107 @@
+overlay: 1.0.0
+info:
+  title: Hindi descriptions for v1
+  version: 1.0.0
+actions:
+  - target: $.paths['/v1/users'].get.externalDocs
+    update: {description: पेजिनेशन गाइड}
+  - target: $.paths['/v1/webhooks/test'].post.externalDocs
+    update: {description: इवेंट गाइड}
+  - target: $.paths['/v1/webhooks/test'].post.responses['400']
+    update: {description: id और user_id के साथ user.created प्रकार का इवेंट भेजें।}
+  - target: $.paths['/v1/users'].get.parameters[0]
+    update:
+      description: एक पेज पर दिखने वाले उपयोगकर्ताओं की संख्या। 1 से 100 के बीच कोई संख्या चुनें।
+  - target: $.paths['/v1/users'].get.parameters[1]
+    update:
+      description: अगला पेज पाने के लिए पिछले जवाब का `next_cursor` यहाँ डालें।
+  - target: $.paths['/v1/users'].get.parameters[2]
+    update:
+      description: खाते की स्थिति के अनुसार उपयोगकर्ताओं को फ़िल्टर करें।
+  - target: $.paths['/v1/users'].get.responses['200']
+    update:
+      description: उपयोगकर्ताओं की एक पेज की सूची।
+  - target: $.paths['/v1/users'].get.responses['200'].content['application/json'].schema.properties.next_cursor
+    update:
+      description: अगले पेज का कर्सर। आखिरी पेज पर इसका मान `null` होता है।
+  - target: $.paths['/v1/users'].get.responses['200'].content['application/json'].schema.properties.data
+    update:
+      description: चुने गए फ़िल्टर से मेल खाने वाले उपयोगकर्ता।
+  - target: $.servers[0]
+    update:
+      description: सैंडबॉक्स
+  - target: $.paths['/v1/users'].post.responses['201']
+    update:
+      description: आमंत्रित उपयोगकर्ता का विवरण।
+  - target: $.paths['/v1/users/{user_id}'].parameters[0]
+    update:
+      description: उपयोगकर्ता की विशिष्ट आईडी।
+  - target: $.paths['/v1/users/{user_id}'].patch.requestBody.content['application/json'].schema.properties.name
+    update:
+      description: खाते पर दिखने वाला नया नाम।
+  - target: $.paths['/v1/users/{user_id}'].patch.requestBody.content['application/json'].examples.rename
+    update:
+      summary: नाम बदलें
+  - target: $.paths['/v1/users/{user_id}'].patch.requestBody.content['application/json'].examples.deactivate
+    update:
+      summary: खाता निष्क्रिय करें
+  - target: $.paths['/v1/users/{user_id}'].delete.responses['204']
+    update:
+      description: उपयोगकर्ता हटा दिया गया। जवाब की बॉडी खाली है।
+  - target: $.paths['/v1/teams'].get.responses['200']
+    update:
+      description: कार्यक्षेत्र की टीमें।
+  - target: $.paths['/v1/teams'].post.requestBody.content['application/json'].schema.properties.name
+    update:
+      description: टीम का नाम।
+  - target: $.paths['/v1/teams'].post.responses['201']
+    update:
+      description: नई टीम का विवरण।
+  - target: $.paths['/v1/teams/{team_id}'].get.responses['200']
+    update:
+      description: चुनी हुई टीम का विवरण।
+  - target: $.paths['/v1/projects'].get.parameters[0]
+    update:
+      description: सिर्फ़ इस टीम के प्रोजेक्ट शामिल करें।
+  - target: $.paths['/v1/projects'].get.responses['200']
+    update:
+      description: कार्यक्षेत्र के प्रोजेक्ट।
+  - target: $.paths['/v1/projects/{project_id}'].get.responses['200']
+    update:
+      description: चुना हुआ प्रोजेक्ट।
+  - target: $.paths['/v1/webhooks'].get.responses['200']
+    update:
+      description: पंजीकृत वेबहुक के पते।
+  - target: $.paths['/v1/webhooks'].get.responses['401']
+    update:
+      description: टोकन उपलब्ध नहीं है या गलत है।
+  - target: $.paths['/v1/events'].get.responses['200']
+    update:
+      description: हाल की घटनाएँ।
+  - target: $.paths['/v1/events'].get.responses['401']
+    update:
+      description: प्रमाणीकरण की जानकारी मान्य नहीं है।
+  - target: $.components.securitySchemes.apiKey
+    update:
+      description: सैंडबॉक्स की कुंजी के लिए grantha_demo इस्तेमाल करें।
+  - target: $.components.securitySchemes.bearerAuth
+    update:
+      description: सैंडबॉक्स के टोकन के लिए grantha_demo इस्तेमाल करें।
+  - target: $.components.schemas.Invitation.properties.name
+    update:
+      description: उपयोगकर्ता का पूरा नाम।
+  - target: $.components.schemas.Invitation.properties.email
+    update:
+      description: उपयोगकर्ता का ईमेल पता।
+  - target: $.components.schemas.User.properties.id
+    update:
+      description: उपयोगकर्ता की विशिष्ट आईडी।
+  - target: $.components.responses.Invalid
+    update:
+      description: अनुरोध के पैरामीटर या बॉडी मान्य नहीं हैं।
+  - target: $.components.responses.Missing
+    update:
+      description: मेल खाता संसाधन नहीं मिला।
+  - target: $.components.responses.User
+    update:
+      description: आईडी से मेल खाने वाला उपयोगकर्ता।

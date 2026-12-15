@@ -1,0 +1,508 @@
+.manual {
+  container-type: inline-size;
+}
+.manual .endpointActions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.endpointPath {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.endpointPath > code {
+  min-width: 0;
+}
+.endpointPath > .copy {
+  margin-inline-start: 0;
+  flex-shrink: 0;
+}
+@media (max-width: 800px) {
+  .endpointPath {
+    grid-column: 1/-1;
+  }
+  .endpointPath > .copy {
+    margin-inline-start: auto;
+  }
+  .endpointActions .jump {
+    margin-top: 0;
+    justify-self: start;
+    gap: 5px;
+  }
+}
+.endpointActions > .copy:last-child {
+  margin-inline-start: auto;
+  background: var(--page);
+  color: var(--body);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+  min-width: 106px;
+  min-height: 32px;
+  white-space: nowrap;
+}
+.endpointActions > .copy:last-child:hover {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.schemaHeading,
+.schemaHeading h2,
+.fieldSignature,
+.fieldIdentity,
+.schemaValues,
+.schemaTools,
+.schemaSwitch,
+.responseDoc > summary,
+.schemaOptions label,
+.schemaMedia {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.schemaHeading {
+  justify-content: space-between;
+  margin-bottom: 13px;
+  flex-wrap: wrap;
+}
+.schemaHeading h2 {
+  flex-wrap: wrap;
+}
+.schemaHeading + .description {
+  margin: 0 0 14px;
+}
+.docMime {
+  color: var(--muted);
+  font: 450 12px/1.6 var(--mono);
+}
+.schemaBox,
+.responseDoc {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--page);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.schemaBox {
+  container-type: inline-size;
+}
+.schemaTools {
+  min-height: 47px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: var(--side);
+  padding: 7px 12px;
+  border-radius: 11px 11px 0 0;
+}
+.schemaSwitch {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.schemaTools button {
+  padding: 5px 10px;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 525;
+  min-height: 31px;
+  white-space: nowrap;
+}
+.schemaTools .copy {
+  font-size: 12.5px;
+  padding-inline: 7px;
+  color: var(--body);
+}
+.schemaSwitch button {
+  color: var(--muted);
+  border-radius: 7px;
+}
+.schemaSwitch button:hover,
+.schemaField .copy:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.schemaSwitch button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 580;
+}
+.schemaFields {
+  padding: 0 18px;
+}
+.schemaField {
+  padding: 15px 0;
+}
+.schemaField + .schemaField {
+  border-top: 1px solid var(--line);
+}
+.fieldSignature {
+  align-items: flex-start;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+}
+.fieldIdentity {
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  flex: 1 1 115px;
+  min-width: 0;
+}
+.schemaField .copy {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  text-align: start;
+  padding: 3px 6px;
+  max-width: 100%;
+}
+.schemaField .copy span {
+  overflow-wrap: anywhere;
+}
+.fieldSignature .copy {
+  margin-inline-start: -6px;
+  color: var(--ink);
+  font: 650 14.5px/1.45 var(--mono);
+  gap: 7px;
+}
+.schemaField .copy svg {
+  width: 13px;
+  height: 13px;
+  color: var(--muted);
+}
+.schemaField .copy:hover svg,
+.schemaField .copy:hover span {
+  color: var(--accent-ink);
+}
+.fieldIdentity > code,
+.schemaScalar > code {
+  font: 450 12px/1.6 var(--mono);
+  background: var(--soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+  color: var(--body);
+}
+.isRequired,
+.isOptional {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font: 500 12px/1.5 var(--font);
+  letter-spacing: normal;
+}
+.isRequired {
+  color: var(--danger);
+}
+.isRequired::before {
+  content: '';
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.fieldSignature > span {
+  margin-block: 4px 0;
+  margin-inline: auto 0;
+}
+.schemaField > .description {
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 4px;
+}
+.schemaValues {
+  margin-top: 9px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.schemaValues .copy,
+.schemaValues code {
+  color: var(--body);
+  font: 480 12px/1.5 var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--side);
+  gap: 6px;
+  padding: 3px 7px;
+}
+.schemaValues .copy svg {
+  width: 12px;
+  height: 12px;
+}
+.schemaValues > span + span {
+  margin-inline-start: 4px;
+}
+.schemaField .copy.copied,
+.schemaField .copy.copied :is(span, svg),
+.schemaTools .copy.copied,
+.endpointActions .copy.copied {
+  color: var(--success);
+}
+.schemaBox .copy.failed,
+.schemaHint.invalid,
+.endpointActions .copy.failed {
+  color: var(--danger);
+}
+.schemaBox .copy:disabled,
+.endpointActions .copy:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.childFields {
+  margin-top: 9px;
+}
+.childFields summary {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-ink);
+  font-size: 12.5px;
+  font-weight: 550;
+  gap: 5px;
+  padding: 4px 0;
+}
+.childFields summary span:last-child {
+  color: var(--muted);
+  background: var(--soft);
+  padding-inline: 6px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+.childFields[open] > summary svg {
+  transform: rotate(90deg);
+}
+.childFields .schemaFields {
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: 14px;
+  padding-inline-end: 0;
+  margin-block: 7px 0;
+  margin-inline: 6px 0;
+}
+.childFields .schemaField {
+  padding-block: 8px;
+}
+.schemaIntro {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--body);
+}
+.schemaIntro strong {
+  font-weight: 550;
+}
+.schemaScalar,
+.schemaHint {
+  padding: 14px 18px;
+  color: var(--body);
+}
+.responseDoc + .responseDoc {
+  margin-top: 10px;
+}
+.responseDoc > summary {
+  gap: 11px;
+  font-size: 14px;
+  font-weight: 480;
+  min-height: 53px;
+  line-height: 1.55;
+  padding: 13px 17px;
+  border-radius: 11px;
+  color: var(--ink);
+}
+.responseDoc:not([open]) > summary .docMime {
+  display: none;
+}
+.responseDoc > summary:hover {
+  background: var(--side);
+}
+.responseDoc > summary > span {
+  flex: 1;
+}
+.responseDoc > summary .docMime {
+  max-width: 46%;
+}
+.responseDoc > summary svg {
+  color: var(--muted);
+}
+.responseDoc > summary code {
+  font: 620 12.5px/1.55 var(--mono);
+  padding: 2px 8px;
+  color: var(--danger);
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.responseDoc summary code[data-code='2'] {
+  color: var(--success);
+}
+.responseDoc summary code[data-code='3'] {
+  color: var(--blue);
+}
+.responseDoc summary code[data-code='5'] {
+  color: var(--warning);
+}
+.responseDoc[open] > summary {
+  border-bottom: 1px solid var(--line);
+  border-radius: 11px 11px 0 0;
+}
+.responseDoc[open] > summary svg {
+  transform: rotate(180deg);
+}
+.responseDoc > p {
+  padding: 15px 18px;
+  color: var(--body);
+}
+.responseDoc .schemaBox {
+  border: none;
+  box-shadow: none;
+}
+.responseDoc .schemaTools {
+  border-radius: 0;
+}
+.schemaOptions,
+.schemaMedia {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.schemaSection .vayuSelect {
+  padding: 6px 8px;
+  border-radius: 7px;
+  font: 500 12.5px/1.5 var(--font);
+  max-width: 100%;
+  min-width: 0;
+  background: var(--page);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+.schemaOptions .vayuSelect {
+  flex: 1;
+}
+.schemaNote {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--line);
+}
+.schemaBox .codeBlock {
+  padding: 16px 18px;
+  font-size: 13px;
+  line-height: 1.85;
+  tab-size: 2;
+  color: var(--body);
+  scrollbar-color: var(--border) var(--side);
+}
+.schemaBox .line .string {
+  color: var(--success);
+}
+.schemaBox .line .key {
+  color: var(--blue);
+}
+.schemaBox .line .number {
+  color: var(--warning);
+}
+.schemaBox .line .keyword {
+  color: var(--accent-ink);
+}
+@container (max-width:442px) {
+  .schemaTools {
+    padding: 7px 9px;
+    gap: 4px;
+  }
+  .schemaTools button {
+    font-size: 12px;
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  .schemaSwitch {
+    gap: 2px;
+  }
+  .responseDoc > summary .docMime,
+  .schemaHeading .docMime span {
+    display: none;
+  }
+  .schemaFields {
+    padding-inline: 14px;
+  }
+  .schemaHeading {
+    gap: 5px 9px;
+  }
+  .schemaBox .codeBlock {
+    font-size: 12px;
+    padding: 14px;
+  }
+  .fieldSignature .copy {
+    font-size: 14px;
+  }
+}
+@media (min-width: 801px) {
+  @container (max-width:404px) {
+    .manual .endpointActions {
+      gap: 4px;
+      padding-inline: 9px;
+    }
+    .endpointPath {
+      gap: 5px;
+    }
+    .endpointPath > code {
+      font-size: 12px;
+    }
+    .endpointPath .method {
+      font-size: 11px;
+      padding-inline: 6px;
+    }
+    .endpointActions > .copy:last-child {
+      min-width: 0;
+      padding-inline: 7px;
+    }
+  }
+}
+@container (max-width:375px) {
+  .schemaSwitch button svg {
+    display: none;
+  }
+  .schemaSwitch button {
+    padding-inline: 7px;
+  }
+  .schemaTools .copy {
+    padding-inline: 6px;
+  }
+  .endpointActions {
+    font-size: 13px;
+  }
+  .endpointActions > .copy:last-child {
+    min-width: 0;
+    padding-inline: 7px;
+  }
+  .schemaHeading .docMime {
+    font-size: 11px;
+  }
+  .fieldSignature,
+  .fieldIdentity {
+    gap: 6px;
+  }
+  .fieldIdentity > code {
+    font-size: 11.5px;
+  }
+}
+@container (max-width:302px) {
+  .schemaSwitch button {
+    padding-inline: 5px;
+  }
+  .schemaTools {
+    padding-inline: 6px;
+  }
+  .schemaTools .copy {
+    font-size: 11.5px;
+    gap: 3px;
+  }
+  .schemaTools .copy svg {
+    width: 13px;
+  }
+  .schemaHeading h2 {
+    font-size: 19px;
+  }
+  .endpointActions .jump {
+    font-size: 12px;
+  }
+}

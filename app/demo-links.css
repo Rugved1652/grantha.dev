@@ -1,0 +1,68 @@
+.demoLinks {
+  margin-block: 18px 42px;
+  overflow-wrap: anywhere;
+}
+.product .demoLinks {
+  margin: auto;
+  width: var(--product-interior);
+  padding-block: var(--product-space);
+}
+.demoLinks h2 {
+  margin-block-end: 28px;
+}
+.demoLinks > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(18px, 3vw, 44px);
+}
+.demoLinks a {
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+  padding-block: 24px;
+  text-decoration: none;
+}
+.demoLinks a > svg {
+  color: var(--accent-ink);
+  margin-top: 2px;
+}
+.demoLinks a > svg:last-child {
+  color: var(--muted);
+}
+.demoLinks a span {
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.demoLinks a strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 640;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-block-end: 6px;
+  letter-spacing: -0.022em;
+}
+.demoLinks a:is(:hover, :focus-visible) :is(strong, svg) {
+  color: var(--accent-ink);
+}
+@media (max-width: 930px) {
+  .demoLinks > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .demoLinks > div {
+    grid-template-columns: 1fr;
+  }
+  .demoLinks a {
+    padding-block: 18px;
+  }
+  .demoLinks a strong {
+    margin-block-end: 3px;
+  }
+}

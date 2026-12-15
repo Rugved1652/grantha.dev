@@ -1,0 +1,52 @@
+---
+title: Deploy your docs
+description: Publish a Next.js site or export standalone HTML.
+---
+
+Deploy from the root of the project created by Grantha.dev. Commit the lockfile, the MDX content and your public OpenAPI document. Rebuild when any of them changes.
+
+## Choose a playground policy
+
+Set `GRANTHA_PLAYGROUND_MODE` in your build environment.
+
+| Value | Send button |
+| --- | --- |
+| `live` | Enabled for supported methods. This is the default. |
+| `read-only` | Enabled for GET, HEAD and OPTIONS. |
+| `preview` | Disabled. Readers can inspect examples and code. |
+
+<Note>
+  This setting controls the interface. Your API must enforce its own authentication, authorization and rate limits. Treat all public examples as downloadable data.
+</Note>
+
+## Deploy with Next.js
+
+Use this path for the built-in sandbox, the local ping example or any site with Next.js route handlers.
+
+```sh title="Terminal"
+npm ci
+npm run build
+npm start
+```
+
+The example WebSocket server shares the Next.js port. Use the project scripts for development and production. A reverse proxy must forward upgrades and preserve the public Host and Origin on `/sandbox/v1/socket` and `/sandbox/v2/socket`. On hosts that run Next.js routes directly, verify support for WebSocket upgrades. The starter includes a [Vercel upgrade handler](https://vercel.com/kb/guide/real-time-chat-websockets).
+
+Run the build on a Next.js host with Node.js 22.19 or newer. On Vercel, import the generated repository as a Next.js project. Use `npm ci` for installation, `npm run build` for the build and the default output setting. Check the preview before attaching a production domain.
+
+## Export static HTML
+
+Supply a custom OpenAPI document that points at a separately hosted API. Remove any local API handlers you added, such as the tutorial’s `app/api/ping/route.ts`. A static host serves files only.
+
+```sh title="Terminal"
+npm run check:spec
+npm run export
+```
+
+Upload `out/` to the root of a static host with directory index support. Keep `openapi.json` and `search.json` available. Configure the API to accept browser requests from your public origin.
+
+## Check the deployed site
+
+- Open a guide and reload a nested reference page directly.
+- Download `/openapi.json` and verify the selected API and servers.
+- Search for a parameter, copy a cURL example and send a test request if enabled.
+- Verify the production policy before sharing the link.

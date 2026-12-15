@@ -1,0 +1,404 @@
+.schemaDocLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 13px 18px 0;
+}
+.incoming h2 {
+  font-size: 21px;
+  letter-spacing: -0.45px;
+  margin-top: 32px;
+}
+.inboundHint {
+  font-size: 14px;
+  color: var(--body);
+  line-height: 1.65;
+  margin: 9px 0 18px;
+}
+.inboundCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 12px 0;
+}
+.inboundCard > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 17px;
+  line-height: 1.45;
+}
+.inboundCard > summary svg:last-child {
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+.inboundCard[open] > summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.inboundCard > div {
+  padding: 16px 18px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--body);
+}
+.inboundCard .docLinks {
+  margin-top: 8px;
+}
+.inboundCard h4 {
+  font-size: 15px;
+  color: var(--ink);
+  margin: 20px 0 12px;
+}
+.inboundCard h4 small {
+  margin-inline-start: 8px;
+  font-size: 12px;
+  color: var(--accent-ink);
+}
+.inboundCard .description {
+  font-size: 14px;
+}
+.incomingResponse > div:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+.incomingResponse > div:first-child > code {
+  background: var(--soft);
+  color: var(--ink);
+  font: 530 12px var(--mono);
+  padding: 4px 7px;
+  border-radius: 6px;
+}
+.inboundCard .schemaBox {
+  margin: 12px 0;
+}
+.operationDocs {
+  display: flex;
+  align-items: center;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.operationDocs .docsLink {
+  font-size: 13px;
+}
+.responseMeta {
+  padding: 16px 0;
+}
+.responseMeta h3,
+.inboundCard h3 {
+  font-size: 15px;
+  margin: 8px 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+.responseMeta code {
+  overflow-wrap: anywhere;
+}
+.schemaField .docsLink {
+  margin-top: 8px;
+}
+.authInfo .specPills {
+  margin-top: 6px;
+}
+.schemaValues code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.resourcePage {
+  max-width: 940px;
+  margin-inline: auto;
+  min-width: 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  color: var(--body);
+  font-size: 14px;
+}
+.resourcePage h1,
+.resourcePage h2,
+.resourcePage h3 {
+  color: var(--ink);
+}
+.resourceIntro {
+  font-size: 16px;
+  margin: 10px 0 24px;
+  max-width: 64ch;
+}
+.resourceLinks,
+.specPills,
+.docLinks,
+.resourceJumps,
+.resourceTitle,
+.sectionName,
+.resourceCodeHead,
+.examplePath,
+.copyLine,
+.docsLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.resourceLinks {
+  margin: 22px 0 27px;
+}
+.resourceLinks a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 0 204px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 14px;
+  font-weight: 560;
+  padding: 14px 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--round);
+  box-shadow: var(--shadow-sm);
+}
+.resourceLinks a:hover {
+  background: var(--side);
+  border-color: var(--muted);
+}
+.resourceLinks a svg:first-child,
+.resourceTitle > svg {
+  color: var(--accent-ink);
+}
+.resourceLinks a svg:last-child {
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+.docsLink {
+  display: inline-flex;
+  gap: 4px;
+  font-weight: 530;
+  color: var(--accent-ink);
+  font-size: 13.5px;
+  vertical-align: middle;
+}
+.docsLink:hover,
+.examplePath:hover,
+.resourceJumps a:hover,
+.relatedDefinitions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.description + .docsLink,
+.resourceCard > .docsLink,
+.lead + .docsLink {
+  margin-top: 9px;
+}
+.docLinks {
+  gap: 10px 22px;
+  margin-top: 19px;
+}
+.docLinks h2 {
+  width: 100%;
+  font-size: 17px;
+  margin: 10px 0;
+}
+.specPills {
+  gap: 7px 10px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.specPills > span,
+.resourceTitle > span,
+.resourceJumps span,
+.sectionName span,
+.resourceTitle code,
+.packageName {
+  color: var(--body);
+  font: 500 12px/1.5 var(--mono);
+  background: var(--soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  max-width: 100%;
+}
+.specPills > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 520;
+}
+.resourcePage > .specPills > span:first-child,
+.resourceJumps span,
+.sectionName span {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.resourceCard {
+  margin-block: 15px;
+  padding: clamp(15px, 2vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  background: var(--page);
+  min-width: 0;
+}
+.resourceCard .description {
+  font-size: 14px;
+  margin-top: 9px;
+}
+.resourceTitle h2,
+.resourceTitle h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: -0.45px;
+  font-weight: 625;
+}
+.resourceTitle h3:only-of-type {
+  font-size: 17px;
+}
+.resourceTitle > .copy,
+.copyLine > .copy,
+.resourceCodeHead > .copy {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+.resourceTitle + .packageName {
+  display: inline-block;
+  margin-top: 10px;
+}
+.resourcePage .sectionName {
+  font-size: 22px;
+  letter-spacing: -0.55px;
+  line-height: 1.35;
+  font-weight: 625;
+  margin-top: 38px;
+}
+.examplePath {
+  display: inline-flex;
+  font: 530 14px/1.6 var(--mono);
+  margin-bottom: 5px;
+  gap: 10px;
+  color: var(--ink);
+}
+.resourceCode {
+  margin-top: 16px;
+  direction: ltr;
+  text-align: left;
+}
+.resourceCodeHead {
+  padding: 6px 12px 6px 19px;
+  color: var(--medium);
+  font-weight: 500;
+  font-size: 12px;
+  border-bottom: 1px solid var(--separator);
+}
+.resourceCodeHead > .copy {
+  gap: 6px;
+  font-size: 12px;
+  padding-inline: 8px;
+}
+.resourceCode .codeBlock {
+  background: var(--code);
+  font-size: 13px;
+}
+.resourceCode .line::before {
+  display: none;
+}
+.resourceJumps {
+  gap: 18px;
+  font-size: 13px;
+  font-weight: 540;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-block: 15px;
+}
+.resourceJumps a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.copyLine {
+  border: 1px solid var(--line);
+  background: var(--side);
+  border-radius: var(--round);
+  padding: 8px 12px;
+  flex-wrap: nowrap;
+  color: var(--ink);
+  font-size: 13px;
+  margin-top: 14px;
+}
+.copyLine code {
+  direction: ltr;
+}
+.copyLine > .copy {
+  color: var(--accent-ink);
+}
+.resourceNote {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 16px;
+}
+.mcpSchema {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.mcpSchema summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 550;
+  color: var(--ink);
+  font-size: 14px;
+}
+.mcpSchema summary::-webkit-details-marker {
+  display: none;
+}
+.mcpSchema[open] summary svg {
+  transform: rotate(90deg);
+}
+.promptArguments {
+  margin-top: 14px;
+}
+.promptArguments > div {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) 2fr;
+  gap: 8px 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+  margin-top: 11px;
+  font-size: 13px;
+}
+.promptArguments dt {
+  color: var(--ink);
+  font-weight: 550;
+}
+.promptArguments span {
+  margin-inline-start: 8px;
+  font-size: 12px;
+  color: var(--accent-ink);
+}
+@media (max-width: 540px) {
+  .promptArguments > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .resourceCard .resourceTitle {
+    gap: 7px;
+  }
+  .resourceTitle h2,
+  .resourceTitle h3 {
+    font-size: 17px;
+  }
+  .resourceCodeHead {
+    padding-inline: 13px 9px;
+  }
+  .resourceCode .codeBlock {
+    font-size: 12px;
+    padding: 13px;
+  }
+  .resourceLinks {
+    gap: 7px;
+  }
+  .resourceLinks a {
+    font-size: 13.5px;
+    padding: 11px;
+  }
+}
+[dir='rtl'] .resourceLinks a svg:last-child {
+  transform: scaleX(-1);
+}

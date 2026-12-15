@@ -1,0 +1,33 @@
+---
+title: Events in v2
+description: Deliver a sample webhook, follow workspace events over WebSockets and look up the user with MCP.
+icon: Radio
+---
+
+This is the v2 preview guide. Choose another version or language in the sidebar to see this same page change. The three exercises below run independently with sample data. No account or database is required.
+
+## Deliver a webhook
+
+The `userCreated` webhook in the [OpenAPI document](/openapi.json) describes the event your API would send. The example includes a receiver at `POST /sandbox/v2/webhooks/test` so you can test delivery here.
+
+Choose **View payload** and check `type` and `user_id`. Choose **Send request** to receive `202 Accepted`. The receipt echoes the event ID and adds `received_at`. Use **Open full playground** to change the payload and test a bad event.
+
+<QuickTry id="testWebhook" />
+
+The receiver does not forward or save events. To try the protected endpoint, open [List webhooks](/reference/list-webhooks) and authorize with the public test key `grantha_demo`.
+
+## Subscribe over WebSockets
+
+Open [Workspace events](/websockets) and connect. Send **Subscribe** to receive a `user.created` event. Choose **Publish an event** and send it to advance the sequence on this connection. **Ping** tests the round trip. Disconnect when finished.
+
+## Look up the user
+
+Open [MCP tools](/mcp) and call the lookup tool with `usr_01HQ8X`. The server returns the sample member directly. You can also read the directory or preview a prompt without an AI account.
+
+## Compare workspace totals
+
+The v2 preview replaces the event list with a usage summary. Send the request below and compare `users` with `total` in [List users](/reference/list-users).
+
+<Endpoint id="getUsage" />
+
+See [SDK examples](/sdks) to send the same requests from your own code.

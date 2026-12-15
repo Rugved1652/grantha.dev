@@ -1,0 +1,75 @@
+---
+title: API के संस्करण
+description: एक ही साइट पर API के कई संस्करण, उनके गाइड और बदलाव प्रकाशित करें।
+---
+
+साइडबार में संस्करण चुनकर [उपयोगकर्ताओं की सूची](/reference/list-users) खोलें। v2 में `total` सभी पेजों पर मिले उपयोगकर्ताओं की संख्या बताता है। v1 में जवाब के पहले वाले फ़ील्ड मिलेंगे।
+
+## फ़ोल्डर से गाइड के संस्करण बनाएँ
+
+एक OpenAPI फ़ाइल के साथ भी गाइड के कई संस्करण रख सकते हैं। `content/openapi.yaml` या इम्पोर्ट की गई `content/openapi.json` के साथ `content/docs/v1/` और `content/docs/v2/` फ़ोल्डर बनाएँ। सर्वर दोबारा शुरू करें। दोनों में एक ही API चलेगी। सबसे बड़ा संस्करण डिफ़ॉल्ट होगा।
+
+```text title="content/"
+docs/
+  welcome.mdx
+  v1/welcome.mdx
+  v2/welcome.mdx
+  v2/hi/welcome.mdx
+  v2/operations/list-users.mdx
+reference/
+  index.mdx
+  v2/index.mdx
+```
+
+साझा पेज `welcome.mdx` में रखें। `v2/welcome.mdx` सिर्फ़ v2 में उसकी जगह लेता है। हिन्दी चालू करने पर `v2/hi/welcome.mdx` का पता `/hi/v2/guides/welcome` होगा। `content/reference/` में प्लेग्राउंड के ऊपर का हिस्सा और `content/home/` में होमपेज भी इसी तरह बदलें।
+
+[इवेंट गाइड](/guides/events) में संस्करण बदलकर देखें। डेमो में ये फ़ाइलें `examples/docs/` में हैं। अपनी गाइड `content/docs/` में लिखें।
+
+## दो संस्करण जोड़ें
+
+हर संस्करण की पूरी OpenAPI फ़ाइल `content/openapi/` फ़ोल्डर में रखें। जैसे `v1.yaml` और `v2.yaml`। Grantha `.yml` और `.json` फ़ाइलें भी पढ़ता है। फ़ाइल के नाम से लिंक में इस्तेमाल होने वाला संस्करण तय होता है।
+
+अगर आपने `--spec` से शुरुआत की थी, तो पहले `content/openapi.json` को `content/openapi/v1.json` पर ले जाएँ। कई फ़ाइलों वाले दस्तावेज़ के लिए हर संस्करण को अलग इम्पोर्ट करें।
+
+```sh title="नई साइट"
+npm run import:spec -- ../api/v1/openapi.yaml --version v1
+npm run import:spec -- ../api/v2/openapi.yaml --version v2
+npm run check:spec
+npm run dev
+```
+
+हर संस्करण का नाम अलग रखें। अपने आप खोजे गए संस्करणों में `v10` को `v2` से पहले रखा जाता है। `GRANTHA_SPEC` सेट होने पर केवल उसी एक फ़ाइल का इस्तेमाल होता है।
+
+## डिफ़ॉल्ट संस्करण तय करें
+
+`grantha.config.ts` में `documentation` के अंतर्गत `versions` जोड़ें। इस उदाहरण में v2 मुख्य संस्करण है। v1 के पाठकों को नए संस्करण का लिंक दिखेगा।
+
+```ts title="grantha.config.ts"
+export const documentation: DocumentationConfig = {
+  versions: {
+    default: 'v2',
+    items: [
+      { id: 'v2', label: 'v2.0', latest: true },
+      { id: 'v1', label: 'v1.8', deprecated: true },
+    ],
+  },
+}
+```
+
+आने वाले संस्करण के लिए `preview: true` और पुराने संस्करण के लिए `deprecated: true` रखें। अलग फ़ाइल चुनने के लिए `spec: 'specs/payments.yaml'` लिखें। मेनू का लेबल बदलने से अनुरोध का URL नहीं बदलता। उसके लिए `servers` और `paths` जाँचें।
+
+ऑपरेशन का पथ बदलने पर भी `operationId` वही रखें। तब संस्करण बदलने पर पाठक उसी ऑपरेशन पर रहेगा। ऑपरेशन उपलब्ध न होने पर उस संस्करण का API संदर्भ खुलेगा।
+
+<Note title="संस्करण या भाषा बदलना">
+  नया पेज खुलने पर प्लेग्राउंड की कुंजियाँ, अनुरोध के बदलाव और पुराने जवाब साफ़ हो जाते हैं।
+</Note>
+
+## बदलाव समझाएँ
+
+सभी संस्करणों के लिए गाइड `content/docs/` में रखें। सिर्फ़ v2 के बदलाव `content/docs/v2/changelog.mdx` में और उनका हिन्दी अनुवाद `content/docs/v2/hi/changelog.mdx` में लिखें। एक खास ऑपरेशन के लिए `content/docs/v2/hi/operations/list-users.mdx` इस्तेमाल करें।
+
+[पहले संस्करण](/hi/v1/reference/list-users) और [दूसरे संस्करण](/hi/v2/reference/list-users) के जवाब की तुलना करें या [v2 के बदलाव पढ़ें](/hi/v2/guides/changelog)। [भाषा सेटिंग](/guides/localization) में फ़ाइलों का क्रम समझें।
+
+## प्रकाशित करने से पहले
+
+डेव सर्वर दोबारा शुरू करें और `npm run verify` चलाएँ। हर संस्करण में गाइड, OpenAPI डाउनलोड, कुंजियाँ और cURL कमांड जाँचें।

@@ -1,0 +1,22 @@
+---
+title: How it works
+description: Run a local API sandbox, add your OpenAPI spec and publish versioned MDX guides with Grantha.
+---
+
+<Workflow title="From spec to site" page />
+
+<section className="howExample">
+  <div className="productWidth">
+    <div className="howCopy">
+      <span className="sectionLabel">Inside a guide</span>
+      <h2>Try a webhook.</h2>
+      <p>Open the payload, then send the event. Our mock receiver returns an acknowledgment without storing your data or contacting another service.</p>
+      <p>Use <code>{'<QuickTry id="testWebhook" />'}</code> to include this example in an MDX page.</p>
+      <a href="/guides/events">Follow the event guide →</a>
+    </div>
+
+    <QuickTry id="testWebhook" />
+  </div>
+</section>
+
+<OpenSource />

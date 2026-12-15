@@ -1,0 +1,223 @@
+.workflow {
+  padding-block: var(--product-space);
+}
+.workflowGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.12fr);
+  gap: 7%;
+}
+.workflowSteps {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+}
+.workflowSteps button {
+  display: flex;
+  align-items: flex-start;
+  text-align: left;
+  justify-content: flex-start;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  line-height: 1.58;
+  color: var(--body);
+  padding: 21px;
+  font-size: 15px;
+  gap: 20px;
+}
+.workflowSteps button:hover {
+  background: var(--side);
+}
+.workflowSteps button[aria-pressed='true'] {
+  border-color: color-mix(in srgb, var(--action) 35%, var(--page));
+  background: var(--product-tint);
+}
+.workflowSteps .stepNumber {
+  font: 550 13px var(--mono);
+  flex: 0 0 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--body);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.workflowSteps [aria-pressed='true'] .stepNumber {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--action-ink);
+  font-weight: 640;
+}
+.workflowSteps strong {
+  display: block;
+  font-size: 20px;
+  color: var(--ink);
+  font-weight: 655;
+  letter-spacing: -0.033em;
+  margin-bottom: 4px;
+}
+.workflowGrid .panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--code);
+  height: 100%;
+  border-radius: 16px;
+  box-shadow:
+    0 17px 40px -22px #28180d61,
+    0 4px 9px #37241716;
+}
+.workflowGrid pre.codeBlock {
+  flex: 1;
+  font: 440 13px/1.75 var(--mono);
+  padding: 18px 24px;
+}
+.stepTitle,
+.workflowGrid .panel a {
+  display: flex;
+  align-items: center;
+  padding: 11px 18px 11px 23px;
+  gap: 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--separator);
+}
+.stepTitle {
+  color: var(--light);
+  font: 500 13px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+.stepTitle > svg,
+.workflowGrid .panel a {
+  color: var(--panel-accent);
+}
+.stepTitle .copy {
+  margin-left: auto;
+}
+.workflowGrid .panel a {
+  margin-top: auto;
+  padding: 14px 23px;
+  border-bottom: none;
+  border-top: 1px solid var(--separator);
+  font-size: 13px;
+  font-weight: 535;
+}
+.workflowGrid .panel a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.stepFiles {
+  color: var(--quiet);
+  font: 440 12.5px/1.8 var(--mono);
+  padding: 0 24px 17px;
+  display: grid;
+  margin-bottom: auto;
+  overflow-wrap: anywhere;
+}
+.stepFiles span:first-child {
+  color: var(--green);
+}
+.workflowGrid pre.codeBlock:has(+ .stepFiles) {
+  flex: none;
+  min-height: 0;
+}
+@media (max-width: 1000px) {
+  .workflowGrid {
+    gap: 3%;
+  }
+  .workflowSteps button {
+    gap: 14px;
+    font-size: 14px;
+    padding: 16px;
+  }
+  .workflowSteps strong {
+    font-size: 18px;
+  }
+  .workflowGrid pre.codeBlock {
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .workflowGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .workflowSteps {
+    gap: 1px;
+  }
+  .workflowSteps button {
+    padding: 13px 14px;
+    gap: 13px;
+  }
+  .workflowGrid pre.codeBlock {
+    padding: 17px;
+  }
+  .stepTitle,
+  .workflowGrid .panel a,
+  .stepFiles {
+    padding-inline: 17px;
+  }
+  .stepTitle {
+    font-size: 12px;
+  }
+  .stepFiles {
+    font-size: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .workflowSteps button:not([aria-pressed='true']) .stepHint {
+    display: none;
+  }
+  .workflowSteps strong {
+    font-size: 17px;
+    line-height: 30px;
+  }
+  .workflowSteps button:not([aria-pressed='true']) strong {
+    margin-bottom: 0;
+  }
+  .workflowSteps .stepNumber {
+    height: 30px;
+    flex-basis: 30px;
+    font-size: 12px;
+  }
+}
+
+.howExample {
+  background: var(--side);
+  border-top: 1px solid var(--line);
+}
+.howExample .productWidth {
+  padding-block: var(--product-space);
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: start;
+  gap: 6%;
+}
+.howExample .quickTry {
+  margin: 0;
+}
+.howCopy {
+  overflow-wrap: anywhere;
+}
+.howCopy p {
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.65;
+  margin-block: 20px;
+}
+.howCopy code {
+  font: 13px/1.6 var(--mono);
+  color: var(--ink);
+}
+.howCopy a {
+  font-weight: 590;
+  color: var(--accent-ink);
+  text-underline-offset: 4px;
+}
+.howCopy a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1040px) {
+  .howExample .productWidth {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

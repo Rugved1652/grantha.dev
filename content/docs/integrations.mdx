@@ -1,0 +1,127 @@
+---
+title: SDKs, events and MCP
+description: Add SDKs, code samples, webhooks, WebSocket channels and MCP tools to your API reference.
+icon: Plug
+---
+
+Open the [API reference](/reference) and choose **OpenAPI explorer** to inspect the current version. Both example versions include [SDKs](/sdks), [WebSockets](/websockets), [MCP](/mcp) and a [webhook receiver](/reference/test-webhook). Follow the [event guide](/guides/events) to try them together. Each page comes from the specification. You do not need to write a Next.js page.
+
+## Link existing documentation
+
+OpenAPI 3.0, 3.1 and 3.2 define [`externalDocs`](https://spec.openapis.org/oas/v3.2.1.html#external-documentation-object). Use it at the document, tag, operation or schema level to link an SDK manual, an MCP guide or other documentation.
+
+```yaml title="At the root of openapi.yaml"
+externalDocs:
+  description: Client guide
+  url: https://docs.example.com/clients
+```
+
+OpenAPI has no standard object for SDK installation or MCP tools. Grantha renders these optional extensions in the MIT-licensed starter.
+
+## Document an SDK
+
+Add `x-sdks` at the root. This Grantha extension accepts an array of clients. Use `name` for the heading and include any of `language`, `version`, `package`, `description`, `install`, `usage`, `documentation` or `repository`.
+
+```yaml title="At the root of openapi.yaml"
+x-sdks:
+  - name: openapi-fetch
+    language: TypeScript
+    package: openapi-fetch
+    description: Save the public spec as openapi.json before creating the types.
+    install: |-
+      npm install openapi-fetch
+      npm install --save-dev openapi-typescript typescript
+      npx openapi-typescript ./openapi.json -o ./schema.d.ts
+    usage: |-
+      import createClient from 'openapi-fetch';
+      import type { paths } from './schema';
+
+      const client = createClient<paths>({ baseUrl: '/sandbox' });
+    documentation: https://openapi-ts.dev/openapi-fetch/
+```
+
+This example uses [openapi-fetch](https://openapi-ts.dev/openapi-fetch/) in a browser on the same origin as the sandbox. Set `baseUrl` to your API server when using it elsewhere.
+
+## Add examples to an operation
+
+Use [`x-codeSamples`](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-code-samples) on an operation. The legacy spelling `x-code-samples` also works. Supply a language and inline source for each example. Choose **Code** in the playground to switch between your example and the current request.
+
+```yaml title="Under paths → /v1/users → get"
+x-codeSamples:
+  - lang: TypeScript
+    label: List two users
+    source: |-
+      const { data } = await client.GET('/v1/users', {
+        params: { query: { limit: 2 } },
+      });
+      console.log(data);
+```
+
+Grantha builds `/sdks` when it finds a client or code sample. The generated cURL, JavaScript and Python snippets follow edits to the playground. Authored examples stay fixed.
+
+## Document webhooks
+
+OpenAPI 3.1 and later support top-level [webhooks](https://spec.openapis.org/oas/v3.1.1.html#openapi-object). Use them to describe the request a consumer receives and the acknowledgment your API expects. A receiver that readers can call belongs under `paths`. See the [user.created example](/reference/test-webhook) for both sides of a delivery. The demo validates the event and returns a receipt. It does not forward it.
+
+## Add a WebSocket channel
+
+`x-websockets` is a Grantha extension. Each entry needs a unique `name` and a `url`. Use a same-origin path or a full `wss://` URL. List outgoing JSON examples in `messages` and an optional sample response in `incoming`.
+
+```yaml title="At the root of openapi.yaml"
+x-websockets:
+  - name: workspace
+    title: Workspace events
+    url: /sandbox/v1/socket
+    messages:
+      - title: Subscribe
+        example: {type: subscribe, topic: user.created}
+      - title: Ping
+        example: {type: ping}
+    incoming: {type: user.created, user_id: usr_01HQ8X}
+```
+
+Choose **Connect** on the [WebSockets page](/websockets) to open a connection. The demo server runs with `npm run dev` or `npm run start`. Replace the URL with a server you operate when importing your own API. A static export requires a separate WebSocket server and a playground mode that allows live requests.
+
+## Describe an MCP server
+
+[Model Context Protocol](https://modelcontextprotocol.io/specification/latest) defines its own server, tools, resources and prompts. Grantha reads the experimental [`x-mcp` format](https://redocly.com/docs/platform/content/api-docs/openapi-extensions/x-mcp) at the root and builds `/mcp`. The local demo supports Streamable HTTP. Try **Run request** in the [MCP playground](/mcp) or copy its server URL into your MCP client.
+
+```yaml title="At the root of openapi.yaml"
+x-mcp:
+  protocolVersion: '2025-06-18'
+  servers:
+    - url: /sandbox/v1/mcp
+  capabilities:
+    tools: {}
+    resources: {}
+    prompts: {}
+  tools:
+    - name: getUser
+      description: Return a workspace profile by ID.
+      inputSchema:
+        type: object
+        properties:
+          user_id: { type: string }
+        required: [user_id]
+      outputSchema: { $ref: '#/components/schemas/User' }
+  resources:
+    - name: directory
+      uri: workspace://users
+      description: Members of this workspace.
+      mimeType: application/json
+  prompts:
+    - name: summarize-profile
+      description: Summarize a profile.
+      arguments:
+        - { name: user_id, required: true }
+```
+
+Use your server's protocol version. Replace the schema reference with one from your document. When a tool name matches an `operationId`, Grantha links to the endpoint. To omit that link, set `x-mcp: { docs: { hide: true } }` on the operation or path. Hiding a link does not remove data from the public spec.
+
+<Note>
+  Only the bundled example offers live MCP requests. Imported MCP servers are documented without connecting to them. Installation commands and SDK code are displayed for readers to run. Authored code and extensions are public in [openapi.json](/openapi.json). Use placeholders for secrets.
+</Note>
+
+## Verify your changes
+
+Run `npm run check:spec` and `npm run dev`. Check the page links and code in every [version](/guides/versions). To translate a description, target `$['x-sdks'][0]` or `$['x-mcp'].tools[0]` in a [text overlay](/guides/localization). The version switcher falls back to the API reference when a page is unavailable.

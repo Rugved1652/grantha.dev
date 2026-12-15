@@ -1,0 +1,86 @@
+---
+title: Languages
+description: Translate the navigation, MDX pages and OpenAPI text while preserving API behavior.
+icon: Languages
+---
+
+Choose a language in the sidebar to keep reading the same endpoint. Try [List users in Hindi](/hi/v2/reference/list-users) and its [English version](/en/v2/reference/list-users). Each language has shareable links, its own search index and a localized OpenAPI document.
+
+## Enable languages
+
+Set `i18n` in `grantha.config.ts`. If you already configured [API versions](/guides/versions), keep `versions` alongside `i18n` in the same object.
+
+```ts title="grantha.config.ts"
+export const documentation: DocumentationConfig = {
+  i18n: {
+    defaultLocale: 'en',
+    fallbackLocale: 'en',
+    locales: ['en', 'hi', { code: 'ar', label: 'العربية', dir: 'rtl' }],
+  },
+}
+```
+
+Use language tags such as `fr` or `pt-BR`. Grantha derives native names and text direction unless you set `label` or `dir`. By default the fallback language is the default locale. Restart the server after editing the config.
+
+With a single spec the pinned path uses `latest`, for example `/hi/latest/reference`. If you use versioned specs, links use the version ID, such as `/hi/v2/reference`. The original URLs keep serving the defaults.
+
+## Translate guides and homepages
+
+Keep filenames and links stable. Translate the title, description and body in a separate MDX file.
+
+| Purpose | Example source |
+| --- | --- |
+| Shared guide | `content/docs/setup.mdx` |
+| Hindi guide | `content/docs/hi/setup.mdx` |
+| Guide for v2 | `content/docs/v2/setup.mdx` |
+| Hindi guide for v2 | `content/docs/v2/hi/setup.mdx` |
+| Hindi endpoint notes | `content/docs/hi/operations/list-users.mdx` |
+| Starter homepage | `content/home/hi.mdx` or `content/home/v2/hi.mdx` |
+
+Grantha checks the selected version first, then shared guides. In each location it tries the requested language, the fallback language and finally the unqualified file. A page unique to another release stays in that release.
+
+Use links like `[Read the guide](/guides/setup)` in Markdown. Internal guide, reference and OpenAPI links inherit the current version and language. Use a complete path like `/en/v1/guides/setup` to link to a specific release.
+
+## Translate the interface
+
+Add a JSON dictionary that maps English interface text to your translation. Copy `content/i18n/hi.json` to start another language. Preserve placeholders such as `{version}`. Missing entries use the fallback dictionary, then the original text.
+
+```json title="content/i18n/hi.json"
+{
+  "Guides": "गाइड",
+  "Copy cURL": "cURL कॉपी करें",
+  "Switch to {version}": "{version} पर जाएँ"
+}
+```
+
+## Translate OpenAPI text
+
+Write translations by tag name and operation ID. Keep property names, enum values, keys and URLs unchanged. The same translation can be reused across versions.
+
+```yaml title="content/translations/hi.yaml"
+tags:
+  Users: उपयोगकर्ता
+operations:
+  listUsers:
+    summary: उपयोगकर्ताओं की सूची
+    description: एक पेज के उपयोगकर्ता देखें।
+```
+
+Put overrides in `content/translations/v2/hi.yaml`. A matching version file takes precedence over the shared file. You can inspect the result in the [current OpenAPI download](/openapi.json).
+
+## Translate a parameter or schema
+
+For individual descriptions, Grantha accepts a text-only subset of [OpenAPI Overlay](https://spec.openapis.org/overlay/v1.1.0.html) 1.0 and 1.1. Add an `.overlay.yaml` file beside the matching translation. This example uses the first query parameter in the v2 sandbox.
+
+```yaml title="content/translations/v2/hi.overlay.yaml"
+overlay: 1.1.0
+info: { title: Hindi labels, version: "1" }
+actions:
+  - target: "$.paths['/v2/users'].get.parameters[0]"
+    update:
+      description: एक पेज पर दिखने वाले उपयोगकर्ताओं की संख्या।
+```
+
+Targets can use child names, quoted keys, indexes and wildcards. Only string updates to `summary`, `description`, `title` and `x-displayName` are supported on documentation objects. No removal, copying, filters or scripts. Missing targets are skipped so shared translations can span releases. To translate a reused schema, target its definition under `$.components.schemas`.
+
+Translations are maintained in your repository. Run `npm run check:spec` after changes and review each language with `npm run dev`.

@@ -1,0 +1,54 @@
+---
+title: Quickstart
+description: Create a Grantha.dev site and run your first request using the included sandbox.
+---
+
+Grantha.dev turns an OpenAPI document and MDX guides into a Next.js site. The starter includes an editable [MDX homepage](/guides/customize) and a local sandbox with sample users, teams and projects.
+
+## Create a site
+
+Use Node.js 22.19 or newer and npm. Choose a new or empty folder.
+
+<Details title="Working from a checkout before the first npm release?">
+  Until `create-grantha` is published, clone the [Grantha repository](https://github.com/Rugved1652/grantha.dev) and run these commands from its root.
+
+  ```sh title="Local package"
+  npm ci
+  npm run pack:cli
+  npx --yes --package=./dist/create-grantha-0.1.0.tgz create-grantha ../my-docs --example
+  cd ../my-docs
+  npm run dev
+  ```
+</Details>
+
+Once the CLI is published, create a project from any directory.
+
+```sh title="Terminal"
+npx create-grantha@latest my-docs --example
+cd my-docs
+npm run dev
+```
+
+The default starter and `--example` include the same complete sandbox. Open [localhost:3000](http://localhost:3000). Run `npx create-grantha@latest` without a folder to choose one interactively. Pass `--no-install` if you want to run `npm ci` yourself.
+
+Already have an API? Create the site with your spec in one command.
+
+```sh title="Terminal"
+npx create-grantha@latest my-docs --spec ./openapi.yaml
+```
+
+## Send your first request
+
+Try the sandbox below or open its [standalone reference](/reference/list-users). Set `limit` to `2`, choose **Send request**, then select **Timing** to compare the time to first headers with the time to read the body.
+
+<Playground />
+
+Next, follow the [event guide](/guides/events) to deliver a webhook, subscribe over WebSockets and call an MCP tool. Try a client from the [SDK examples](/sdks). Switch versions or languages in the sidebar to compare the same instructions.
+
+## Make it yours
+
+1. [Connect an OpenAPI document](/guides/openapi) to replace the example API and generate your reference.
+2. [Write a guide](/guides/writing-mdx) in `content/docs/` and embed a request with its operation ID.
+3. [Edit the homepage](/guides/customize) in `content/home/index.mdx` and set your brand.
+4. Add [API versions](/guides/versions) and [languages](/guides/localization) when your readers need them.
+5. [Publish your site](/guides/deployment) with a Next.js host or a static build.

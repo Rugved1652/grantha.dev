@@ -1,0 +1,522 @@
+openapi: 3.1.0
+info:
+  title: Grantha.dev API
+  version: 1.0.0
+  description: Manage users, teams, and projects in your workspace.
+externalDocs:
+  url: /guides/introduction
+  description: Sandbox guide
+x-sdks:
+  - name: openapi-fetch
+    language: TypeScript
+    package: openapi-fetch
+    description: Use a typed browser client with the sandbox. Save the OpenAPI document as `openapi.json` in your app before generating the types.
+    install: |-
+      npm install openapi-fetch
+      npm install --save-dev openapi-typescript typescript
+      npx openapi-typescript ./openapi.json -o ./schema.d.ts
+    usage: |-
+      import createClient from 'openapi-fetch';
+      import type { paths } from './schema';
+
+      const client = createClient<paths>({ baseUrl: '/sandbox' });
+      const { data, error } = await client.GET('/v1/users', {
+        params: { query: { limit: 2 } },
+      });
+      console.log(error ?? data);
+    documentation: https://openapi-ts.dev/openapi-fetch/
+    repository: https://github.com/openapi-ts/openapi-typescript
+  - name: Fetch
+    language: JavaScript
+    description: Open a browser console on this site to test a webhook with the built-in Fetch API.
+    usage: |-
+      const delivery = await fetch('/sandbox/v1/webhooks/test', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: 'evt_01', type: 'user.created', user_id: 'usr_01HQ8X',
+        }),
+      });
+      console.log(await delivery.json());
+    documentation: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API
+x-websockets:
+  - name: workspace
+    title: Workspace events
+    url: /sandbox/v1/socket
+    description: Subscribe to user.created to receive a sample event. Publish another event or ping the server to measure the round trip.
+    messages:
+      - title: Subscribe
+        example: {type: subscribe, topic: user.created}
+      - title: Publish an event
+        example: {type: publish}
+      - title: Ping
+        example: {type: ping}
+      - title: Unsubscribe
+        example: {type: unsubscribe}
+    incoming:
+      type: user.created
+      user_id: usr_01HQ8X
+      sequence: 3
+      version: v1
+      created_at: '2026-04-16T09:30:00Z'
+x-mcp:
+  title: Workspace tools
+  description: Use the sandbox server to look up a member, read the directory or prepare a prompt. It returns sample data without calling an AI model.
+  protocolVersion: '2025-06-18'
+  servers:
+    - url: /sandbox/v1/mcp
+  externalDocs:
+    url: https://modelcontextprotocol.io/specification/latest
+    description: MCP specification
+  capabilities:
+    tools: {listChanged: false}
+    resources: {subscribe: false}
+    prompts: {}
+  tools:
+    - name: getUser
+      title: Look up a user
+      description: Read a workspace profile using its unique identifier.
+      tags: [Users]
+      inputSchema:
+        type: object
+        properties:
+          user_id: {type: string, description: Workspace user ID}
+        required: [user_id]
+      outputSchema:
+        $ref: '#/components/schemas/User'
+  resources:
+    - name: workspace-users
+      uri: 'workspace://users'
+      description: The member directory for the current workspace.
+      mimeType: application/json
+  prompts:
+    - name: summarize-profile
+      title: Summarize a profile
+      description: Prepare a short profile summary for a teammate.
+      arguments:
+        - name: user_id
+          description: The member to look up.
+          required: true
+servers:
+  - url: /sandbox
+    description: Sandbox
+tags:
+  - name: Users
+    description: Create accounts, update profiles, and manage access.
+  - name: Teams
+    description: Organize workspace members into teams.
+  - name: Projects
+    description: Create projects and retrieve project details.
+  - name: Webhooks
+    description: Inspect destinations for event notifications.
+  - name: Events
+    description: Read recent activity across your workspace.
+paths:
+  /v1/users:
+    get:
+      tags: [Users]
+      operationId: listUsers
+      externalDocs:
+        url: /guides/pagination
+        description: Pagination guide
+      x-codeSamples:
+        - lang: TypeScript
+          label: TypeScript · openapi-fetch
+          source: |-
+            const { data, error } = await client.GET('/v1/users', {
+              params: { query: { limit: 2 } },
+            });
+            console.log(error ?? data);
+        - lang: JavaScript
+          label: JavaScript · browser
+          source: |-
+            const response = await fetch('/sandbox/v1/users?limit=2');
+            const { data } = await response.json();
+            console.table(data);
+      summary: List users
+      description: Returns a paginated list of users in your workspace, sorted by creation date with the newest users first.
+      parameters:
+        - name: limit
+          in: query
+          description: The number of users to return per page. Must be between 1 and 100.
+          schema: {type: integer, minimum: 1, maximum: 100, default: 10}
+        - name: cursor
+          in: query
+          description: A cursor for pagination. Use the `next_cursor` value from a previous response.
+          schema: {type: string}
+        - name: status
+          in: query
+          description: Filter users by their account status.
+          schema: {$ref: '#/components/schemas/Status'}
+      responses:
+        '200':
+          description: A paginated list of users.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, next_cursor]
+                properties:
+                  data:
+                    type: array
+                    items: {$ref: '#/components/schemas/User'}
+                    description: Users matching the requested filters.
+                  next_cursor:
+                    type: [string, 'null']
+                    description: Pass this value as `cursor` to fetch the next page. Null on the last page.
+              example:
+                data:
+                  - id: usr_01HQ8X
+                    name: Olivia Martin
+                    email: olivia@example.com
+                    status: active
+                    created_at: '2026-04-16T09:30:00Z'
+                  - id: usr_02JP4Y
+                    name: Jackson Lee
+                    email: jackson@example.com
+                    status: invited
+                    created_at: '2026-04-15T09:31:00Z'
+                next_cursor: usr_02JP4Y
+        '400': {$ref: '#/components/responses/Invalid'}
+    post:
+      tags: [Users]
+      operationId: createUser
+      summary: Create a user
+      description: Invite a new user by email. The sandbox returns a preview without sending an invitation or saving the user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Invitation'}
+      responses:
+        '201':
+          description: The invited user.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/User'}
+              example: {id: usr_preview, name: Sam Rivera, email: sam@example.com, status: invited, created_at: '2026-04-17T12:00:00Z'}
+        '400': {$ref: '#/components/responses/Invalid'}
+  /v1/users/{user_id}:
+    parameters:
+      - name: user_id
+        in: path
+        description: The unique identifier of the user.
+        required: true
+        schema: {type: string, example: usr_01HQ8X}
+    get:
+      tags: [Users]
+      operationId: getUser
+      x-codeSamples:
+        - lang: TypeScript
+          label: TypeScript · openapi-fetch
+          source: |-
+            const { data } = await client.GET('/v1/users/{user_id}', {
+              params: { path: { user_id: 'usr_01HQ8X' } },
+            });
+            console.log(data);
+      summary: Get a user
+      description: Retrieve a single workspace user by ID.
+      responses:
+        '200': {$ref: '#/components/responses/User'}
+        '404': {$ref: '#/components/responses/Missing'}
+    patch:
+      tags: [Users]
+      operationId: updateUser
+      summary: Update a user
+      description: Edit a user's display name or status. Changes in the sandbox last for one request.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              properties:
+                name: {type: string, description: The new display name.}
+                status: {$ref: '#/components/schemas/Status'}
+            examples:
+              rename:
+                summary: Change display name
+                value: {name: Olivia M.}
+              deactivate:
+                summary: Deactivate account
+                value: {status: inactive}
+      responses:
+        '200': {$ref: '#/components/responses/User'}
+        '400': {$ref: '#/components/responses/Invalid'}
+        '404': {$ref: '#/components/responses/Missing'}
+    delete:
+      tags: [Users]
+      operationId: deleteUser
+      summary: Delete a user
+      description: Remove a user from the workspace. The sandbox checks the ID and returns an empty response without deleting data.
+      responses:
+        '204': {description: The user was removed. No response body is returned.}
+        '404': {$ref: '#/components/responses/Missing'}
+  /v1/teams:
+    get:
+      tags: [Teams]
+      operationId: listTeams
+      summary: List teams
+      description: Retrieve every team in this workspace.
+      responses:
+        '200':
+          description: The workspace teams.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Team'}
+    post:
+      tags: [Teams]
+      operationId: createTeam
+      summary: Create a team
+      description: Preview a new team with no members. This sandbox operation does not save changes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: {type: string, description: A team name., example: Studio}
+      responses:
+        '201':
+          description: The new team.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Team'}
+              example: {id: tm_preview, name: Studio, members: 0}
+        '400': {$ref: '#/components/responses/Invalid'}
+  /v1/teams/{team_id}:
+    get:
+      tags: [Teams]
+      operationId: getTeam
+      summary: Get a team
+      description: Look up a team and its member count.
+      parameters:
+        - name: team_id
+          in: path
+          required: true
+          schema: {type: string, example: tm_01}
+      responses:
+        '200':
+          description: The selected team.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Team'}
+        '404': {$ref: '#/components/responses/Missing'}
+  /v1/projects:
+    get:
+      tags: [Projects]
+      operationId: listProjects
+      summary: List projects
+      description: List projects across teams or narrow the results to a single team.
+      parameters:
+        - name: team_id
+          in: query
+          description: Only include projects owned by this team.
+          schema: {type: string}
+      responses:
+        '200':
+          description: Projects in the workspace.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Project'}
+  /v1/projects/{project_id}:
+    get:
+      tags: [Projects]
+      operationId: getProject
+      summary: Get a project
+      description: Retrieve the project name and owning team by ID.
+      parameters:
+        - name: project_id
+          in: path
+          required: true
+          schema: {type: string, example: prj_01}
+      responses:
+        '200':
+          description: The selected project.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Project'}
+        '404': {$ref: '#/components/responses/Missing'}
+  /v1/webhooks:
+    get:
+      operationId: listWebhooks
+      tags: [Webhooks]
+      summary: List webhooks
+      description: View registered webhook destinations. Use `grantha_demo` as a bearer token or API key to try this request.
+      security:
+        - bearerAuth: []
+        - apiKey: []
+      responses:
+        '200':
+          description: Registered destinations.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: {type: string, example: wh_01}
+                    url: {type: string, format: uri, example: 'http://localhost:3000/sandbox/v1/webhooks/test'}
+        '401':
+          description: The token is missing or incorrect.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {error: Invalid sandbox token.}
+  /v1/events:
+    get:
+      tags: [Events]
+      operationId: listEvents
+      summary: List events
+      description: Inspect the latest workspace activity. You can also test your saved credentials here.
+      security:
+        - {}
+        - bearerAuth: []
+        - apiKey: []
+      responses:
+        '200':
+          description: Recent events.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type: {type: string, example: user.created}
+                    user_id: {type: string, example: usr_01HQ8X}
+        '401':
+          description: Invalid credentials.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {error: Invalid sandbox token.}
+  /v1/webhooks/test:
+    post:
+      operationId: testWebhook
+      summary: Test a webhook
+      tags: [Webhooks]
+      description: Send a user.created event to the built-in receiver. It acknowledges delivery and discards the payload. No external URL is contacted.
+      externalDocs:
+        url: /guides/events
+        description: Events guide
+      requestBody: {$ref: '#/components/requestBodies/UserCreated'}
+      responses:
+        '202': {$ref: '#/components/responses/Accepted'}
+        '400': {description: 'Include an id, user_id and the event type user.created.'}
+webhooks:
+  userCreated:
+    post:
+      operationId: receiveUserCreated
+      summary: User created
+      description: Your receiver should accept this payload and acknowledge the event. Try the sample receiver to see the exchange.
+      externalDocs:
+        url: /reference/test-webhook
+        description: Test the receiver
+      requestBody: {$ref: '#/components/requestBodies/UserCreated'}
+      responses:
+        '202': {$ref: '#/components/responses/Accepted'}
+components:
+  requestBodies:
+    UserCreated:
+      required: true
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/UserCreated'}
+          examples:
+            initial:
+              summary: New member
+              value: {id: evt_01, type: user.created, user_id: usr_01HQ8X}
+            retry:
+              summary: Invited member
+              value: {id: evt_02, type: user.created, user_id: usr_02JP4Y}
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: Use grantha_demo as the sandbox key.
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Use grantha_demo as the sandbox token.
+  schemas:
+    UserCreated:
+      type: object
+      required: [id, type, user_id]
+      properties:
+        id: {type: string, minLength: 1, example: evt_01}
+        type: {type: string, enum: [user.created]}
+        user_id: {type: string, minLength: 1, example: usr_01HQ8X}
+    Status:
+      type: string
+      enum: [active, inactive, invited]
+    Invitation:
+      type: object
+      required: [name, email]
+      properties:
+        name: {type: string, description: The user's full name., example: Sam Rivera}
+        email: {type: string, format: email, description: The user's email address., example: sam@example.com}
+    User:
+      type: object
+      required: [id, name, email, status, created_at]
+      properties:
+        id: {type: string, example: usr_01HQ8X, description: Unique user ID.}
+        name: {type: string, example: Olivia Martin}
+        email: {type: string, format: email, example: olivia@example.com}
+        status: {$ref: '#/components/schemas/Status'}
+        created_at: {type: string, format: date-time, example: '2026-04-16T09:30:00Z'}
+    Team:
+      type: object
+      properties:
+        id: {type: string, example: tm_01}
+        name: {type: string, example: Design}
+        members: {type: integer, example: 6}
+    Project:
+      type: object
+      properties:
+        id: {type: string, example: prj_01}
+        team_id: {type: string, example: tm_01}
+        name: {type: string, example: Mobile}
+    Error:
+      type: object
+      properties:
+        error: {type: string}
+  responses:
+    Accepted:
+      description: The receiver accepted the event.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [accepted, event_id, user_id, received_at]
+            properties:
+              accepted: {type: boolean, example: true}
+              event_id: {type: string, example: evt_01}
+              user_id: {type: string, example: usr_01HQ8X}
+              received_at: {type: string, format: date-time, example: '2026-04-16T09:30:00Z'}
+    Invalid:
+      description: Invalid request parameters or body.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example: {error: Invalid request.}
+    Missing:
+      description: No matching resource was found.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example: {error: Resource not found.}
+    User:
+      description: The matching user.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/User'}

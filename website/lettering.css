@@ -1,0 +1,227 @@
+.heroMotion {
+  position: relative;
+  width: min(100%, 1880px, max(1160px, 152svh));
+  margin: 0 auto;
+  --motion-duration: 8.6s;
+  /* Enter mid-stroke so even the first paint includes the ribbon. */
+  --phase: -2.05s;
+  --motion-state: running;
+}
+.heroMotion[data-paused='true'] {
+  --motion-state: paused;
+}
+.heroMotion > button {
+  position: absolute;
+  z-index: 1;
+  right: clamp(20px, 5%, 80px);
+  bottom: 3%;
+  width: 34px;
+  height: 34px;
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--body);
+}
+.heroMotion > button::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+.heroMotion > button:hover {
+  background: var(--soft);
+  color: var(--accent-ink);
+}
+.wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--action);
+  fill: var(--ink);
+  --meet-extra: 90;
+  --dev-extra: 90;
+  --t-shift: 0px;
+  --name-shift: 0px;
+}
+.stackedWordmark {
+  display: none;
+  --meet-extra: 96;
+  --dev-extra: 64;
+  --t-shift: 48px;
+  --name-shift: -32px;
+}
+.wordmark .inkRibbon {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100 100;
+  animation-name: traceRibbon;
+  animation-timing-function: linear;
+}
+.wordmark .heroArt {
+  transform-origin: center;
+  animation-name: expandArtwork;
+  animation-timing-function: ease-in-out;
+}
+/* The 68-unit E strokes and their adjacent letters share the same motion. */
+.moveMeet,
+.moveT {
+  --lag: -0.4s;
+}
+.moveName {
+  --lag: 0.48s;
+}
+.moveMeet {
+  --travel: calc(var(--t-shift) - var(--meet-extra) * 1px);
+}
+.moveT {
+  --travel: var(--t-shift);
+}
+.moveName {
+  --travel: var(--name-shift);
+}
+.moveV {
+  --travel: calc(var(--dev-extra) * 1px);
+}
+.stretchMeet,
+.stretchDev {
+  --travel: 0px;
+}
+.stretchMeet {
+  --scale: calc(1 + var(--meet-extra) / 68);
+}
+.stretchDev {
+  --scale: calc(1 + var(--dev-extra) / 68);
+}
+.wordmark :is(.moveMeet, .moveT, .moveName, .stretchMeet, .stretchDev, .moveV) {
+  animation-name: openLetters;
+  animation-timing-function: cubic-bezier(0.46, 0.03, 0.32, 1);
+}
+.wordmark .domainDot {
+  animation-name: dotBounce;
+  animation-timing-function: ease-in-out;
+}
+.wordmark
+  :is(
+    .inkRibbon,
+    .heroArt,
+    .moveMeet,
+    .moveT,
+    .moveName,
+    .stretchMeet,
+    .stretchDev,
+    .moveV,
+    .domainDot
+  ) {
+  animation-duration: var(--motion-duration);
+  animation-delay: calc(var(--phase) + var(--lag, 0s));
+  animation-iteration-count: infinite;
+  animation-play-state: var(--motion-state);
+}
+@keyframes traceRibbon {
+  0% {
+    stroke-dashoffset: 100;
+    stroke-width: 26;
+  }
+  15% {
+    stroke-dashoffset: 58;
+    stroke-width: 36;
+  }
+  32% {
+    stroke-dashoffset: 15;
+    stroke-width: 45;
+  }
+  40% {
+    stroke-dashoffset: 0;
+    stroke-width: 48;
+  }
+  46% {
+    stroke-dashoffset: 0;
+    stroke-width: 50;
+  }
+  65% {
+    stroke-dashoffset: -48;
+    stroke-width: 51;
+  }
+  78% {
+    stroke-dashoffset: -76;
+    stroke-width: 45;
+  }
+  88%,
+  100% {
+    stroke-dashoffset: -100;
+    stroke-width: 29;
+  }
+}
+@keyframes openLetters {
+  0%,
+  6%,
+  90%,
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+  27%,
+  68% {
+    transform: translateX(var(--travel, 0px)) scaleX(var(--scale, 1));
+  }
+}
+@keyframes expandArtwork {
+  0%,
+  100% {
+    transform: scale(0.905);
+  }
+  45% {
+    transform: scale(1);
+  }
+  80% {
+    transform: scale(1.037);
+  }
+}
+@keyframes dotBounce {
+  0%,
+  25%,
+  38%,
+  68%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  30%,
+  73% {
+    transform: translateY(-22px);
+  }
+  34%,
+  77% {
+    transform: translateY(3px);
+  }
+}
+@media (max-width: 660px) {
+  .heroMotion {
+    width: min(100%, 488px);
+  }
+  .wideWordmark {
+    display: none;
+  }
+  .stackedWordmark {
+    display: block;
+  }
+  .heroMotion > button {
+    bottom: 0;
+    right: 4%;
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce), (scripting: none), print {
+  .heroMotion > button {
+    display: none;
+  }
+  .heroMotion .wordmark * {
+    animation: none;
+  }
+  .wordmark .inkRibbon {
+    stroke-width: 48;
+  }
+  .wordmark :is(.moveMeet, .moveT, .moveName, .stretchMeet, .stretchDev, .moveV) {
+    transform: translateX(var(--travel, 0px)) scaleX(var(--scale, 1));
+  }
+}

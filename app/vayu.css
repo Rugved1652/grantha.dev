@@ -1,0 +1,48 @@
+/* Vayu UI utilities use Grantha's palette in both themes. The site owns
+   its reset, so Tailwind Preflight stays out of authored Markdown and code. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '../ui/components/Select/select.css';
+@source '../ui';
+@source '../containers';
+@source '../content';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-canvas: var(--page);
+  --color-canvas-content: var(--ink);
+  --color-surface: var(--page);
+  --color-surface-content: var(--ink);
+  --color-elevated: var(--page);
+  --color-elevated-content: var(--ink);
+  --color-sidebar: var(--side);
+  --color-sidebar-content: var(--body);
+  --color-brand: var(--action);
+  --color-brand-ink: var(--accent-ink);
+  --color-brand-content: var(--action-ink);
+  --color-muted: var(--soft);
+  --color-muted-content: var(--muted);
+  --color-border: var(--border);
+  --color-field: var(--border);
+  --color-focus: var(--accent);
+  --color-info: var(--blue);
+  --color-info-content: var(--page);
+  --color-success: var(--success);
+  --color-success-content: var(--page);
+  --color-destructive: var(--danger);
+  --color-destructive-content: var(--page);
+  --color-warning: var(--warning);
+  --color-warning-content: var(--page);
+  --radius-control: var(--round);
+  --radius-surface: var(--radius);
+  --radius-overlay: var(--radius);
+  --shadow-control: var(--shadow-sm);
+  --shadow-surface: var(--shadow-sm);
+  --shadow-elevated: var(--shadow);
+  --font-primary: var(--font);
+  --font-secondary: var(--font);
+  --font-mono: var(--mono);
+  --text-h5: 1rem;
+  --text-para: 0.9375rem;
+}

@@ -1,0 +1,344 @@
+.product {
+  --plan-pad: clamp(19px, 2.25vw, 32px);
+  --plan-gap: clamp(15px, 1.7vw, 24px);
+  --plan-round: calc(var(--radius) + 5px);
+}
+.pricingIntro {
+  padding: clamp(48px, 5.3vw, 84px) 0 clamp(42px, 4.5vw, 68px);
+  background: linear-gradient(var(--page) 38%, var(--product-tint));
+}
+.planHeading {
+  text-align: center;
+  margin-bottom: clamp(32px, 3.15vw, 52px);
+}
+.planHeading .sectionLabel {
+  justify-content: center;
+  margin-bottom: 15px;
+}
+.planHeading .sectionLabel::after {
+  content: '';
+  width: 18px;
+  height: 3px;
+  background: var(--action);
+}
+.planHeading p,
+.feedbackPage .sectionLabel ~ p,
+.privacyPage > p,
+.privacyPage li,
+.planSplit .sectionLabel ~ p {
+  color: var(--body);
+  font-size: clamp(15px, 1.25vw, 17px);
+  line-height: 1.65;
+  margin-top: 20px;
+}
+.planGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--plan-gap);
+}
+.planCard {
+  scroll-margin-top: var(--plan-gap);
+  display: grid;
+  grid-row: span 6;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: var(--plan-pad);
+  background: var(--page);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--plan-round);
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+}
+.planCard[data-plan='cloud'] {
+  border-color: var(--action);
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--action) 12%, transparent);
+}
+.planCard[data-plan='cloud']::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 146px;
+  z-index: -1;
+  background:
+    radial-gradient(color-mix(in srgb, var(--action) 33%, transparent) 0.8px, transparent 1px)
+      center / 13px 13px,
+    var(--accent-soft);
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+.planTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.planArt {
+  flex: none;
+  margin-left: -4px;
+}
+.planTop span {
+  padding: 4px 10px;
+  background: var(--soft);
+  border-radius: 999px;
+  color: var(--body);
+  font-weight: 580;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
+.planCard[data-plan='cloud'] .planTop span {
+  color: var(--action-ink);
+  background: var(--action);
+}
+.product .planCard h2 {
+  font-size: clamp(25px, 2vw, 29px);
+  letter-spacing: -0.04em;
+}
+.planCard > p {
+  margin: 7px 0 0;
+  color: var(--body);
+  font-size: 14.5px;
+}
+.price {
+  margin-block: 21px;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  color: var(--body);
+}
+.price strong {
+  font-size: clamp(39px, 3.6vw, 52px);
+  font-weight: 710;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.057em;
+}
+.product .planButton,
+.product .interestSubmit {
+  border-radius: var(--round);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  gap: 10px;
+  font: 610 14.5px/1 var(--font);
+  text-decoration: none;
+  padding-inline: 12px;
+  color: var(--ink);
+  background: var(--page);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.product .planButton:hover {
+  background: var(--soft);
+  border-color: var(--muted);
+}
+.product .planCard[data-plan='cloud'] .planButton,
+.product .interestSubmit {
+  background: var(--action);
+  border-color: var(--action-edge);
+  color: var(--action-ink);
+}
+.product .planCard[data-plan='cloud'] .planButton:hover,
+.product .interestSubmit:hover {
+  background: var(--action-hover);
+}
+.planCard ul {
+  padding: 21px 0 0;
+  margin: 23px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--body);
+  list-style: none;
+}
+.planCard li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.55;
+}
+.planCard li + li {
+  margin-top: 10px;
+}
+.planCard li svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--accent-ink);
+  stroke-width: 2.35;
+}
+.planFootnote {
+  margin: 22px auto 0;
+  color: var(--body);
+  font-size: 13px;
+  text-align: center;
+  text-wrap: balance;
+}
+.services {
+  background: var(--side);
+  border-block: 1px solid var(--line);
+}
+.product .planSplit {
+  padding-block: var(--product-space);
+  display: grid;
+  grid-template-columns: 0.9fr 1.55fr;
+  gap: clamp(28px, 7vw, 115px);
+}
+.planSplit .sectionLabel ~ h2 {
+  font-size: clamp(36px, 3.5vw, 52px);
+  text-wrap: balance;
+}
+.planSplit .sectionLabel ~ p {
+  max-width: 40ch;
+}
+.product .textAction {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--accent-ink);
+  min-height: 36px;
+  padding: 0;
+  font: 575 14px/1.5 var(--font);
+  text-align: left;
+}
+.textAction:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.serviceRows article {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 24px;
+}
+.serviceRows article + article {
+  border-top: 1px solid var(--border);
+  padding-top: 21px;
+  margin-top: 21px;
+}
+.serviceRows article > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+}
+.serviceRows h3 {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  font-weight: 650;
+}
+.serviceRows p {
+  margin-top: 5px;
+  color: var(--body);
+  max-width: 52ch;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.serviceRows span {
+  font: 570 14px/1.8 var(--mono);
+}
+.planFaq .textAction {
+  margin-top: 20px;
+}
+.planQuestions > div {
+  border-top: 1px solid var(--border);
+}
+.planQuestions > div:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.planQuestions button {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  padding: 21px 0;
+  gap: 15px;
+  letter-spacing: -0.02em;
+  font: 610 16px/1.45 var(--font);
+}
+.planQuestions button:hover {
+  color: var(--accent-ink);
+}
+.planQuestions button svg {
+  flex: none;
+  color: var(--accent-ink);
+}
+.planQuestions button[aria-expanded='true'] svg {
+  transform: rotate(45deg);
+}
+.planQuestions p {
+  color: var(--body);
+  font: 400 15px/1.68 var(--font);
+  padding: 0 18px 21px 0;
+}
+.product:has(.pricingIntro, .privacyPage, .feedbackPage) .productFooter {
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 940px) {
+  .product .planSplit {
+    gap: 32px;
+  }
+  .planGrid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 540px;
+    margin-inline: auto;
+    gap: 22px;
+  }
+  .planCard {
+    --plan-pad: clamp(20px, 4.9vw, 32px);
+    grid-row: auto;
+    grid-template-rows: auto;
+  }
+  .planFootnote {
+    max-width: 510px;
+  }
+}
+@media (max-width: 760px) {
+  .product .planSplit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .planSplit .sectionLabel ~ p {
+    max-width: 54ch;
+    margin-top: 13px;
+  }
+  .planFaq .textAction {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 540px) {
+  .planHeading br {
+    display: none;
+  }
+  .planHeading h1 {
+    max-width: 10em;
+    font-size: clamp(38px, 10.5vw, 49px);
+  }
+  .planHeading p {
+    text-wrap: pretty;
+  }
+  .planHeading .sectionLabel {
+    margin-bottom: 12px;
+  }
+  .serviceRows article {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .serviceRows article > div:last-child {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .serviceRows article + article {
+    padding-top: 17px;
+    margin-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planQuestions button svg,
+  .planButton svg {
+    transition: transform 150ms ease;
+  }
+  .planButton:hover svg {
+    transform: translateX(3px);
+  }
+}

@@ -1,0 +1,6 @@
+type: object
+required: [title]
+properties:
+  title: {type: string, example: The Glass City}
+  id: {type: integer, example: 12, readOnly: true}
+  owner: {type: string, writeOnly: true, example: Administrator}

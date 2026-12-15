@@ -1,0 +1,524 @@
+@import './demo.css';
+@import './lettering.css';
+@import './workflow.css';
+@import './showcase.css';
+
+main:has(> .product) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.product {
+  --product-gutter: clamp(24px, 6vw, 96px);
+  --product-interior: min(1160px, calc(100% - 2 * var(--product-gutter)));
+  --product-space: clamp(66px, 6.8vw, 108px);
+  --product-tint: color-mix(in srgb, var(--action) 4%, var(--page));
+  overflow: clip;
+  letter-spacing: -0.013em;
+}
+.productWidth {
+  margin-inline: auto;
+  width: var(--product-interior);
+}
+.productHeader {
+  position: relative;
+  z-index: 2;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+}
+.productHeader .productWidth,
+.productHeader nav,
+.productGitHub,
+.productActions,
+.productActions a,
+.productBadges,
+.productBadges a,
+.licenseHeading,
+.productFooter .productWidth,
+.productFooter nav,
+.productFooter a {
+  display: flex;
+  align-items: center;
+}
+.productHeader .productWidth {
+  gap: 22px;
+  height: 72px;
+}
+.productHeader .brand {
+  letter-spacing: -1.14px;
+  font-weight: 755;
+}
+.productHeader nav {
+  gap: clamp(22px, 2.4vw, 36px);
+  margin: 0 auto;
+  font-size: 14px;
+  font-weight: 510;
+  color: var(--body);
+}
+.productHeader .theme {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  margin-right: -9px;
+  padding: 0;
+}
+.productHeader .theme:hover,
+.licenseHeading button:hover {
+  background: var(--soft);
+}
+.productHeader nav a[aria-current],
+.productHeader nav a:hover,
+.productFooter a:hover,
+.sectionHeading a:hover {
+  color: var(--accent-ink);
+}
+.productMenu {
+  display: none;
+}
+.productGitHub {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--page);
+  border-radius: 10px;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 590;
+  height: 40px;
+  padding-inline: 16px;
+}
+.productGitHub:hover {
+  background: var(--body);
+  border-color: var(--body);
+}
+.productHero {
+  overflow: clip;
+  padding: clamp(12px, 1.4vw, 25px) 0 var(--product-space);
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+}
+.productCopy {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-block: clamp(11px, 1vw, 24px) clamp(48px, 4.8vw, 78px);
+}
+.productBadges {
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 17px;
+}
+.productBadges a,
+.productBadges > button {
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font: 550 12.5px/1.38 var(--font);
+  background: var(--page);
+  color: var(--body);
+  letter-spacing: -0.012em;
+}
+.productBadges a {
+  background: var(--product-tint);
+  border-color: color-mix(in srgb, var(--action) 33%, var(--page));
+  color: var(--accent-ink);
+}
+.productBadges svg,
+.productActions a svg {
+  stroke-width: 2;
+}
+.productBadges a:hover,
+.productBadges > button:hover {
+  color: var(--accent-ink);
+  border-color: var(--action);
+}
+.productLicense {
+  width: min(600px, calc(100% - 32px));
+}
+.productLicense form {
+  display: grid;
+  gap: 18px;
+  padding: 22px 24px;
+}
+.productLicense .licenseHeading {
+  gap: 10px;
+  color: var(--accent-ink);
+}
+.product .licenseHeading h2 {
+  color: var(--ink);
+  font-size: 21px;
+  letter-spacing: -0.025em;
+}
+.licenseHeading button {
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  margin-left: auto;
+  color: var(--body);
+}
+.productHero:has(dialog[open]) .heroMotion {
+  --motion-state: paused;
+}
+.licenseText {
+  max-height: min(58svh, 520px);
+  overflow: auto;
+  text-align: left;
+  font: 14px/1.6 var(--font);
+  letter-spacing: normal;
+  color: var(--body);
+}
+.licenseText p + p {
+  margin-top: 1em;
+}
+.licenseText p:first-child {
+  font-weight: 580;
+}
+.licenseText:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.productLicense .copy {
+  width: auto;
+  border: 1px solid var(--border);
+  background: var(--soft);
+  color: var(--ink);
+  height: 38px;
+  border-radius: 8px;
+}
+.product h1 {
+  font-size: clamp(37px, 4.15vw, 64px);
+  line-height: 1.09;
+  font-weight: 775;
+  letter-spacing: -0.057em;
+  text-wrap: balance;
+}
+.product h1 span {
+  position: relative;
+  display: inline-block;
+}
+.product h1 svg {
+  position: absolute;
+  right: -0.03em;
+  bottom: -0.17em;
+  width: 69%;
+  height: 0.27em;
+  fill: var(--action);
+  pointer-events: none;
+}
+.productCopy > p {
+  max-width: 666px;
+  margin: 22px auto 0;
+  color: var(--body);
+  font-size: clamp(16px, 1.28vw, 18px);
+  line-height: 1.58;
+  text-wrap: balance;
+}
+.productActions {
+  justify-content: center;
+  margin-top: 26px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.productActions a,
+.productActions .copy {
+  height: 48px;
+  border-radius: 11px;
+}
+.productActions a {
+  gap: 18px;
+  background: var(--action);
+  border: 1px solid var(--action-edge);
+  color: var(--action-ink);
+  font-size: 15px;
+  font-weight: 635;
+  padding-inline: 21px;
+  box-shadow:
+    0 3px 5px #b23a0014,
+    inset 0 1px 0 #ffffff50;
+}
+.productActions a:hover {
+  background: var(--action-hover);
+}
+.productActions .copy {
+  flex-direction: row-reverse;
+  gap: 18px;
+  background: var(--page);
+  border: 1px solid var(--border);
+  font: 490 13px/1 var(--mono);
+  color: var(--ink);
+  padding-inline: 15px;
+  box-shadow: var(--shadow-sm);
+}
+.productActions .copy span::before {
+  content: '$';
+  color: var(--accent-ink);
+  margin-right: 9px;
+}
+.productActions .copy svg {
+  color: var(--muted);
+}
+.productActions .copy.copied svg {
+  color: var(--success);
+}
+.productActions .copy.failed svg {
+  color: var(--danger);
+}
+.productActions .copy:hover,
+.productLicense .copy:hover {
+  border-color: var(--muted);
+}
+.workflow h1,
+.product h2 {
+  font-size: clamp(35px, 3.6vw, 54px);
+  font-weight: 715;
+  letter-spacing: -0.053em;
+  line-height: 1.12;
+}
+.sectionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 560 12px/1.5 var(--mono);
+  color: var(--accent-ink);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 11px;
+}
+.sectionLabel::before {
+  content: '';
+  width: 18px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--action);
+}
+.sectionHeading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 575;
+  margin-bottom: 5px;
+}
+.productFooter .productWidth {
+  padding-block: 32px;
+  gap: 26px;
+  color: var(--body);
+  font-size: 13px;
+  font-weight: 490;
+}
+.productFooter .brand {
+  max-width: none;
+  font-size: 18px;
+  letter-spacing: -0.75px;
+  color: var(--ink);
+}
+.productFooter .brand span {
+  width: 22px;
+}
+.productFooter .productWidth > span {
+  margin-right: auto;
+  font-weight: 400;
+  color: var(--muted);
+}
+.productFooter a {
+  gap: 7px;
+}
+.productFooter nav {
+  gap: inherit;
+  flex-wrap: wrap;
+}
+@media (max-width: 1100px) {
+  .productFooter .productWidth {
+    flex-wrap: wrap;
+    gap: 16px 22px;
+  }
+  .productFooter nav {
+    flex-basis: 100%;
+  }
+}
+@media (min-width: 1101px) and (max-height: 925px) {
+  .productHero {
+    padding-top: 10px;
+  }
+  .productCopy {
+    margin-block: 6px 38px;
+  }
+  .productBadges {
+    margin-bottom: 14px;
+  }
+  .product h1 {
+    font-size: clamp(43px, min(4.15vw, 6.25svh), 56px);
+  }
+  .productCopy > p {
+    margin-top: 18px;
+    font-size: 16px;
+  }
+  .productActions {
+    margin-top: 21px;
+  }
+}
+@media (max-width: 1100px) {
+  .product {
+    --product-gutter: 4vw;
+  }
+  .productHeader nav {
+    gap: 19px;
+    font-size: 13.5px;
+  }
+  .productHeader .productWidth {
+    gap: 14px;
+  }
+  .productGitHub {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 920px) {
+  .product {
+    --product-gutter: clamp(18px, 5vw, 42px);
+  }
+  .productHeader .productWidth {
+    height: 66px;
+    gap: 12px;
+  }
+  .productHeader .theme {
+    margin-left: auto;
+    margin-right: 0;
+  }
+  .productHero {
+    padding-top: 28px;
+  }
+  .productCopy > p {
+    max-width: 600px;
+  }
+  .productFooter .productWidth {
+    flex-wrap: wrap;
+    gap: 16px 23px;
+  }
+  .productMenu {
+    display: flex;
+    order: 1;
+    width: 32px;
+    height: 40px;
+  }
+  .productHeader nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--page);
+    padding: 10px var(--product-gutter) 18px;
+    gap: 0;
+    z-index: 3;
+    box-shadow: 0 18px 23px #1c13080d;
+    border-block: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .productHeader nav[data-open='true'] {
+    display: grid;
+  }
+  .productHeader nav a {
+    padding: 11px 0;
+  }
+}
+@media (max-width: 660px) {
+  .sectionHeading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+  .sectionLabel {
+    font-size: 11px;
+  }
+  .productFooter .productWidth {
+    gap: 15px 18px;
+  }
+  .productFooter nav {
+    flex-basis: 100%;
+  }
+  .productFooter nav a:last-child {
+    margin-left: auto;
+  }
+  .product h1 {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 540px) {
+  .product {
+    --product-space: 54px;
+  }
+  .productHeader .productWidth {
+    gap: 8px;
+  }
+  .productGitHub {
+    height: 35px;
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+  .productHero {
+    padding-top: 16px;
+  }
+  .productCopy {
+    margin: 11px auto 35px;
+  }
+  .productBadges {
+    margin-bottom: 14px;
+  }
+  .productBadges a,
+  .productBadges > button {
+    font-size: 12px;
+  }
+  .product h1 {
+    font-size: clamp(30px, 8.15vw, 42px);
+    max-width: 11.8em;
+  }
+  .productCopy > p {
+    margin-top: 17px;
+    font-size: 15px;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .productActions {
+    margin: 21px auto 0;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .productActions a,
+  .productActions .copy {
+    height: 44px;
+    width: min(100%, 284px);
+    justify-content: center;
+    gap: 14px;
+  }
+  .productActions .copy {
+    font-size: 13px;
+  }
+  .productFooter .productWidth {
+    font-size: 12px;
+    gap: 15px;
+  }
+  .productLicense form {
+    padding: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .productHeader .theme {
+    width: 30px;
+  }
+}
+@media (max-width: 349px) {
+  .productGitHub > span {
+    display: none;
+  }
+}

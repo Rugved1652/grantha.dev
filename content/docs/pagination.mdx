@@ -1,0 +1,20 @@
+---
+title: Pagination
+description: Navigate large collections with cursors and page sizes.
+---
+
+Collection endpoints may split results into pages. Check the endpoint's query parameters for the supported pagination style.
+
+## Cursor pagination
+
+1. Start with a small `limit` and omit the cursor.
+2. Copy the next cursor from the response into the cursor field.
+3. Send again with the same filters. Stop when the next cursor is empty.
+
+<Demo topic="pagination">
+  <Endpoint id="listUsers" />
+</Demo>
+
+## Offset pagination
+
+If an endpoint uses offsets, increase the offset by the number of records returned after each page. Keep the sort order consistent.

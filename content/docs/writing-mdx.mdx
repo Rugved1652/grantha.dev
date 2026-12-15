@@ -1,0 +1,102 @@
+---
+title: Write MDX guides
+description: Add tutorials, embedded requests and endpoint links to your documentation.
+---
+
+Add an MDX file under `content/docs/` with a non-empty `title` in the YAML frontmatter. The `description` is optional. Grantha indexes the title, description, prose and section labels for search.
+
+## Write a tutorial
+
+After setting up the [ping endpoint](/guides/openapi#try-a-small-api), create `content/docs/status.mdx` with this content.
+
+```mdx title="content/docs/status.mdx"
+---
+title: Service status
+description: Check your connection.
+---
+
+## Test the connection
+
+Send a request to see if the API is online.
+
+<Playground id="ping" />
+```
+
+Visit [your local guide](http://localhost:3000/guides/status). Replace `ping` with an `operationId` from your own document if you are using a different API.
+
+## Choose a component
+
+- `<Playground id="ping" />` embeds the request editor, code snippets and response viewer.
+- `<Endpoint id="ping" />` adds a compact link to the generated operation page.
+- `<ApiIntro />` shows the API description from `info.description`.
+- `<Note>Use your test API key.</Note>` adds a highlighted callout.
+
+Without an ID, the first two components use the current operation on a reference page or the first operation in a guide. A missing explicit ID causes the build to fail so you can fix broken references before release.
+
+## Add interactive examples
+
+These blocks work without imports. Start the sample with `npm run dev`, then choose a language to fetch the first two users.
+
+<Tabs label="Request language">
+  <Tab title="cURL">
+    ```sh title="Terminal"
+    curl 'http://localhost:3000/sandbox/v1/users?limit=2'
+    ```
+  </Tab>
+  <Tab title="JavaScript">
+    ```js title="Browser console"
+    const response = await fetch('/sandbox/v1/users?limit=2')
+    const users = await response.json()
+    console.log(users)
+    ```
+  </Tab>
+</Tabs>
+
+Label preview features with a <Badge variant="muted">Beta</Badge> badge. Keep optional explanations in an expandable section.
+
+<Details title="What happens if I exceed the rate limit?">
+  If you receive `429 Too Many Requests`, wait for the interval in the `Retry-After` header before trying again.
+</Details>
+
+<Note type="warning" title="Keep credentials private">
+  Use a public test token in examples. Readers can see the source for every snippet.
+</Note>
+
+```mdx title="Reusable MDX blocks"
+<Tabs label="Client">
+  <Tab title="cURL">Run the request in your terminal.</Tab>
+  <Tab title="JavaScript">Use fetch in your browser.</Tab>
+</Tabs>
+
+<Badge variant="muted">Beta</Badge>
+
+<Details title="When can I retry?">Check Retry-After.</Details>
+
+<Note type="warning" title="Test credentials">Use the demo token.</Note>
+```
+
+Use [version folders](/guides/versions) to change examples across releases and [language folders](/guides/localization) to translate a guide.
+
+## Add context to an endpoint
+
+Use `npm run check:spec` to find each operation URL. For `/reference/ping`, create `content/docs/operations/ping.mdx`. Grantha.dev inserts the content in the reference page and keeps it out of the guide list.
+
+```mdx title="content/docs/operations/ping.mdx"
+---
+title: Understanding service health
+---
+
+A successful response confirms the service can receive requests.
+
+<Note>Use a short timeout for health checks.</Note>
+```
+
+## Order the sidebar
+
+Edit `guideOrder` in `grantha.config.ts` using paths relative to `content/docs/`. For example, `setup/tokens.mdx` appears at `/guides/setup/tokens` and uses the order key `setup/tokens`. A nested `setup/index.mdx` uses `setup`. Other guides follow alphabetically by title. A root `index.mdx` replaces the automatic overview at `/guides`.
+
+Grantha picks up added, renamed and deleted guides while `npm run dev` is running. Page headings become links in the table of contents. Keep headings you want to link to outside tabs and expandable sections.
+
+<Note>
+  MDX can run code during builds. Only accept content from trusted authors and review changes before building.
+</Note>

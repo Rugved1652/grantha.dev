@@ -1,0 +1,21 @@
+---
+title: What's new in v2
+description: Compare the preview with the stable version.
+icon: History
+---
+
+## User totals
+
+[User lists](/reference/list-users) now return `total` alongside `data` and `next_cursor`. A page of two users can have a total of twelve. Existing cursor values still work.
+
+<Endpoint id="listUsers" />
+
+## Workspace usage
+
+Try the new usage endpoint to see the number of users, teams and projects in a single response.
+
+<Playground id="getUsage" />
+
+## Before switching
+
+Use the API version menu to return to v1 for the team, project and event endpoints. The preview runs on a separate sandbox path.

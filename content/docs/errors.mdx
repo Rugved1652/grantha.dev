@@ -1,0 +1,25 @@
+---
+title: Errors
+description: Understand status codes, failed requests, and timing.
+---
+
+The playground displays the actual HTTP status, response headers available to your browser, and response body. Expand **Responses** in the reference to inspect the documented schema for each status.
+
+## Common status codes
+
+- `400` — check parameter types, ranges, and the request body.
+- `401` — verify the authentication scheme and credentials.
+- `404` — check the server, path, and resource ID.
+- `429` — wait before retrying. Check the `Retry-After` header if provided.
+
+<Details title="When can I retry a rate-limited request?">
+  Open **Headers** in the live response. A value of `Retry-After: 60` means wait at least 60 seconds. If the server gives a date, wait until that time. Confirm that the operation is safe to repeat before sending it again.
+</Details>
+
+## Connection failures
+
+If there is no HTTP status, check your connection and the server URL. A cross-origin server must allow requests from this documentation site. The playground stops waiting after 30 seconds and does not follow redirects.
+
+## Response time
+
+Open the timing details after a request. Total time includes the wait for response headers and reading the body, as measured by your browser. This includes network latency.

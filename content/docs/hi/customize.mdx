@@ -1,0 +1,61 @@
+---
+title: साइट सजाएँ
+description: अपने प्रोजेक्ट का होमपेज, ब्रांड, रंग और साइडबार आइकन तय करें।
+---
+
+अपने प्रोजेक्ट में `content/home/index.mdx` खोलें। यहाँ Markdown के साथ गाइड, प्लेग्राउंड और API संदर्भ जोड़ सकते हैं।
+
+## होमपेज बनाएँ
+
+```mdx title="content/home/hi.mdx"
+---
+title: डेवलपर गाइड
+---
+
+<Hero title="पहला अनुरोध भेजें" primary="गाइड पढ़ें" secondary="API आज़माएँ" />
+
+<GuideLinks title="गाइड" limit={3} />
+
+<Resources title="API संदर्भ" />
+```
+
+अलग-अलग भाषाओं के लिए [भाषा सेटिंग](/guides/localization) देखें। `Hero` का शीर्षक और विवरण खाली छोड़ने पर OpenAPI से जानकारी आती है।
+
+## नेविगेशन बदलें
+
+`grantha.config.ts` में `navigation.docs` बदलें। यही लिंक ऊपर और मोबाइल मेन्यू में दिखेंगे। नाम बदलें, क्रम बदलें या अपनी गाइड जोड़ें।
+
+```ts title="grantha.config.ts"
+export const navigation = {
+  docs: [
+    { label: 'Guides', href: '/guides' },
+    { label: 'API Reference', href: '/reference' },
+    { label: 'SDKs', href: '/sdks' },
+    { label: 'Support', href: 'https://example.com/support' },
+  ],
+}
+```
+
+स्थानीय लिंक चुनी हुई भाषा और संस्करण में खुलते हैं। अगर किसी संस्करण में SDK नहीं है, तो उसका लिंक छिप जाता है। `/mcp` और `/websockets` भी इसी तरह काम करते हैं।
+
+## प्लेग्राउंड का परिचय बदलें
+
+`content/reference/index.mdx` में शीर्षक और परिचय लिखें। `<ApiIntro />` से API का विवरण और `<QuickTry />` से डेमो का अनुरोध दिखता है। अपनी API के लिए `<Playground id="ping" />` में सही `operationId` दें। [संस्करण के फ़ोल्डर](/guides/versions) यहाँ भी काम करते हैं।
+
+## ब्रांड और रंग
+
+`grantha.config.ts` में `brand` और `app/icon.svg` में लोगो बदलें। `app/globals.css` में `--accent`, `--accent-ink` और `--action` के मान तय करें। दोनों थीम में रंग जाँचें।
+
+## साइडबार के आइकन
+
+Grantha गाइड के फ़ाइल नाम या शीर्षक और API टैग से Lucide आइकन चुनता है। जैसे `introduction` पर `BookOpen` और `Users` समूह पर `Users`। अनुवाद में भी वही आइकन रहता है।
+
+गाइड के फ्रंटमैटर में `icon: Rocket` जोड़ें। API समूह के लिए OpenAPI के शीर्ष स्तर के टैग में `x-icon` दें।
+
+```yaml title="OpenAPI"
+tags:
+  - name: Billing
+    x-icon: Layers
+```
+
+उपलब्ध आइकन `ui/components/TopicIcon.tsx` में हैं। नया आइकन जोड़ने के लिए उसे इम्पोर्ट करके `icons` में शामिल करें।

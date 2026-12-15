@@ -1,0 +1,56 @@
+overlay: 1.0.0
+info: {title: Shared developer resources in Hindi, version: 1.0.0}
+actions:
+  - target: $.externalDocs
+    update: {description: सैंडबॉक्स गाइड}
+  - target: $['x-sdks'][0]
+    update:
+      description: सैंडबॉक्स में टाइप की जाँच करने वाला ब्राउज़र क्लाइंट आज़माएँ। टाइप बनाने से पहले अपने ऐप में OpenAPI दस्तावेज़ को `openapi.json` नाम से सेव करें।
+  - target: $['x-mcp']
+    update:
+      title: कार्यक्षेत्र के टूल
+      description: सैंडबॉक्स में सदस्य खोजें, सूची पढ़ें या प्रॉम्प्ट बनाएँ। यहाँ किसी AI मॉडल को अनुरोध नहीं भेजा जाता।
+  - target: $['x-mcp'].externalDocs
+    update:
+      description: MCP के विनिर्देश
+  - target: $['x-mcp'].tools[0]
+    update:
+      title: उपयोगकर्ता खोजें
+      description: किसी सदस्य की आईडी से उसकी प्रोफ़ाइल देखें।
+  - target: $['x-mcp'].resources[0]
+    update:
+      description: मौजूदा कार्यक्षेत्र के सदस्यों की सूची।
+  - target: $['x-mcp'].prompts[0]
+    update:
+      title: प्रोफ़ाइल का सारांश
+      description: किसी सहकर्मी के लिए प्रोफ़ाइल का छोटा सारांश बनाएँ।
+  - target: $['x-mcp'].prompts[0].arguments[0]
+    update:
+      description: जिस सदस्य को खोजना है उसकी आईडी।
+  - target: $['x-sdks'][1]
+    update:
+      description: इस साइट का ब्राउज़र कंसोल खोलें और Fetch API से वेबहुक जाँचें।
+  - target: $['x-websockets'][0]
+    update:
+      title: कार्यक्षेत्र की घटनाएँ
+      description: एक उदाहरण पाने के लिए user.created की सदस्यता लें। फिर एक और इवेंट भेजें या पिंग से समय मापें।
+  - target: $['x-websockets'][0].messages[0]
+    update: {title: सदस्यता लें}
+  - target: $['x-websockets'][0].messages[1]
+    update: {title: इवेंट भेजें}
+  - target: $['x-websockets'][0].messages[2]
+    update: {title: पिंग}
+  - target: $['x-websockets'][0].messages[3]
+    update: {title: सदस्यता हटाएँ}
+  - target: $.webhooks.userCreated.post
+    update:
+      summary: उपयोगकर्ता बनाया गया
+      description: आपका रिसीवर इस पेलोड की प्राप्ति की पुष्टि करता है। उदाहरण रिसीवर में इसे आज़माएँ।
+  - target: $.webhooks.userCreated.post.externalDocs
+    update: {description: रिसीवर जाँचें}
+  - target: $.components.responses.Accepted
+    update: {description: रिसीवर को इवेंट मिल गया।}
+  - target: $.components.requestBodies.UserCreated.content['application/json'].examples.initial
+    update: {summary: नया सदस्य}
+  - target: $.components.requestBodies.UserCreated.content['application/json'].examples.retry
+    update: {summary: आमंत्रित सदस्य}

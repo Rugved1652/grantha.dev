@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "uiPath": "ui",
+  "cssFile": "app/globals.css",
+  "tokensFile": "app/vayu.css",
+  "installed": {
+    "alert": {
+      "type": "component",
+      "installedAt": "2026-12-15T02:08:01.191Z"
+    },
+    "badge": {
+      "type": "component",
+      "installedAt": "2026-12-15T02:08:01.192Z"
+    },
+    "button": {
+      "type": "component",
+      "installedAt": "2026-12-15T02:08:01.194Z"
+    },
+    "collapsible": {
+      "type": "component",
+      "installedAt": "2026-12-15T02:08:01.195Z"
+    },
+    "modal": {
+      "type": "component",
+      "installedAt": "2026-12-15T02:10:29.035Z"
+    },
+    "select": {
+      "type": "component",
+      "installedAt": "2026-12-15T05:41:18.763Z"
+    },
+    "spinner": {
+      "type": "component",
+      "installedAt": "2026-12-15T02:08:01.199Z"
+    },
+    "tab": {
+      "type": "component",
+      "installedAt": "2026-12-15T02:08:01.204Z"
+    },
+    "text-area": {
+      "type": "component",
+      "installedAt": "2026-12-15T02:08:01.208Z"
+    },
+    "text-input": {
+      "type": "component",
+      "installedAt": "2026-12-15T02:08:01.213Z"
+    },
+    "use-copy-to-clipboard": {
+      "type": "hook",
+      "installedAt": "2026-12-15T02:08:01.213Z"
+    }
+  }
+}

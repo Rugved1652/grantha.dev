@@ -1,0 +1,30 @@
+---
+title: Authentication
+description: Use a bearer token, API key, or HTTP Basic credentials.
+---
+
+Open a protected endpoint to see its supported credentials. Choose the server and authentication scheme in the playground before entering a value.
+
+## Choose credentials
+
+- **Bearer** — paste the access token without the `Bearer` prefix. For OAuth2 and OpenID Connect, obtain the token from your identity provider first.
+- **API key** — enter the key. The playground places it in the header or query parameter specified by the API.
+- **HTTP Basic** — enter `username:password` as one value.
+
+<Demo topic="authentication">
+  <Endpoint id="listWebhooks" />
+</Demo>
+
+## Reuse a key
+
+Select **Authorize** in the top bar when available. Confirm the server address, enter a value and select **Apply**. The playground can reuse it on endpoints declaring the same scheme for that server. If authentication is optional, select the scheme explicitly to use the key.
+
+You can type a different value into a single playground. Select **Use saved credentials** or reset that request to discard the override. Use **Authorize** and **Clear all keys** to remove shared keys. Refreshing the tab clears both saved keys and request edits.
+
+## Protect your credentials
+
+<Note>
+  Use disposable test credentials. A key in the query string can appear in server logs.
+</Note>
+
+Request previews and generated snippets use placeholders for authentication fields. Check the rest of a request and any API response for sensitive values before copying or downloading it.
