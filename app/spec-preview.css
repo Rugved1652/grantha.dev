@@ -1,0 +1,717 @@
+main:has(> .explorerPage) {
+  max-width: calc(1190px + 2 * var(--gutter));
+  margin-inline: auto;
+}
+.explorerPage {
+  min-width: 0;
+  max-width: none;
+}
+.explorerHeading,
+.explorerActions,
+.explorerDocument {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+.explorerHeading {
+  color: var(--ink);
+  justify-content: space-between;
+}
+.explorerActions {
+  gap: 7px;
+}
+.explorerActions .editionPicker {
+  margin: 0;
+  flex: auto;
+  padding: 0;
+}
+.explorerActions .copy {
+  padding: 7px 10px;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--round);
+  color: var(--body);
+  box-shadow: var(--shadow-sm);
+  font-size: 13px;
+}
+.explorerDocument {
+  flex: 0 1 auto;
+}
+.explorerDocument > strong {
+  font-weight: 620;
+  color: var(--ink);
+}
+.explorerDocument .specPicker {
+  min-width: min(208px, 100%);
+  width: max-content;
+  max-width: min(340px, 100%);
+  flex: 0 1 auto;
+  font-size: 14px;
+  padding-inline: 11px;
+  min-height: 36px;
+}
+@media (max-width: 700px) {
+  .explorerActions {
+    width: 100%;
+  }
+  .explorerDocument {
+    gap: 10px;
+    width: 100%;
+  }
+  .explorerDocument .specPicker {
+    width: 100%;
+    max-width: none;
+  }
+  .explorerActions .editionPicker {
+    flex: 1 1 170px;
+  }
+}
+@media (max-width: 390px) {
+  .explorerActions .copy {
+    width: 36px;
+    padding: 0;
+  }
+  .explorerActions .copy span {
+    display: none;
+  }
+}
+.explorerPage .editionPicker {
+  gap: 7px;
+}
+.specExplorer {
+  container-type: inline-size;
+  margin-top: 18px;
+  min-width: 0;
+}
+.previewKinds,
+.previewKinds a,
+.previewPick,
+.previewSteps,
+.fieldMapping,
+.previewBar,
+.previewBar a,
+.previewPointer,
+.previewPointer a,
+.previewPath,
+.previewRef,
+.previewRoutes a,
+.previewSecret code,
+.exampleStatuses {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.previewSteps button:hover {
+  background: var(--hover);
+}
+.previewKinds {
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 0 clamp(12px, 1.9cqw, 25px);
+}
+.previewKinds a {
+  position: relative;
+  padding: 7px 3px 12px;
+  font-size: 13.5px;
+  font-weight: 560;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.previewKinds a span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.previewKinds a code {
+  color: var(--muted);
+  font: 11.5px/1.45 var(--mono);
+}
+.previewKinds a[aria-current] code {
+  color: inherit;
+}
+@container (max-width: 990px) {
+  .previewKinds a code {
+    display: none;
+  }
+  .previewKinds a {
+    align-items: center;
+  }
+}
+.previewKinds a:hover,
+.previewKinds a[aria-current] {
+  color: var(--accent-ink);
+}
+.previewKinds a[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.previewPick {
+  margin-block: 18px;
+  min-height: 38px;
+  gap: 14px;
+}
+.previewPick > .vayuSelect {
+  flex: 0 1 322px;
+  min-width: 0;
+  background: var(--page);
+  font-size: 14px;
+  min-height: 38px;
+}
+.previewPick > strong {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 16px;
+}
+.previewSteps {
+  gap: 3px;
+  color: var(--muted);
+  font: 500 12px var(--mono);
+  white-space: nowrap;
+}
+.previewSteps button {
+  width: 32px;
+  height: 32px;
+  color: var(--body);
+  border-radius: 7px;
+}
+.fieldMapping {
+  margin-inline-start: auto;
+  font-size: 13px;
+  font-weight: 560;
+  min-width: 0;
+  color: var(--ink);
+}
+.fieldMapping code {
+  font: 500 12px var(--mono);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 5px 9px;
+}
+.fieldMapping svg {
+  color: var(--accent-ink);
+}
+.previewPair {
+  --preview-height: clamp(436px, calc(100svh - 460px), 572px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  position: relative;
+}
+.previewJoin {
+  position: absolute;
+  z-index: 1;
+  top: 29px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 4px solid var(--page);
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-content: center;
+  color: var(--action-ink);
+  background: var(--action);
+}
+[dir='rtl'] :is(.previewSteps, .previewJoin, .fieldMapping) svg {
+  transform: scaleX(-1);
+}
+.specSource .panel,
+.previewResult {
+  height: var(--preview-height);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.previewResult {
+  scroll-margin-block: calc(var(--header) + 12px) 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--page);
+  box-shadow: var(--shadow-sm);
+}
+.previewBar {
+  min-height: 56px;
+  font-size: 13px;
+  padding-inline: 18px;
+  flex-shrink: 0;
+}
+.paneJump {
+  display: none;
+}
+.previewBar strong {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+}
+.renderMark {
+  width: 22px;
+  height: 22px;
+  background: url('./icon.svg') center/contain no-repeat;
+}
+.previewResult .previewBar {
+  padding-inline-start: 24px;
+}
+.specSource .previewBar {
+  padding-inline-end: 24px;
+}
+.specSource .previewBar {
+  border-bottom: 1px solid var(--separator);
+}
+.specSource .previewBar strong svg {
+  color: var(--panel-accent);
+}
+.previewBar .copy,
+.previewBar a {
+  font-size: 12px;
+  font-weight: 540;
+  gap: 6px;
+  margin-inline-start: auto;
+}
+.previewBar .copy {
+  padding-inline: 7px;
+  margin-inline-end: -6px;
+}
+.previewPointer {
+  flex-shrink: 0;
+  padding: 9px 16px;
+  background: var(--code);
+  border-bottom: 1px solid var(--separator);
+  font: 450 11.5px/1.6 var(--mono);
+}
+.previewPointer a {
+  min-width: 0;
+  color: var(--medium);
+}
+.previewPointer a:hover {
+  color: var(--panel-accent);
+}
+.previewPointer a span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.previewPointer .copy {
+  margin-inline-start: auto;
+  height: 24px;
+}
+.sourceLines,
+.previewOutput {
+  flex: 1;
+  scrollbar-width: thin;
+  scroll-padding-block: 16px;
+  overflow: auto;
+}
+.sourceLines {
+  padding: 12px 0 24px;
+  max-height: none;
+  background: var(--code);
+  line-height: 1.82;
+}
+.sourceLines .line {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr);
+  gap: 14px;
+  padding-inline: 12px 17px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.sourceLines .line::before {
+  content: attr(data-number);
+  width: auto;
+  text-align: right;
+  margin: 1px 0 0;
+}
+.sourceLines button.key {
+  font: inherit;
+  display: inline;
+  border-radius: 3px;
+  text-align: start;
+  text-decoration: underline dotted #9acbff73;
+  text-underline-offset: 4px;
+}
+.sourceLines button.key:is(:hover, [aria-pressed='true']) {
+  color: var(--panel-accent);
+}
+.foldSource {
+  height: 19px;
+  min-width: 28px;
+  border-radius: 4px;
+  color: var(--medium);
+  background: var(--control);
+  vertical-align: baseline;
+  font: inherit;
+}
+.foldSource[aria-expanded='true'] {
+  margin-inline-start: 7px;
+}
+.foldSource:hover {
+  background: var(--edge);
+  color: var(--light);
+}
+.sourceGroup {
+  display: block;
+}
+.sourceGroup[data-lit='true'] {
+  background: #ff86251c;
+  box-shadow: inset 3px 0 var(--panel-accent);
+}
+.sourceGroup .line[data-example] {
+  background: #ff862526;
+}
+.sourceGroup[data-lit='true'] .line::before {
+  color: var(--panel-accent);
+}
+
+.previewResult .previewBar {
+  background: var(--side);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.previewBar a,
+.previewRef {
+  color: var(--accent-ink);
+}
+.previewBar a:hover,
+.previewRef:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.previewOutput {
+  scrollbar-color: var(--border) transparent;
+  padding-block: 6px 16px;
+}
+.previewOutput:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+.previewPart {
+  padding: 12px 21px;
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+.previewPart + .previewPart {
+  border-block-start: 1px solid var(--line);
+}
+.previewPart[data-lit='true'] {
+  background: var(--accent-soft);
+  border-color: transparent;
+  box-shadow: inset 3px 0 var(--accent);
+}
+.previewPart h2 {
+  font-size: 22px;
+  line-height: 1.4;
+  letter-spacing: -0.64px;
+}
+.previewPart h3 {
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 620;
+}
+.previewPart :is(h2, h3) button {
+  display: inline;
+  text-align: start;
+  letter-spacing: inherit;
+  overflow-wrap: anywhere;
+}
+.previewPart :is(h2, h3) button svg {
+  display: inline;
+  vertical-align: middle;
+  margin-inline-start: 3px;
+  color: var(--muted);
+}
+.previewPart :is(h2, h3) button:is(:hover, [aria-pressed='true']),
+.previewPart :is(h2, h3) button:is(:hover, [aria-pressed='true']) svg {
+  color: var(--accent-ink);
+}
+.previewPart :is(h2, h3) + * {
+  margin-top: 8px;
+}
+.previewPart .description {
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.previewPart .description p {
+  margin: 0;
+}
+.previewPart .specPills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.previewPart .copyLine,
+.previewPath,
+.previewSecret code {
+  background: var(--soft);
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: var(--ink);
+  min-width: 0;
+}
+.previewPart .copyLine {
+  flex-wrap: nowrap;
+}
+.previewPart code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.previewPart .copy {
+  flex-shrink: 0;
+}
+.previewPart .copyLine .copy,
+.previewPath .copy {
+  margin-inline-start: auto;
+}
+.previewFields > div,
+.previewRoutes a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-block: 8px;
+  color: var(--ink);
+  font: 500 12.5px/1.55 var(--mono);
+}
+.previewRoutes a:hover {
+  color: var(--accent-ink);
+}
+.previewRoutes a svg {
+  margin-inline-start: auto;
+}
+.previewFields > div + div,
+.previewRoutes a + a {
+  border-top: 1px solid var(--line);
+}
+.previewFields dt {
+  margin-inline-end: auto;
+}
+.previewFields small {
+  color: var(--danger);
+  margin-inline-start: 6px;
+}
+.previewFields dd {
+  color: var(--muted);
+  font-weight: 400;
+}
+.previewFields dd:last-child {
+  min-width: 6ch;
+  color: var(--accent-ink);
+  text-align: end;
+}
+.previewPart .resourceCode .codeBlock {
+  max-height: 300px;
+  font-size: 12px;
+  padding: 13px 16px;
+}
+.previewPart .resourceCode {
+  margin-block: 10px 2px;
+}
+.previewPart .schemaFields {
+  padding: 0;
+}
+.previewPart .schemaField {
+  padding-inline: 0;
+}
+.previewPart .vayuSelect {
+  max-width: 100%;
+}
+.previewSecret code {
+  margin-top: 7px;
+}
+.exampleStatuses {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.exampleStatuses button {
+  background: var(--soft);
+  border-radius: 6px;
+  color: var(--body);
+  padding: 5px 9px;
+  font: 540 12px var(--mono);
+}
+.exampleStatuses button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+@container (max-width: 850px) {
+  .previewKinds {
+    column-gap: 15px;
+  }
+  .previewKinds a {
+    font-size: 13px;
+  }
+}
+@container (max-width: 760px) {
+  .previewPick {
+    margin-bottom: 14px;
+  }
+  .previewKinds {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    padding-bottom: 10px;
+  }
+  .previewKinds a {
+    padding: 6px;
+    border-radius: 7px;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .previewKinds a[aria-current] {
+    background: var(--accent-soft);
+  }
+  .previewKinds a[aria-current]::after {
+    display: none;
+  }
+  .previewPick {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .previewPick > .vayuSelect {
+    flex-basis: 50%;
+  }
+  .fieldMapping {
+    width: 100%;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .fieldMapping code {
+    font-size: 11px;
+  }
+  .previewPick {
+    margin-top: 12px;
+  }
+  .previewPick > .vayuSelect {
+    flex-grow: 1;
+  }
+  .previewPair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .previewPair .previewBar {
+    flex-wrap: wrap;
+    padding: 9px 13px;
+    gap: 4px 8px;
+  }
+  .previewPair .previewBar strong {
+    font-size: 15px;
+    width: 100%;
+  }
+  .previewPair .previewJoin {
+    display: grid;
+    position: static;
+    transform: none;
+    margin: -10px auto;
+    width: 38px;
+    height: 38px;
+  }
+  .previewJoin svg,
+  [dir='rtl'] .previewJoin svg {
+    transform: rotate(90deg);
+    width: 18px;
+  }
+  .previewBar .paneJump {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 38px;
+    color: var(--accent-ink);
+    font-size: 12px;
+    font-weight: 560;
+  }
+  .specSource .paneJump {
+    color: var(--panel-accent);
+  }
+  .paneJump:hover {
+    text-decoration: underline;
+  }
+  .previewResult {
+    height: auto;
+    max-height: 485px;
+  }
+  .specSource .panel {
+    height: auto;
+    max-height: 310px;
+  }
+  .sourceLines {
+    flex: initial;
+  }
+}
+@container (max-width: 530px) {
+  .previewPick {
+    gap: 6px;
+  }
+  .previewPick > .vayuSelect {
+    font-size: 13px;
+  }
+  .previewKinds {
+    display: flex;
+    justify-content: start;
+    gap: 4px;
+  }
+  .previewKinds a {
+    padding: 6px 8px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .previewBar {
+    padding: 6px 12px;
+    gap: 5px;
+  }
+  .previewBar a {
+    font-size: 11.5px;
+  }
+  .previewPart {
+    padding-inline: 14px;
+  }
+  .previewPart h2 {
+    font-size: 20px;
+  }
+}
+
+.previewPick:has(.renderToggle) {
+  flex-wrap: wrap;
+}
+.renderToggle {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-radius: var(--round);
+  font-size: 13px;
+  font-weight: 560;
+}
+.renderToggle:hover {
+  text-decoration: underline;
+}
+.renderToggle + .fieldMapping {
+  margin-inline-start: 0;
+}
+.endpointRender {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+@container (max-width:760px) {
+  .previewPick:has(.renderToggle) > .vayuSelect {
+    flex-basis: 50%;
+  }
+}

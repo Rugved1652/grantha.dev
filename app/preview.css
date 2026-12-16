@@ -392,14 +392,14 @@
 .request legend.payloadTitle + .vayuSelect {
   margin-top: 6px;
 }
-.expanded .playground {
+.expanded > .playground {
   background: var(--separator);
   gap: 1px;
 }
 .expanded .request {
   background: var(--panel);
 }
-.expanded .request:has(.requestPreview, .snippet) {
+.expanded .request:has(.requestPreview, .snippet, .resourceCode) {
   background: var(--code);
 }
 .expanded .playTabs {

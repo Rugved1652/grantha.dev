@@ -64,11 +64,16 @@ Selecting your own spec removes the sample API handlers and demo hints from the 
 - The first tag determines the navigation group. Top-level `tags` control group order. A summary supplies the page title. Descriptions support Markdown.
 - Request and response examples come from `example`, named `examples`, or a sample generated from the schema. Supply explicit examples for business-specific rules and complex schemas.
 - Set `servers` to your API base URL. Relative server URLs resolve against the documentation origin. Operation and path overrides take priority over the document default. Server variables use declared defaults and offer a selector for multiple enum values.
+- To shorten the sidebar, set `guideSections` in `grantha.config.ts`. For example, `{ introduction: ['authentication', 'errors'] }` keeps **Introduction** in the sidebar. Link to the two guides from that page. Readers can also find them in search. Without a section, each guide gets its own sidebar link.
 - Set `brand` and `guideOrder` in [grantha.config.ts](grantha.config.ts). By default the brand comes from `info.title`. Set `site.origin` to your full public URL for canonical links, language alternates and a sitemap. Set `site.shareImage` to a public image URL or path for share cards. Change `app/icon.svg` and the color variables in `app/globals.css` to customize the orange theme. Use `--accent` for highlights, `--accent-ink` for small text, `--action` for primary buttons, and `--panel-accent` for the playground. The matching homepage illustration lives in `ui/components/Stack.tsx`.
 
 ## SDKs, MCP and the OpenAPI explorer
 
-Open `/specification` to search the bundled specification. Select a section or a definition to copy its JSON and JSON Pointer. Links such as `/specification#/components/schemas/User` point to the original definition. The explorer also displays unfamiliar extensions. Grantha builds this page for every version and language.
+The sidebar groups each version's reference pages under the API title. Expand an HTTP tag, WebSocket channel list, MCP topic or SDK topic to browse its entries. Select a reference heading to open the overview. Grantha omits topics and protocols your spec doesn't declare.
+
+Choose **OpenAPI explorer** in the header or open `/specification` to compare the JSON for a definition with a preview of the documentation it generates. The available categories follow the current spec. Choose an operation, client, tool or channel, then select a heading in the preview or an underlined key in the source to highlight both. **Copy link** preserves the highlighted field. **Copy JSON** includes folded sections. Published HTTP operations open with the full reference and playground. Choose **Compare fields** to inspect their JSON. Requests run only when you send them.
+
+Use the feature tabs to compare each supported fragment with its rendered preview. Grantha builds this page for every version and language.
 
 Use the standard [`externalDocs`](https://spec.openapis.org/oas/v3.2.1.html#external-documentation-object) field on the document, a tag, an operation or a schema. HTTP(S) and local guide URLs are supported. SDK packaging and MCP definitions use optional extensions.
 
@@ -87,6 +92,7 @@ externalDocs:
   description: Get started
 x-sdks:
   - name: openapi-fetch
+    operationId: listUsers
     language: TypeScript
     package: openapi-fetch
     install: npm install openapi-fetch
@@ -118,6 +124,8 @@ x-codeSamples:
       console.table((await response.json()).data);
 ```
 
+Each client gets its own page, such as `/reference/sdks/openapi-fetch`. Set `operationId` to an existing operation to display its HTTP playground alongside the instructions. If the operation is missing, readers can still copy setup and usage. Grantha never evaluates authored SDK code. Operations with `x-codeSamples` also appear under `/reference/sdks/samples/<operation>`.
+
 You can also provide `version`, `description`, `usage` and `repository` on a client. See [the bundled spec](examples/grantha.yaml) for a typed browser client, prompts, tool output and resources. Grantha links tools to operations with the same `operationId` unless the operation or path sets `x-mcp.docs.hide`. Only versions with relevant content get SDK and MCP pages.
 
 Use standard OpenAPI 3.1+ `webhooks` to describe deliveries and add a receiver under `paths` to test one. For a socket, add this Grantha extension to the root of your document and replace the example address with your server.
@@ -129,15 +137,41 @@ x-websockets:
     url: wss://api.example.com/events
     messages:
       - title: Subscribe
+        description: Receive new accounts on this connection.
+        schema:
+          type: object
+          required: [type, topic]
+          properties:
+            type: { type: string, const: subscribe }
+            topic: { type: string, const: user.created }
         example: { type: subscribe, topic: user.created }
       - title: Ping
         example: { type: ping }
     incoming: { type: user.created, user_id: usr_01HQ8X }
+    incomingSchema:
+      type: object
+      properties:
+        type: { type: string }
+        user_id: { type: string }
 ```
 
 Use an absolute WebSocket URL or a path on the same origin. The client connects only after **Connect**. The playground accepts outgoing JSON messages up to 8 KiB and incoming text up to 64 KiB, retaining the last 20 entries. Preview and read-only modes disable connections. For the bundled demonstration the server accepts at most 8 KiB per message.
 
-Grantha displays authored SDK code for readers to run. Imported MCP definitions are documentation only. The sample MCP server and test receiver are disabled when you import your own specification. All values in your spec are public, even hidden metadata. Keep credentials out of examples, server URLs, extensions and translations.
+The example above generates `/reference/websockets/activity`. Each outgoing message has a title and an `example` or `schema`. Grantha can generate example JSON from a schema, including local references. Add `incomingSchema` to display fields next to the incoming JSON. Choose a message in the reference or editor, then use **Preview** or **Code** to copy the current payload or a browser WebSocket example. **Copy link** includes the selected example and keeps edits out of the URL. The elapsed time measures the interval from the most recent send to the next incoming message. A push event can arrive first.
+
+### Enabling live MCP requests
+
+Grantha builds `/reference/mcp/tools/<name>`, `/reference/mcp/resources/<name>` and `/reference/mcp/prompts/<name>` from `x-mcp`. Tools use `inputSchema` and `outputSchema`. Resources use `uri` and prompts use `arguments`. Add a string `example` on a prompt argument or a property of the tool input to prefill a form. The **Code** view assumes an already connected TypeScript MCP client.
+
+Imported servers default to preview and copy. To enable live requests, set `x-mcp.protocolVersion` to the version your server supports and include its URL in `x-mcp.servers`. In `grantha.config.ts`, edit the corresponding property of `site` and rebuild.
+
+```ts
+mcpPlaygroundServers: ['https://mcp.example.com/workspace'],
+```
+
+The URL must match a declared server exactly. Use HTTPS or a same-origin path. Confirm that the server accepts browser POST requests and the configured protocol version. Cross-origin servers need CORS for the request headers and must expose `Mcp-Session-Id` if used. **Run request** initializes a session and posts the selected method. The browser accepts JSON or a matching event-stream reply, omits credentials and rejects redirects. The playground does not implement OAuth, stdio, server-initiated requests or persistent subscriptions. Preview and read-only modes disable live MCP requests.
+
+The sample MCP server and test receiver are disabled when you import your own specification. All values in your spec are public, even hidden metadata. Keep credentials out of examples, server URLs, extensions and translations.
 
 ### Coverage and request limits
 
@@ -268,6 +302,7 @@ export const navigation = {
   docs: [
     { label: 'Manual', href: '/guides' },
     { label: 'API Reference', href: '/reference' },
+    { label: 'OpenAPI explorer', href: '/specification' },
     { label: 'SDKs', href: '/sdks' },
     { label: 'Help', href: 'https://example.com/support' },
   ],

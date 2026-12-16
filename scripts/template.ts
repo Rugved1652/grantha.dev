@@ -10,6 +10,7 @@ const starterFiles = new Map([
   ['app/(default)/page.tsx', 'app/page.tsx'],
   ['grantha.config.ts', 'grantha.config.ts'],
   ['content/home/index.mdx', 'content/home/index.mdx'],
+  ['content/docs/introduction.mdx', 'content/docs/introduction.mdx'],
   ['README.md', 'README.md'],
   ['CONTRIBUTING.md', 'CONTRIBUTING.md'],
 ]);

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import type { Edition, EditionParams, EditionMenu } from '@/Types/documentation.types';
 import { site } from '@/grantha.config';
-import { loadSpec } from './source';
+import { explorerExamples, loadSpec } from './source';
 import { docsFor } from './docs';
 import { settings } from './settings';
 import { scopedPath } from './routes';
@@ -21,6 +21,8 @@ export const editionPaths = cache(async (edition: Edition) => {
     [site.guides.slice(1)],
     [site.reference.slice(1)],
     ...resources.pages.map((page) => [page.kind]),
+    ...explorerExamples.map(({ id }) => ['specification', id]),
+    ...resources.details.map(({ segments }) => [site.reference.slice(1), ...segments]),
     ...guides.filter((g) => g.slugs.length).map((g) => [site.guides.slice(1), ...g.slugs]),
     ...operations.map((op) => [site.reference.slice(1), op.slug]),
   ];
@@ -51,6 +53,16 @@ export const editionMenu = cache(async (edition: Edition): Promise<EditionMenu> 
       for (const page of resources.pages) {
         if (!target.pages.some((otherPage) => otherPage.kind === page.kind))
           changed['/' + page.kind] = site.reference;
+      }
+      const byKey = new Map(
+        target.details.map((item) => [item.key, item.url.slice(other.prefix.length)])
+      );
+      for (const item of resources.details) {
+        const from = item.url.slice(prefix.length);
+        const to =
+          byKey.get(item.key) ??
+          (target.pages.some((page) => page.kind === item.kind) ? '/' + item.kind : site.reference);
+        if (from !== to) changed[from] = to;
       }
       const byId = new Map(next.operations.map((op) => [op.id, op.url.slice(other.prefix.length)]));
       for (const op of operations) {

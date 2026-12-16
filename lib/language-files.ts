@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, parse } from 'node:path';
 import { cache } from 'react';
 import type { Edition, Texts } from '@/Types/documentation.types';
 import { settings } from './settings';
@@ -53,6 +53,16 @@ export const labels = cache(async (locale: string) => {
 });
 
 export const translator = async (edition: Edition) => translate(await labels(edition.locale.code));
+
+export const exampleTranslations = async (file: string, locale: string) => {
+  const { dir, name } = parse(file);
+  const layers: string[] = [];
+  for (const code of languageOrder(locale, settings.fallback.code)) {
+    const raw = await optional(join(dir, name + '.' + code + '.overlay.yaml'));
+    if (raw !== undefined) layers.push(raw);
+  }
+  return layers;
+};
 
 export const apiTranslations = async ({ locale, version }: Edition) => {
   const layers: string[] = [];

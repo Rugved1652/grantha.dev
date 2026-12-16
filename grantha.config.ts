@@ -5,14 +5,20 @@ export const documentation: DocumentationConfig = {
   i18n: { defaultLocale: 'en', locales: ['en', 'hi'] },
 };
 
-const sampleGuides = [
-  'introduction',
-  'authentication',
-  'events',
-  'pagination',
-  'errors',
-  'changelog',
-];
+// Each landing guide links to its detailed articles. Keep these pages in
+// search and in the current edition without listing every article in the sidebar.
+const guideSections = {
+  introduction: ['authentication', 'pagination', 'errors', 'events', 'changelog'],
+  quickstart: [
+    'openapi',
+    'writing-mdx',
+    'customize',
+    'integrations',
+    'versions',
+    'localization',
+    'deployment',
+  ],
+};
 
 export const productPages = {
   how: '/how-it-works',
@@ -25,14 +31,15 @@ export const productPages = {
 export const navigation = {
   website: [
     { label: 'How it works', href: productPages.how },
-    { label: 'Documentation', href: '/guides/quickstart' },
+    { label: 'Documentation', href: '/guides/introduction' },
     { label: 'API playground', href: '/reference' },
+    { label: 'OpenAPI explorer', href: '/specification' },
     { label: 'Pricing', href: productPages.pricing },
   ],
   docs: [
     { label: 'Guides', href: '/guides' },
-    { label: 'API Reference', href: '/reference' },
-    // { label: 'SDKs', href: '/sdks' },
+    { label: 'Example API', href: '/reference' },
+    { label: 'OpenAPI explorer', href: '/specification' },
   ],
 };
 
@@ -47,20 +54,17 @@ export const site = {
   },
   repository: 'https://github.com/Rugved1652/grantha.dev',
   customHome: true,
+  // The website's /specification/[example] route hosts these preview-only documents.
+  explorerExamples: {
+    orders: 'examples/explorer/orders.yaml',
+    weather: 'examples/explorer/weather.yaml',
+  },
   standalonePages: Object.values(productPages),
   feedback: productPages.feedback,
-  sampleGuides,
-  guideOrder: [
-    'quickstart',
-    'openapi',
-    'integrations',
-    'writing-mdx',
-    'customize',
-    'versions',
-    'localization',
-    'deployment',
-    ...sampleGuides,
-  ],
+  guideSections,
+  guideOrder: Object.keys(guideSections),
+  // Only allow live MCP requests to explicitly listed URLs from x-mcp.servers.
+  mcpPlaygroundServers: [] as string[],
   search: '/search.json',
   download: '/openapi.json',
   reference: '/reference',

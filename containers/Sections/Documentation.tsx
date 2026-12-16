@@ -8,6 +8,7 @@ import { loadCatalog } from '@/lib/source';
 import { pageAlternates } from '@/lib/routing';
 import { operationIndex } from '@/lib/reference';
 import { ResourcePage, resourceEntry } from './ResourcePage';
+import { ExplorerPage, explorerEntry } from './ExplorerPage';
 import { GuidePage } from './GuidePage';
 import { ReferenceIndex } from './ReferenceIndex';
 import { OperationPage } from './OperationPage';
@@ -37,18 +38,20 @@ const location = ({ edition, path }: Page) => {
   if (!section && !site.customHome) return { kind: 'home' as const, alternates };
   if (!section || '/' + section === site.guides)
     return { kind: 'guide' as const, slugs, alternates };
+  if (section === 'specification' && slugs.length <= 1)
+    return { kind: 'explorer' as const, example: slugs[0], alternates };
+  const nested = '/' + section === site.reference && slugs.length > 1;
+  const resource = nested ? slugs[0] : section;
   if (
-    !slugs.length &&
-    (section === 'specification' ||
-      section === 'sdks' ||
-      section === 'mcp' ||
-      section === 'websockets')
+    (nested || !slugs.length) &&
+    (resource === 'sdks' || resource === 'mcp' || resource === 'websockets')
   )
     return {
-      kind: 'resource' as const,
-      resource: section as 'specification' | 'sdks' | 'mcp' | 'websockets',
+      kind: 'resource',
+      resource,
+      slugs,
       alternates,
-    };
+    } as const;
   if ('/' + section === site.reference && slugs.length <= 1)
     return { kind: 'reference' as const, slug: slugs[0], alternates };
   notFound();
@@ -77,8 +80,12 @@ export const documentMetadata = async (props: Page): Promise<Metadata> => {
       alternates,
     };
   }
+  if (route.kind === 'explorer') {
+    const { title, description } = await explorerEntry(edition, route.example);
+    return { title, description, alternates };
+  }
   if (route.kind === 'resource') {
-    const { title, description } = await resourceEntry(edition, route.resource);
+    const { title, description } = await resourceEntry(edition, route.resource, route.slugs);
     return { title, description, alternates };
   }
   if (!route.slug) {
@@ -99,7 +106,9 @@ export const Documentation = async (props: Page) => {
   const route = location(props);
   const { edition } = props;
   if (route.kind === 'guide') return <GuidePage edition={edition} slugs={route.slugs} />;
-  if (route.kind === 'resource') return <ResourcePage edition={edition} kind={route.resource} />;
+  if (route.kind === 'explorer') return <ExplorerPage edition={edition} example={route.example} />;
+  if (route.kind === 'resource')
+    return <ResourcePage edition={edition} kind={route.resource} slugs={route.slugs} />;
   if (route.kind === 'reference')
     return route.slug ? (
       <OperationPage edition={edition} slug={route.slug} />

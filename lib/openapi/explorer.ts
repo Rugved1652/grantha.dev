@@ -1,4 +1,4 @@
-import { object, str, type Node } from './values';
+import { isObject, object, str, type Node } from './values';
 
 // Each section presents a short list while the JSON Pointer can address
 // any node, including a nested operation, callback or schema property.
@@ -38,6 +38,69 @@ export const localRefs = (value: unknown, document: Node) => {
   };
   visit(value);
   return [...found];
+};
+
+// Resolve only local schema branches for the selected preview. Preserve literals
+// inside examples and share object identity so field() can stop at cycles.
+export const resolvePreviewSchema = (value: unknown, doc: Node) => {
+  const visited = new WeakMap<object, Node>();
+  const visit = (input: unknown, depth: number): unknown => {
+    if (!isObject(input) || depth > 10) return input;
+    if (visited.has(input)) return visited.get(input);
+    const node: Node = Object.create(null);
+    visited.set(input, node);
+    const keys = pointerKeys(str(input.$ref));
+    if (keys.length) {
+      const source = visit(atPointer(doc, keys), depth + 1);
+      if (isObject(source)) Object.assign(node, source);
+    }
+    Object.assign(node, input);
+    for (const map of ['properties', 'patternProperties']) {
+      if (isObject(input[map])) {
+        node[map] = Object.fromEntries(
+          Object.entries(input[map]).map(([name, child]) => [name, visit(child, depth + 1)])
+        );
+      }
+    }
+    for (const key of ['items', 'additionalProperties']) {
+      if (isObject(input[key])) node[key] = visit(input[key], depth + 1);
+    }
+    for (const key of ['allOf', 'anyOf', 'oneOf', 'prefixItems']) {
+      if (Array.isArray(input[key])) node[key] = input[key].map((child) => visit(child, depth + 1));
+    }
+    return node;
+  };
+  return visit(value, 0);
+};
+
+export const previewHash = (id: string, field = '', example = '') => {
+  const params = new URLSearchParams();
+  if (field) params.set('field', field);
+  if (example) params.set('example', example);
+  return '#preview' + id.slice(1) + (params.size ? '?' + params : '');
+};
+
+// Prefer a precise match (for example, one code sample inside an operation).
+// A path or extension root opens its first documented child.
+export const relatedPreview = <T extends { id: string; source?: string }>(
+  items: T[],
+  id: string
+) => {
+  let parent: T | undefined;
+  let length = 0;
+  let child: T | undefined;
+  for (const item of items) {
+    for (const path of [item.id, item.source]) {
+      if (!path) continue;
+      if (path === id) return item;
+      if (id.startsWith(path + '/') && path.length > length) {
+        parent = item;
+        length = path.length;
+      }
+      if (!child && path.startsWith(id + '/')) child = item;
+    }
+  }
+  return child ?? parent;
 };
 
 export interface SpecRow {

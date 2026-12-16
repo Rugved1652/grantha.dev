@@ -64,13 +64,13 @@ test('scrolling a Vayu trigger out of view closes its menu without committing a 
 }) => {
   await page.setViewportSize({ width: 390, height: 590 });
   await page.goto('/specification#document');
-  const trigger = page.getByRole('combobox', { name: 'Specification section' });
+  const trigger = page.getByRole('combobox', { name: 'OpenAPI document' });
   await trigger.click();
-  const menu = page.getByRole('listbox', { name: 'Specification section' });
+  const menu = page.getByRole('listbox', { name: 'OpenAPI document' });
   await expect(menu).toBeVisible();
   await trigger.press('ArrowDown');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(trigger).not.toBeInViewport();
   await expect(menu).toHaveCount(0);
-  await expect(trigger).toHaveText('All sections');
+  await expect(trigger).toHaveText('Grantha.dev API');
 });

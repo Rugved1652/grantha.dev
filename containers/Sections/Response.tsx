@@ -132,7 +132,7 @@ export const ResponsePanel = ({ op, busy, error, result: live, history }: Respon
   return (
     <section ref={panel} className="response panel" aria-label={t('Response')}>
       <div className="responseTitle">
-        <h3>{t('Response')}</h3>
+        <h2>{t('Response')}</h2>
         {!busy && !error && status && (
           <>
             {!result && <span className="example">{t('Example')}</span>}

@@ -38,9 +38,8 @@ export const verifyAuthoring = async (cwd) => {
         ...process.env,
         NEXT_TELEMETRY_DISABLED: '1',
         NO_COLOR: '1',
-        // Conserve Linux inotify instances when another preview is already open.
-        // Only this disposable server uses Watchpack polling. Turbopack still
-        // watches the MDX collection through the normal loader dependency.
+        // Poll for live MDX edits in this disposable project. A busy Linux
+        // workstation may have no free inotify instances for a second server.
         WATCHPACK_POLLING: process.env.WATCHPACK_POLLING ?? '500',
       },
       stdio: ['ignore', 'pipe', 'pipe'],

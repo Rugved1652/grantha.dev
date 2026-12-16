@@ -160,11 +160,57 @@ test('cancels a slow call and recovers from a connection error', async ({ page }
   await send(page, '200 OK');
 });
 
+test('leads from the Grantha introduction to the usage guide and keeps details reachable', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Documentation' })
+    .click();
+  await expect(page).toHaveURL(/\/guides\/introduction$/);
+  const sidebar = page.locator('.sidebar');
+  const primary = sidebar.locator('a[href^="/guides/"]');
+  await expect(primary).toHaveText(['Introduction', 'Usage guide']);
+  await expect(sidebar.getByRole('heading', { name: 'Example guides' })).toHaveCount(0);
+  await expect(page.locator('.guide h1')).toHaveText('Introduction');
+  await expect(page.locator('.guide .prose')).toContainText(
+    'Grantha is an open-source Next.js framework'
+  );
+  await expect(page.locator('.guide .prose a[href="/specification"]')).toBeVisible();
+  await page.locator('.guide .request').getByLabel('limit').fill('2');
+  await send(page, '200 OK');
+  expect(JSON.parse(await page.locator('.guide .response pre').innerText()).data).toHaveLength(2);
+  await page.locator('.guide .pager a[rel="next"]').click();
+  await expect(page).toHaveURL(/\/guides\/quickstart$/);
+  await expect(page.locator('.guide h1')).toHaveText('Usage guide');
+  await expect(page.locator('.guide .pager a[rel="prev"]')).toHaveText(/Introduction/);
+  await expect(page.locator('.guide')).toContainText('npm run create -- ../my-docs');
+  await page.getByRole('tab', { name: 'npm', exact: true }).click();
+  await expect(page.getByRole('tabpanel')).toContainText('npx create-grantha@latest');
+  await page.locator('.guide .prose a[href="/guides/openapi"]').click();
+  await expect(page.locator('.guide h1')).toHaveText('Connect OpenAPI');
+  await expect(primary).toHaveText(['Introduction', 'Usage guide']);
+  await expect(sidebar.locator('a[aria-current="location"]')).toHaveText('Usage guide');
+  await expect(page.locator('.guide .trail a')).toHaveAttribute('href', '/guides/quickstart');
+  const search = await (await request.get('/search.json')).json();
+  expect(search['/guides/openapi']).toContain('operationId');
+  expect(search['/guides/authentication']).toContain('bearer');
+  await page.goto('/guides');
+  await expect(page.locator('.guide h1')).toHaveText('Introduction');
+  await expect(sidebar.locator('a[aria-current="page"]')).toHaveText('Introduction');
+});
+
 test('phone layout navigates, expands groups, and has no page overflow', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/guides/quickstart');
   await button(page, 'Open navigation').click();
   await expect(page.locator('.drawer a[href="/examples"]')).toHaveCount(0);
+  await expect(page.locator('.drawer .docsNav a[href^="/guides/"]')).toHaveText([
+    'Introduction',
+    'Usage guide',
+  ]);
   await button(page, 'Teams').click();
   await page.getByRole('link', { name: /List teams/ }).click();
   await expect(page).toHaveURL(/list-teams/);

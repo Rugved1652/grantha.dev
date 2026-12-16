@@ -1,5 +1,6 @@
 import { OnThisPage } from '@/containers/Sections/OnThisPage';
 import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import { Description } from '@/ui/components/Description';
 import { notFound } from 'next/navigation';
 import { loadCatalog } from '@/lib/source';
@@ -46,13 +47,22 @@ export const GuidePage = async ({ edition, slugs }: { edition: Edition; slugs: s
       </article>
     );
   if (!page) notFound();
-  const { index } = page;
+  const guide = guides[page.index];
+  const parent = guide.parentUrl ? guides.find((item) => item.url === guide.parentUrl) : undefined;
+  const peers = guides.filter((item) => item.parentUrl === guide.parentUrl);
+  const index = peers.indexOf(guide);
   const { headings } = page.grantha;
   return (
     <div className="guideShell">
       <article className="guide">
         <div className="trail">
           {t('Guides')}
+          {parent && (
+            <>
+              <ChevronRight size={13} />
+              <Link href={parent.url}>{parent.title}</Link>
+            </>
+          )}
           <Copy label="Copy link" text="Copy link" link />
         </div>
         <h1 lang={page.grantha.language}>{page.grantha.title}</h1>
@@ -64,8 +74,8 @@ export const GuidePage = async ({ edition, slugs }: { edition: Edition; slugs: s
         />
         <Pager
           t={t}
-          previous={guides[index - 1]}
-          next={guides[index + 1] ?? catalog.operations[0]}
+          previous={peers[index - 1] ?? parent}
+          next={peers[index + 1] ?? (parent ? undefined : catalog.operations[0])}
         />
       </article>
       {headings.length > 0 && <OnThisPage headings={headings} />}

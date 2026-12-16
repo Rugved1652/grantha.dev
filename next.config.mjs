@@ -36,8 +36,14 @@ if (staticSite && demo)
     'Import an OpenAPI document before static export. The example API requires Next.js route handlers.'
   );
 
+// Turbopack needs its own polling setting when the development environment
+// opts into a numeric Watchpack interval (for example on shared filesystems).
+const pollIntervalMs = Number(process.env.WATCHPACK_POLLING);
 export default withMDX({
   reactStrictMode: true,
+  ...(process.env.NODE_ENV === 'development' &&
+    Number.isSafeInteger(pollIntervalMs) &&
+    pollIntervalMs > 0 && { watchOptions: { pollIntervalMs } }),
   turbopack: {
     root: import.meta.dirname,
     rules: { '*.grantha': { loaders: [collectionLoader], as: '*.js' } },

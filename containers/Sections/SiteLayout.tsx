@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ThemeProvider } from 'next-themes';
 import { brandFor, site } from '@/grantha.config';
+import { resourceGroups } from '@/lib/openapi/resource-pages';
 import { resourceMenu } from '@/lib/openapi/resources';
 import { loadCatalog, loadSpec } from '@/lib/source';
 import { docsFor, overviewFor } from '@/lib/docs';
@@ -9,6 +10,7 @@ import { translate } from '@/lib/languages';
 import { LanguageProvider } from '@/ui/components/Language';
 import type { Edition } from '@/Types/documentation.types';
 import { editionMenu } from '@/lib/routing';
+import { settings } from '@/lib/settings';
 import { Navigation } from '@/containers/Sections/Navigation';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
@@ -26,7 +28,7 @@ import '@/app/schema.css';
 import '@/app/editions.css';
 import '@/app/resources.css';
 import '@/app/protocols.css';
-import '@/app/explorer.css';
+import '@/app/spec-preview.css';
 
 export const siteMetadata = async (edition: Edition) => {
   const { title, description } = await loadCatalog(edition);
@@ -86,6 +88,7 @@ export const SiteLayout = async ({
                 menu={menu}
                 targets={authTargets(operations.filter((op) => canSend(op.method)))}
                 brand={brand}
+                sourceTitle={settings.demo ? t('Example API') : title}
                 version={version}
                 endpoints={endpoints}
                 overview={{
@@ -94,7 +97,7 @@ export const SiteLayout = async ({
                   description: intro?.description || title,
                   icon: 'Braces',
                 }}
-                resources={resourceMenu(resources.pages, t)}
+                resources={resourceGroups(resourceMenu(resources.pages, t), resources.details)}
                 guides={
                   guides.length
                     ? guides

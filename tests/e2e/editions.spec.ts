@@ -79,6 +79,14 @@ test('scopes MDX and search, preserves sidebar icons, and falls back for missing
   await page.goto('/hi/v2/guides/introduction');
   await ready(page);
   await expect(page.locator('.sidebar a[aria-current] .lucide-book-open')).toBeVisible();
+  await expect(page.locator('.sidebar a[href^="/hi/v2/guides/"]')).toHaveText([
+    'परिचय',
+    'उपयोग गाइड',
+  ]);
+  await expect(page.locator('.guide .pager a[rel="next"]')).toHaveAttribute(
+    'href',
+    '/hi/v2/guides/quickstart'
+  );
   await expect(page.locator('.sidebar .group .lucide-users')).toBeVisible();
   await expect(page.locator('.guide .prose a[href="/hi/v2/openapi.json"]')).toBeVisible();
   await expect(page.locator('.guide .embedded a')).toHaveAttribute(
@@ -98,6 +106,7 @@ test('scopes MDX and search, preserves sidebar icons, and falls back for missing
   await ready(page);
   await choose(page.getByRole('combobox', { name: 'API version' }), /^v1\.0/);
   await expect(page).toHaveURL(/\/en\/v1\/guides$/);
+  await expect(page.locator('.guide h1')).toHaveText('Introduction');
   await expect(page.locator('a[href$="/guides/changelog"]')).toHaveCount(0);
 });
 

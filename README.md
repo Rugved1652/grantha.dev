@@ -2,7 +2,7 @@
 
 Create API docs with a live playground. Grantha.dev is an independent, open-source documentation framework for Next.js, powered by [Vayu UI](ui/VAYU.md). Write guides in MDX and generate a reference from OpenAPI. Readers can edit a payload, send requests, compare timings and copy cURL without leaving the page.
 
-[Website](https://grantha.dev) · [Quickstart](https://grantha.dev/guides/quickstart) · [API playground](https://grantha.dev/reference) · [Starter guide](starter/README.md) · [GitHub issues](https://github.com/Rugved1652/grantha.dev/issues) · [Feedback](https://grantha.dev/feedback) · [MIT License](LICENSE)
+[Website](https://grantha.dev) · [Introduction](https://grantha.dev/guides/introduction) · [Usage guide](https://grantha.dev/guides/quickstart) · [API playground](https://grantha.dev/reference) · [Starter guide](starter/README.md) · [GitHub issues](https://github.com/Rugved1652/grantha.dev/issues) · [Feedback](https://grantha.dev/feedback) · [MIT License](LICENSE)
 
 ![The Grantha.dev homepage with animated lettering and a live API example](examples/website.png)
 
@@ -72,9 +72,22 @@ The [stable](examples/grantha.yaml) and [preview](examples/grantha-v2.yaml) spec
 
 ### Explore the spec, SDKs and MCP
 
-Open [the explorer](http://localhost:3000/specification) to find any field in the original document, follow JSON Pointers and copy a definition. Incoming webhooks and callbacks have read-only payload and response views. Grantha also reads OpenAPI 3.2 methods, media types and examples. The playground still follows browser and deployment limits.
+The **Example API** sidebar groups the HTTP, WebSocket, MCP and SDK references under one version. Select a heading to open its overview or expand a topic to find an operation, channel, tool, prompt, resource or client. The live pages all use the same [v1](examples/grantha.yaml) or [v2](examples/grantha-v2.yaml) document.
 
-Use standard `externalDocs` for links. To display setup and language examples, add Grantha's `x-sdks` list or operation-level `x-codeSamples`. The experimental `x-mcp` extension describes tools, resources and prompts. See the [starter instructions](starter/README.md#sdks-mcp-and-the-openapi-explorer), [sample spec](examples/grantha.yaml) and [author guide](content/docs/integrations.mdx). Grantha uses `x-websockets` for WebSocket channels. These fields are optional extensions. Imported MCP URLs are shown as documentation. Only the built-in example runs the mock MCP server.
+The public site's **OpenAPI explorer** shows how a spec changes the UI. Use the document picker to switch from the workspace demo to [Orders](http://localhost:3000/specification/orders) or [Weather alerts](http://localhost:3000/specification/weather). Orders shows HTTP, API key authentication and a code sample. Weather alerts shows MCP, WebSockets and an incoming webhook. These two previews stay outside the playground and generated starters. The website lists their YAML files in `site.explorerExamples`.
+
+Use [the OpenAPI explorer](http://localhost:3000/specification) to compare a definition with the UI it generates. For example, open [the MCP tool preview](http://localhost:3000/specification#preview/x-mcp/tools/0) and select **Input schema** to highlight the matching JSON. Select an underlined key to find the corresponding part of the preview. **Copy link** keeps the field, response status or WebSocket message you selected. Incoming webhooks and callbacks have read-only payload and response views. Grantha also reads OpenAPI 3.2 methods, media types and examples. The playground still follows browser and deployment limits.
+
+Use standard `externalDocs` for links. To display setup and language examples, add Grantha's `x-sdks` list or operation-level `x-codeSamples`. The experimental `x-mcp` extension describes tools, resources and prompts. See the [starter instructions](starter/README.md#sdks-mcp-and-the-openapi-explorer), [sample spec](examples/grantha.yaml) and [author guide](content/docs/integrations.mdx). Grantha uses `x-websockets` for WebSocket channels. These fields are optional extensions. The sidebar, search results and explorer link to individual channels, MCP entries, clients and examples. Run `npm run check:spec` to print each generated route. Replacing a spec removes entries it no longer declares. The example server is local to the demo.
+
+| Open the demo                                                            | Spec field      | What to try                                                                                            |
+| ------------------------------------------------------------------------ | --------------- | ------------------------------------------------------------------------------------------------------ |
+| [Workspace events](http://localhost:3000/reference/websockets/workspace) | `x-websockets`  | Connect, send **Subscribe**, inspect the received event and switch to **Ping** on the same connection. |
+| [Look up a user](http://localhost:3000/reference/mcp/tools/get-user)     | `x-mcp.tools`   | Edit the user ID, preview JSON-RPC, then compare the result and the raw server response.               |
+| [TypeScript client](http://localhost:3000/reference/sdks/openapi-fetch)  | `x-sdks`        | Copy the setup instructions. Set `operationId` on a client to show the linked HTTP playground.         |
+| [List users](http://localhost:3000/reference/sdks/samples/list-users)    | `x-codeSamples` | Copy the authored code or send the operation with your own inputs.                                     |
+
+Imported MCP servers default to preview and copy. See [the starter settings](starter/README.md#enabling-live-mcp-requests) to opt a server in. Authored code is displayed as text.
 
 ### Publish multiple versions and languages
 
@@ -115,7 +128,7 @@ The website at [grantha.dev](https://grantha.dev) uses the same content engine, 
 | ----------------------- | ------------------------------------------------------------------------------------------------- |
 | Homepage                | [content/home/index.mdx](content/home/index.mdx)                                                  |
 | How it works            | [content/pages/how-it-works.mdx](content/pages/how-it-works.mdx)                                  |
-| Documentation           | [content/docs/quickstart.mdx](content/docs/quickstart.mdx)                                        |
+| Documentation           | [Introduction](content/docs/introduction.mdx) and [Usage guide](content/docs/quickstart.mdx)      |
 | API playground          | [content/reference/index.mdx](content/reference/index.mdx)                                        |
 | Pricing                 | [content/pages/pricing.mdx](content/pages/pricing.mdx) and [website/offers.ts](website/offers.ts) |
 | Public and docs headers | `navigation.website` and `navigation.docs` in [grantha.config.ts](grantha.config.ts)              |
@@ -133,7 +146,7 @@ npm run dev
 
 Use `npm run dev` or `npm run build` followed by `npm start`. The Node entry point in [scripts/serve.mjs](scripts/serve.mjs) handles the example WebSocket upgrades on the same port as Next.js. When using a reverse proxy, forward upgrades for `/sandbox/v1/socket` and `/sandbox/v2/socket`. If your host runs Next.js routes directly, check its WebSocket support. The included Vercel adapter delegates upgrades to `@vercel/functions`.
 
-Visit [the product page](http://localhost:3000), [the quickstart](http://localhost:3000/guides/quickstart) or [the API playground](http://localhost:3000/reference). To preview the starter homepage, [create a local project](#try-the-local-cli) and open its root URL.
+Visit [the product page](http://localhost:3000), [the usage guide](http://localhost:3000/guides/quickstart) or [the API playground](http://localhost:3000/reference). To preview the starter homepage, [create a local project](#try-the-local-cli) and open its root URL.
 
 Try [pricing and services](http://localhost:3000/pricing), [feedback](http://localhost:3000/feedback) and [privacy](http://localhost:3000/privacy) locally. The development server stores submissions in an ignored SQLite database. Run `npm run inbox` for counts. The production website requires PostgreSQL for these forms. Generated sites include none of the inbox code or storage. See [contributor instructions](CONTRIBUTING.md#test-the-website-forms).
 

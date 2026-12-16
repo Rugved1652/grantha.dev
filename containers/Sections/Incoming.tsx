@@ -20,7 +20,7 @@ interface Props {
 export const Incoming = ({ items, t, prefix, path }: Props) => {
   if (!items.length) return null;
   return (
-    <section className="incoming schemaSection">
+    <section className="incoming schemaSection" id={path ? 'callbacks' : 'webhooks'}>
       <h2>{t(path ? 'Callbacks' : 'Incoming webhooks')}</h2>
       <p className="inboundHint">
         {t(

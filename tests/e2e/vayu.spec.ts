@@ -101,7 +101,7 @@ test('search and authorization restore focus and discard unsaved secrets', async
   await expect(query).toHaveValue('');
   await query.fill('rate limit');
   await expect(result.locator('small')).toContainText('exceed the rate limit');
-  await expect(page.getByRole('dialog').getByRole('link', { name: /Quickstart/ })).toHaveCount(0);
+  await expect(page.getByRole('dialog').getByRole('link', { name: /Usage guide/ })).toHaveCount(0);
   await page.setViewportSize({ width: 320, height: 740 });
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.keyboard.press('Escape');

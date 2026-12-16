@@ -44,16 +44,41 @@ export const verifyEditions = async (cwd, run) => {
       name: 'loans',
       title: 'Book loans',
       url: 'wss://events.example.test/books',
-      messages: [{ title: 'New arrivals', example: { type: 'arrivals' } }],
+      messages: [
+        {
+          title: 'New arrivals',
+          schema: { type: 'object', properties: { type: { type: 'string', enum: ['arrivals'] } } },
+          example: { type: 'arrivals' },
+        },
+      ],
     },
   ];
   preview['x-mcp'] = {
     title: 'Library tools',
     servers: [{ url: 'https://mcp.example.test' }],
-    tools: [{ name: 'findBook' }],
+    protocolVersion: '2025-06-18',
+    tools: [
+      {
+        name: 'findBook',
+        inputSchema: {
+          type: 'object',
+          properties: { isbn: { type: 'string', example: '012345' } },
+        },
+      },
+    ],
+    resources: [{ name: 'books', uri: 'library://books' }],
+    prompts: [{ name: 'recommend', arguments: [{ name: 'category', example: 'fiction' }] }],
   };
   preview['x-sdks'] = [
-    { name: 'books-client', language: 'TypeScript', install: 'npm install books-client' },
+    {
+      name: 'books-client',
+      operationId: 'findBook',
+      language: 'TypeScript',
+      install: 'npm install books-client',
+    },
+  ];
+  preview.paths['/books/{isbn}'].get['x-codeSamples'] = [
+    { lang: 'TypeScript', source: 'await books.find(isbn);' },
   ];
   await write('content/openapi/v2.json', JSON.stringify(preview));
   await write(
@@ -124,6 +149,13 @@ export const verifyEditions = async (cwd, run) => {
   assert.match(intro, /Catalogue v2/);
   assert.match(intro, /href="\/fr\/v2\/websockets\/?"[^>]*>Loans</);
   assert.doesNotMatch(await read('out/fr/v1/reference/index.html'), /websockets\/?"[^>]*>Loans</);
+  const explorer = await read('out/fr/v2/specification/index.html');
+  const previous = await read('out/fr/v1/specification/index.html');
+  for (const path of ['x-mcp/tools/0', 'x-websockets/0', 'x-sdks/0']) {
+    const href = 'href="#preview/' + path + '"';
+    assert.ok(explorer.includes(href), href);
+    assert.ok(!previous.includes(href), href);
+  }
   assert.match(await read('out/fr/v2/sdks/index.html'), /books-client/);
   assert.match(
     await read('out/fr/v2/websockets/index.html'),
@@ -132,6 +164,20 @@ export const verifyEditions = async (cwd, run) => {
   const mcp = await read('out/fr/v2/mcp/index.html');
   assert.match(mcp, /Library tools/);
   assert.doesNotMatch(mcp, /MCP playground/);
+  for (const [route, text] of [
+    ['mcp/tools/find-book', '012345'],
+    ['mcp/resources/books', 'library://books'],
+    ['mcp/prompts/recommend', 'fiction'],
+    ['websockets/loans', 'New arrivals'],
+    ['sdks/books-client', 'npm install books-client'],
+    ['sdks/samples/find-book', 'books.find'],
+  ]) {
+    const detail = await read('out/fr/v2/reference/' + route + '/index.html');
+    assert.ok(detail.includes(text), route + ' missing ' + text);
+    assert.ok(detail.includes('/fr/v2/reference/' + route), route);
+    assert.doesNotMatch(detail, /MCP playground|workspace:\/\/users|usr_01HQ8X/);
+    await assert.rejects(read('out/fr/v1/reference/' + route + '/index.html'), { code: 'ENOENT' });
+  }
   assert.match(await read('out/fr/v1/index.html'), /Bienvenue/);
   assert.match(await read('out/fr/v2/index.html'), /Nouvelle bibliothèque/);
   assert.match(await read('out/ar/v2/index.html'), /lang="ar" dir="rtl"/);

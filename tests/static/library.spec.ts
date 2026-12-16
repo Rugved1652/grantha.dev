@@ -16,6 +16,9 @@ test('the generated MDX homepage links to its own guides and API reference', asy
   await page.locator('.allEndpoints').click();
   await expect(page).toHaveURL(/\/reference\/?$/);
   await expect(page.locator('.indexRow')).toHaveCount(2);
+  await expect(page.locator('.referenceSource strong')).toHaveText('Library API');
+  await expect(page.locator('.referenceSection h2 a')).toHaveText(['API Reference']);
+  await expect(page.locator('.sidebar a[href*="specification"], .resourceLinks')).toHaveCount(0);
 });
 
 test('Vayu components hydrate in exported MDX without a Next.js server', async ({ page }) => {
@@ -151,4 +154,24 @@ test('uses the selected content type and named examples on exported reference pa
   await expect(body.locator('pre')).toContainText('cover=@upload.bin');
   await expect(body.locator('pre')).not.toContainText('author-private');
   await expect(body.locator('pre')).not.toContainText('private bytes');
+});
+
+test('the exported Explorer previews the imported operations without sample integrations', async ({
+  page,
+}) => {
+  await page.goto('/specification/');
+  await expect(page.locator('.sidebar, .specPicker')).toHaveCount(0);
+  await expect(page.locator('.top nav [aria-current]')).toHaveText('OpenAPI explorer');
+  await expect(page.locator('.explorerDocument > strong')).toHaveText('Library API');
+  const tabs = page.locator('.previewKinds');
+  await expect(tabs.getByRole('link').locator('span')).toHaveText(['API', 'Auth', 'Overview']);
+  await expect(page.locator('.manual h1')).toHaveText('Retrieve a book');
+  await expect(page.locator('.endpointPath')).toContainText('/books/{isbn}');
+  await page.getByRole('button', { name: 'Next definition' }).click();
+  await expect(page.locator('.manual h1')).toHaveText('Update metadata');
+  await expect(page.locator('.endpointRender')).toContainText('The Glass City');
+  await tabs.getByText('Auth', { exact: true }).click();
+  await expect(page.locator('.previewSecret')).toContainText('Bearer');
+  await expect(page.locator('.previewOutput input')).toHaveCount(0);
+  await expect(page.locator('select')).toHaveCount(0);
 });

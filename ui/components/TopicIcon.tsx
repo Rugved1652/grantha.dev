@@ -21,6 +21,9 @@ import {
   CodeXml,
   FileJson,
   Workflow,
+  Database,
+  MessageSquareText,
+  Wrench,
   Plug,
   FileText,
   CircleAlert,
@@ -52,6 +55,9 @@ const icons: Record<string, LucideIcon> = {
   CodeXml,
   FileJson,
   Workflow,
+  Database,
+  MessageSquareText,
+  Wrench,
   Plug,
 };
 

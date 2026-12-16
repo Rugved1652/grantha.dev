@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 
 const tokenPattern =
   /"(?:\\.|[^"\\])*"(?=\s*:)|"(?:\\.|[^"\\])*"|'[^']*'|\b(?:true|false|null|const|await|import|fetch|curl|requests|print)\b|-?\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b/g;
-const highlight = (line: string) => {
+export const highlightLine = (line: string) => {
   const parts: React.ReactNode[] = [];
   let end = 0;
   for (const match of line.matchAll(tokenPattern)) {
@@ -38,7 +38,7 @@ export const CodeBlock = ({ value, wrap = false }: { value: string; wrap?: boole
           ? value
           : lines.map((line, index) => (
               <span key={index} className="line">
-                {highlight(line)}
+                {highlightLine(line)}
                 {index < lines.length - 1 ? '\n' : null}
               </span>
             ))}

@@ -16,7 +16,7 @@ export const ProductFooter = () => (
             GitHub <ArrowUpRight size={16} />
           </a>
         )}
-        <Link href="/guides/quickstart">Documentation</Link>
+        <Link href="/guides/introduction">Documentation</Link>
         <Link href={productPages.pricing}>Pricing</Link>
         <Link href={productPages.pricing + '#services'}>Services</Link>
         <Link href={productPages.feedback}>Feedback</Link>

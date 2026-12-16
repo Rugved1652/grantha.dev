@@ -77,7 +77,7 @@ export const Workflow = ({
           <Heading>{title}</Heading>
         </div>
         <Link href="/guides/quickstart">
-          Read the quickstart <ArrowRight size={16} />
+          Read the usage guide <ArrowRight size={16} />
         </Link>
       </div>
       <div className="workflowGrid">

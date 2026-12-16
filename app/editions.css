@@ -98,7 +98,7 @@
   margin-inline-start: calc(var(--rail) + var(--side-space));
 }
 .versionNotice:has(+ .homeEditions),
-.versionNotice:has(~ main > .landing) {
+.versionNotice:has(~ main > :is(.landing, .explorerPage)) {
   margin-inline-start: 0;
 }
 @media (max-width: 600px) {

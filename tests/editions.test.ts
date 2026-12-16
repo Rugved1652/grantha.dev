@@ -302,6 +302,27 @@ test('keeps navbar links in the selected edition and hides unavailable resources
   assert.equal(missing[0].active, true);
 });
 
+test('keeps the standalone explorer separate from the example reference tab', () => {
+  const tabs = [
+    { label: 'Example API', href: '/reference' },
+    { label: 'Explorer', href: '/specification' },
+  ];
+  const resources = [{ url: '/hi/v1/specification' }, { url: '/hi/v1/mcp' }];
+  const current = (path: string, links = tabs) =>
+    docsNavbar(links, '/hi/v1', '/hi/v1' + path, [], resources)
+      .filter((item) => item.active)
+      .map((item) => item.label);
+  assert.deepEqual(current('/specification'), ['Explorer']);
+  assert.deepEqual(current('/specification/extra'), ['Explorer']);
+  assert.deepEqual(current('/specification', tabs.slice(0, 1)), []);
+  assert.deepEqual(current('/mcp'), ['Example API']);
+  assert.deepEqual(current('/reference/mcp/tools/get-user'), ['Example API']);
+  assert.deepEqual(
+    current('/reference/mcp/tools/get-user', [...tabs, { label: 'Tools', href: '/mcp' }]),
+    ['Tools']
+  );
+});
+
 test('uses edition-specific introductions and leaves inactive releases out of ordinary guides', () => {
   const edition = config.find({ locale: 'fr', version: 'v2' })!;
   const index = selectDocuments(

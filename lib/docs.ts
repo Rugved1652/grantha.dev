@@ -25,7 +25,8 @@ export const docsFor = cache((edition: Edition) => {
     selectDocuments(sources, edition, settings),
     edition.prefix + site.guides,
     site.guideOrder,
-    edition.locale.code
+    edition.locale.code,
+    site.guideSections
   );
 });
 

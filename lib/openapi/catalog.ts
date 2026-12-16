@@ -8,16 +8,9 @@ import { translateDocument } from './translations';
 import { site } from '@/grantha.config';
 import type { Catalog, Credential, Operation, Parameter } from '@/Types/openapi.types';
 import { explicitExample, field } from './schema';
-import { asText, firstDefined, list, object, str } from './values';
+import { asText, firstDefined, list, object, slugify, str } from './values';
 import { docLink, docUrl } from './links';
 import { codeSamples, callbackList, responseList, messageBody, webhookList } from './operations';
-
-const slugify = (id: string) =>
-  id
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, '-')
-    .replace(/^-|-$/g, '');
 
 const parameters = (values: unknown[], base?: string): Parameter[] => {
   const params = new Map<string, Parameter>();

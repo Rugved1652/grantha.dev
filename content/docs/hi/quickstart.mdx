@@ -1,47 +1,73 @@
 ---
-title: शुरुआत करें
-description: Grantha का प्रोजेक्ट बनाएँ और सैंडबॉक्स में अपना पहला अनुरोध भेजें।
+title: उपयोग गाइड
+description: Grantha साइट बनाएँ, अपनी गाइड में अनुरोध जोड़ें, OpenAPI फ़ाइल जोड़ें और दस्तावेज़ प्रकाशित करें।
+icon: Rocket
 ---
 
-Grantha आपके OpenAPI दस्तावेज़ से एक इंटरैक्टिव API संदर्भ बनाता है। आप MDX में गाइड और होमपेज लिख सकते हैं। तैयार साइट Next.js पर चलती है।
+पहले उदाहरण वाली API आज़माएँ और फिर अपनी API जोड़ें। आपको Node.js 22.19 या इससे नया संस्करण, npm और एक नया प्रोजेक्ट फ़ोल्डर चाहिए।
 
-## प्रोजेक्ट बनाएँ
+## साइट बनाएँ
 
-Node.js 22.19 या इससे नया संस्करण और npm इस्तेमाल करें। एक नया या खाली फ़ोल्डर चुनें।
+<Tabs label="इंस्टॉल करने का तरीका">
+  <Tab title="GitHub">
+    जहाँ आप `my-docs` बनाना चाहते हैं, वहाँ से ये कमांड चलाएँ।
 
-<Details title="पहली npm रिलीज़ से पहले स्थानीय पैकेज इस्तेमाल करें">
-  [Grantha की GitHub रिपॉज़िटरी](https://github.com/Rugved1652/grantha.dev) क्लोन करें और उसके मुख्य फ़ोल्डर में ये कमांड चलाएँ।
+    ```sh title="टर्मिनल"
+    git clone https://github.com/Rugved1652/grantha.dev.git
+    cd grantha.dev
+    npm ci
+    npm run create -- ../my-docs
+    cd ../my-docs
+    npm ci
+    npm run dev
+    ```
+  </Tab>
+  <Tab title="npm">
+    CLI प्रकाशित होने के बाद एक कमांड से यही प्रोजेक्ट बना सकेंगे।
 
-  ```sh title="स्थानीय पैकेज"
-  npm ci
-  npm run pack:cli
-  npx --yes --package=./dist/create-grantha-0.1.0.tgz create-grantha ../my-docs --example
-  cd ../my-docs
-  npm run dev
-  ```
-</Details>
+    ```sh title="टर्मिनल"
+    npx create-grantha@latest my-docs --example
+    cd my-docs
+    npm run dev
+    ```
 
-npm पर पैकेज प्रकाशित होने के बाद आप ये कमांड चला सकेंगे।
+    अपनी API से शुरू करने के लिए `--example` की जगह `--spec ./openapi.yaml` लिखें।
+  </Tab>
+</Tabs>
 
-```sh title="टर्मिनल"
-npx create-grantha@latest my-docs --example
-cd my-docs
-npm run dev
+[localhost:3000](http://localhost:3000) खोलें। [उपयोगकर्ताओं की सूची](http://localhost:3000/reference/list-users) पर **अनुरोध भेजें** चुनें। जवाब में `200 OK` दिखना चाहिए।
+
+## पहली गाइड लिखें
+
+नीचे दी गई फ़ाइल को `my-docs` में बनाएँ। Grantha इस पेज को साइडबार और खोज में जोड़ देगा।
+
+```mdx title="content/docs/first-call.mdx"
+---
+title: उपयोगकर्ताओं की सूची
+---
+
+पेज का आकार 2 पर सेट करें और अनुरोध भेजें।
+
+<Playground id="listUsers" />
 ```
 
-[localhost:3000](http://localhost:3000) खोलें। अपनी OpenAPI फ़ाइल जोड़ने के लिए पहली कमांड में `--example` की जगह `--spec ./openapi.yaml` लगाएँ।
+[अपनी नई गाइड](http://localhost:3000/guides/first-call) खोलें। इसमें [दूसरे MDX घटक जोड़ें](/guides/writing-mdx) या `content/home/index.mdx` में [होमपेज बदलें](/guides/customize)।
 
-## पहला अनुरोध भेजें
+## अपनी API जोड़ें
 
-नीचे दिए गए प्लेग्राउंड में `limit` का मान `2` रखें। **अनुरोध भेजें** दबाएँ और जवाब में `data` देखें। टाइमिंग टैब में हेडर मिलने और पूरा जवाब पढ़ने में लगा समय देखें।
+1. अपनी OpenAPI फ़ाइल को `content/openapi.yaml` में रखें। कई फ़ाइलें इम्पोर्ट करने या `/ping` का उदाहरण आज़माने के लिए [OpenAPI गाइड](/guides/openapi) देखें।
+2. MDX फ़ाइल में `listUsers` की जगह अपने स्पेसिफ़िकेशन का `operationId` लिखें। शीर्षक और निर्देश भी उसी के अनुसार बदलें।
+3. `npm run dev` दोबारा चलाएँ और [API संदर्भ](http://localhost:3000/reference) देखें। अब अनुरोध आपके स्पेसिफ़िकेशन में दिए गए सर्वर पर जाएँगे।
 
-<Playground />
+[SDK, वेबहुक, WebSocket और MCP](/guides/integrations) जोड़ने के उदाहरण भी देखें। गाइड को [संस्करण](/guides/versions) और [भाषा](/guides/localization) के अनुसार रख सकते हैं।
 
-[इवेंट गाइड](/guides/events) में वेबहुक भेजें, WebSockets से जुड़ें और MCP टूल चलाएँ। [SDK उदाहरण](/sdks) भी आज़माएँ। संस्करण और भाषा बदलने पर उसी गाइड का दूसरा रूप खुलेगा।
+## दस्तावेज़ प्रकाशित करें
 
-## अपनी साइट बनाएँ
+डिप्लॉय करने से पहले `my-docs` में ये कमांड चलाएँ।
 
-1. [OpenAPI फ़ाइल जोड़ें](/guides/openapi) और एंडपॉइंट जाँचें।
-2. [गाइड लिखें](/guides/writing-mdx) और [होमपेज बदलें](/guides/customize)।
-3. ज़रूरत के अनुसार [API संस्करण](/guides/versions) और [भाषाएँ](/guides/localization) जोड़ें।
-4. [अपनी साइट प्रकाशित करें](/guides/deployment)।
+```sh title="बिल्ड"
+npm run check:spec
+npm run build
+```
+
+जाँचें कि `/openapi.json` में कोई निजी जानकारी न हो। तय करें कि पाठक कौन से अनुरोध भेज सकते हैं। फिर Next.js या स्टैटिक होस्टिंग के लिए [डिप्लॉयमेंट गाइड](/guides/deployment) पढ़ें।

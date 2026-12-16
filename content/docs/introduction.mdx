@@ -1,42 +1,26 @@
 ---
 title: Introduction
-description: Get started with the API and send your first request.
+description: See how Grantha turns OpenAPI and MDX into interactive API documentation, then try a request.
+icon: BookOpen
 ---
 
-<ApiIntro />
+Grantha is an open-source Next.js framework for API documentation. You describe your API in OpenAPI and write guides in MDX. Readers can try requests, inspect responses and copy working code without leaving the page.
+
+Follow the [usage guide](/guides/quickstart) to build your first site.
+
+## How it works
+
+- **OpenAPI defines the reference.** Each operation gets a page with its parameters, request body and responses. Compare the [example spec](/openapi.json) with the [UI it generates](/specification).
+- **MDX explains how to use the API.** Write Markdown and add `<Playground id="listUsers" />` to embed a request. Grantha finds the operation by its `operationId`.
 
 ## Send your first request
 
-Choose an operation in the sidebar or try the first endpoint here. Fill in the required fields, then choose **Preview** to inspect the URL, headers, and payload.
-
-<Note>
-  Check the destination before sending. Live requests go directly from your browser to the selected API. Some documentation sites disable sending for certain operations.
-</Note>
-
-<Demo topic="introduction" />
+Set `limit` to `2` below and choose **Send request**. The sandbox returns two sample users. Open **Timing** to see how long the call took, or choose **Copy cURL** to run the same request in a terminal.
 
 <Playground />
 
-## Explore an endpoint
+## Explore the sandbox
 
-In the API reference, choose **Fields** to see required and optional properties. Click a field name, example, default or allowed value to copy it. Expand **Properties** for nested objects.
+Open [Example API](/reference) to try the HTTP, WebSocket, MCP and SDK examples from one OpenAPI document. To compare layouts, switch between [Orders](/specification/orders) and [Weather alerts](/specification/weather) in the explorer.
 
-Choose **JSON** to see current parameter values or the request body. **Copy JSON** also works from the field list. Selecting a request example changes the playground payload. Use **Copy cURL** beside the endpoint path to copy the current request without sending it.
-
-Open a response status to see its fields and example. The example stays available even after you send a live request.
-
-## Edit a payload
-
-For a JSON body, select an example or edit the text. **Format** indents the JSON and **Preview** shows highlighted values. If the JSON is incomplete, check the indicated line and column. **Restore example** resets just the payload.
-
-## Read a response
-
-Before sending, use the status selector to explore documented examples. After a live request, open **Headers** or **Timing** to inspect the call. Use **Examples** to compare the result with a documented response, then choose **Body** to return to the last result.
-
-Select **Tree** to expand nested JSON, or **Raw** to inspect the original text. Use the search icon to locate a value. Press Enter or Shift+Enter to move through matches.
-
-## Use the API in your app
-
-Choose **Copy cURL** to copy the current request or open **Code** for JavaScript and Python. Replace credential and file placeholders in your own environment.
-
-[Download the OpenAPI document](/openapi.json) to generate a client or import the API into another tool.
+Use `next_cursor` to [fetch another page](/guides/pagination), [try an API key](/guides/authentication) or [understand an error](/guides/errors). The [events guide](/guides/events) walks through a webhook, a WebSocket subscription and an MCP tool call.

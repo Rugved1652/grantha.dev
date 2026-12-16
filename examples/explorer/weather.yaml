@@ -1,0 +1,77 @@
+openapi: 3.1.1
+info:
+  title: Weather alerts
+  version: 2.0.0
+  description: Follow live station readings and receive alerts when the temperature rises.
+x-websockets:
+  - name: readings
+    title: Station readings
+    description: Subscribe to temperature updates at a weather station.
+    url: wss://weather.example.com/readings
+    messages:
+      - title: Subscribe
+        description: Select a station by its identifier.
+        example:
+          action: subscribe
+          station: DEL
+      - title: Unsubscribe
+        description: Stop receiving updates.
+        example:
+          action: unsubscribe
+          station: DEL
+    incoming:
+      station: DEL
+      temperatureC: 36.2
+x-mcp:
+  title: Weather assistant
+  description: Check weather conditions using a station identifier.
+  servers:
+    - url: https://weather.example.com/mcp
+  tools:
+    - name: getConditions
+      title: Get current conditions
+      description: Read the latest temperature for a station.
+      inputSchema:
+        type: object
+        required: [station]
+        properties:
+          station:
+            type: string
+            description: The station identifier.
+            examples: [DEL]
+      outputSchema:
+        type: object
+        properties:
+          temperatureC:
+            type: number
+            examples: [36.2]
+  prompts:
+    - name: summarize-alert
+      title: Summarize an alert
+      description: Turn the latest readings into a short forecast.
+      arguments:
+        - name: station
+          description: Station identifier
+          required: true
+webhooks:
+  heatAlert:
+    post:
+      summary: Heat alert
+      description: A station crossed the configured temperature threshold.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [station, temperatureC]
+              properties:
+                station:
+                  type: string
+                  examples: [DEL]
+                temperatureC:
+                  type: number
+                  examples: [42.5]
+      responses:
+        '204':
+          description: Alert received.

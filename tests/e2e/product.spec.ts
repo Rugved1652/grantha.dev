@@ -196,7 +196,7 @@ test('explains Grantha.dev and runs the same operation as the full playground', 
   await expect(page.locator('h1')).toContainText('live playground');
   await page.getByRole('link', { name: 'Get started' }).click();
   await expect(page).toHaveURL(/\/guides\/quickstart$/);
-  await expect(page.getByRole('heading', { name: 'Quickstart' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Usage guide', level: 1 })).toBeVisible();
 });
 
 test('keeps starter archives off the public site and out of search results', async ({

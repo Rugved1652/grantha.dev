@@ -10,7 +10,7 @@ export const navigation = {
   docs: [
     { label: 'Guides', href: '/guides' },
     { label: 'API Reference', href: '/reference' },
-    // { label: 'SDKs', href: '/sdks' },
+    { label: 'OpenAPI explorer', href: '/specification' },
   ],
 };
 
@@ -21,8 +21,11 @@ export const site = {
   customHome: false,
   standalonePages: [] as string[],
   feedback: '', // Optional link to your own feedback form.
-  sampleGuides: [] as string[],
+  // Optionally group detail pages under a guide, e.g. { introduction: ['errors'] }.
+  guideSections: {},
   guideOrder: ['introduction', 'authentication', 'events', 'pagination', 'errors'],
+  // Opt in to live MCP requests with exact HTTPS URLs or same-origin paths from x-mcp.servers.
+  mcpPlaygroundServers: [] as string[],
   search: '/search.json',
   download: '/openapi.json',
   reference: '/reference',

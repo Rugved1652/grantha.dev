@@ -4,7 +4,10 @@ import { handleDemo } from '@/lib/demo/handler';
 import { readDemoBody } from '@/lib/demo/payload';
 import { sameOrigin } from '@/lib/demo/socket.mjs';
 import { readChannels, socketUrl } from '@/lib/openapi/channels';
-import { demoMethods, demoRequest, runMcpDemo, mcpResult } from '@/api/services/mcpSandbox';
+import { mcpAllowed, readMcpReply, runMcpRequest, mcpResult } from '@/api/services/mcpSandbox';
+import { mcpActions, mcpRequest } from '@/lib/openapi/mcp';
+import { readSpec } from '@/lib/openapi/catalog';
+import { readResources } from '@/lib/openapi/resources';
 
 const origin = 'https://docs.example.test';
 const versions = ['v1', 'v2'] as const;
@@ -125,8 +128,18 @@ test('supports MCP initialization, notifications, tools, resources and prompts i
       202
     );
     assert.deepEqual((await call(rpc('ping'))).result, {});
-    for (const method of demoMethods) {
-      const value = await call(demoRequest(method, event.user_id));
+    const { document, catalog } = await readSpec(
+      version === 'v2' ? 'examples/grantha-v2.yaml' : 'examples/grantha.yaml',
+      'en',
+      []
+    );
+    const contract = readResources(document, catalog).mcp;
+    assert.ok(contract);
+    const actions = mcpActions(contract, document);
+    assert.equal(actions.length, 6);
+    for (const action of actions) {
+      const { method } = action;
+      const value = await call(mcpRequest(action, JSON.parse(action.initial)));
       assert.equal(value.id, 2);
       assert.equal(value.error, undefined);
       if (method === 'tools/call') {
@@ -148,7 +161,7 @@ test('supports MCP initialization, notifications, tools, resources and prompts i
       if (method === 'prompts/list')
         assert.equal(value.result.prompts[0].name, 'summarize-profile');
     }
-    assert.equal((await call(demoRequest('tools/call', 'missing'))).result.isError, true);
+    assert.equal((await call(mcpRequest(actions[0], { user_id: 'missing' }))).result.isError, true);
     assert.equal((await call(rpc('tools/call'))).error.code, -32602);
     assert.equal((await call(rpc('unknown'))).error.code, -32601);
     assert.equal(
@@ -173,7 +186,12 @@ test('restricts MCP to valid JSON-RPC and never runs the demo client against imp
     '/sandbox/v1/mcp?x=1',
   ]) {
     await assert.rejects(
-      runMcpDemo(path, demoRequest('tools/list', ''), new AbortController().signal),
+      runMcpRequest(
+        { url: path, demo: false },
+        '2025-06-18',
+        { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} },
+        new AbortController().signal
+      ),
       /disabled/
     );
   }
@@ -217,6 +235,7 @@ test('keeps WebSocket examples scoped, rejects invalid URLs and treats frames as
   ]);
   assert.equal(channels.length, 1);
   assert.equal(channels[0].messages.length, 1);
+  assert.equal(channels[0].messages[0].sourceIndex, 1);
   assert.deepEqual(JSON.parse(channels[0].messages[0].json), { type: 'subscribe' });
   assert.deepEqual(JSON.parse(channels[0].incoming ?? ''), event);
   assert.equal((await request('v1', 'socket')).status, 426);
@@ -232,4 +251,84 @@ test('shows human-readable MCP results and preserves the raw JSON-RPC envelope',
   assert.equal(mcpResult(reply), reply.result);
   assert.deepEqual(mcpResult({ result: { structuredContent: event } }), event);
   assert.deepEqual(mcpResult({ error: { message: 'Invalid' } }), { message: 'Invalid' });
+});
+
+test('requires an exact site opt-in for imported MCP destinations', () => {
+  const allowed = ['/api/mcp', 'https://books.example.test/mcp'];
+  const accepts = (url: string, demo = false) => mcpAllowed({ url, demo }, allowed);
+  assert.ok(accepts('/sandbox/v2/mcp', true));
+  assert.ok(!accepts('/sandbox/v2/mcp'));
+  assert.ok(accepts(allowed[0]));
+  assert.ok(accepts(allowed[1]));
+  for (const path of [
+    '/api/mcp?route=other',
+    '//books.example.test/mcp',
+    'https://books.example.test/mcp/more',
+    'https://other.example.test/mcp',
+  ]) {
+    assert.ok(!accepts(path));
+    assert.ok(!accepts(path, true));
+  }
+  for (const url of [
+    'http://books.example.test/mcp',
+    'https://user:pass@books.example.test/mcp',
+    '/api/mcp#section',
+    'javascript:alert(1)',
+  ])
+    assert.ok(!mcpAllowed({ url, demo: false }, [url]));
+});
+
+test('initializes a session and reads the matching streamed MCP reply across chunks', async (t) => {
+  const requests: RequestInit[] = [];
+  const fetchMock = t.mock.method(
+    globalThis,
+    'fetch',
+    async (_url: string, options: RequestInit) => {
+      requests.push(options);
+      switch (JSON.parse(String(options.body)).method) {
+        case 'initialize':
+          return Response.json(
+            { jsonrpc: '2.0', id: 1, result: { protocolVersion: '2025-06-18' } },
+            { headers: { 'mcp-session-id': 'abc' } }
+          );
+        case 'notifications/initialized':
+          return new Response(null, { status: 202 });
+        default: {
+          const stream = new ReadableStream({
+            start(controller) {
+              for (const part of [
+                ': hello\r\n\r\ndata: {"jsonrpc":"2.0","method":"notifications/progress"}\r\n\r\n',
+                'data: {"jsonrpc":"2.0","id":1,"result":{}}\n\n',
+                'event: message\ndata: {"jsonrpc":"2.0",',
+                '\ndata: "id":2,"result":{"tools":[]}}\r\n\r',
+                '\n',
+              ])
+                controller.enqueue(new TextEncoder().encode(part));
+            },
+          });
+          return new Response(stream, {
+            headers: { 'content-type': 'text/event-stream; charset=utf-8' },
+          });
+        }
+      }
+    }
+  );
+  const reply = await runMcpRequest(
+    { url: '/sandbox/v1/mcp', demo: true },
+    '2025-06-18',
+    { jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} },
+    AbortSignal.timeout(3000)
+  );
+  assert.equal(fetchMock.mock.callCount(), 3);
+  assert.deepEqual(JSON.parse(reply.result), { tools: [] });
+  for (const [i, request] of requests.entries()) {
+    assert.equal(request.credentials, 'omit');
+    assert.equal(request.redirect, 'error');
+    assert.equal(new Headers(request.headers).get('mcp-session-id'), i ? 'abc' : null);
+  }
+  await assert.rejects(
+    readMcpReply(Response.json({ jsonrpc: '2.0', id: 12, result: {} }), 2),
+    /Missing MCP/
+  );
+  await assert.rejects(readMcpReply(new Response('x'.repeat(1024 * 1024 + 1)), 2), /too large/);
 });

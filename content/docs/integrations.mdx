@@ -4,7 +4,13 @@ description: Add SDKs, code samples, webhooks, WebSocket channels and MCP tools 
 icon: Plug
 ---
 
-Open the [API reference](/reference) and choose **OpenAPI explorer** to inspect the current version. Both example versions include [SDKs](/sdks), [WebSockets](/websockets), [MCP](/mcp) and a [webhook receiver](/reference/test-webhook). Follow the [event guide](/guides/events) to try them together. Each page comes from the specification. You do not need to write a Next.js page.
+Open the [API reference](/reference) to try a request. The sidebar groups HTTP, WebSocket, MCP and SDK pages by version. Use the [OpenAPI explorer](/specification) in the header to compare any definition with its preview. Both example versions include [SDKs](/sdks), [WebSockets](/websockets), [MCP](/mcp) and a [webhook receiver](/reference/test-webhook). Follow the [event guide](/guides/events) to try them together. Each page comes from the specification. You do not need to write a Next.js page.
+
+## Preview a definition
+
+Open the [MCP tool preview](/specification#preview/x-mcp/tools/0) and select **Input schema**. Grantha highlights the `inputSchema` that describes the tool's fields. Choose the underlined `description` key in the source to follow it back to the preview.
+
+Try a [WebSocket channel](/specification#preview/x-websockets/0) or [SDK installation](/specification#preview/x-sdks/0). **Copy link** preserves the highlighted field. **Copy JSON** includes folded sections. Published API endpoints open with the full playground. Choose **Compare fields** to inspect their JSON. For WebSockets, follow the channel link to connect.
 
 ## Link existing documentation
 
@@ -25,6 +31,7 @@ Add `x-sdks` at the root. This Grantha extension accepts an array of clients. Us
 ```yaml title="At the root of openapi.yaml"
 x-sdks:
   - name: openapi-fetch
+    operationId: listUsers
     language: TypeScript
     package: openapi-fetch
     description: Save the public spec as openapi.json before creating the types.
@@ -39,6 +46,8 @@ x-sdks:
       const client = createClient<paths>({ baseUrl: '/sandbox' });
     documentation: https://openapi-ts.dev/openapi-fetch/
 ```
+
+Open the [TypeScript client](/reference/sdks/openapi-fetch). The client’s `operationId` selects the HTTP operation shown next to the code. The playground sends the values you enter. Copy the setup or usage to run it in your project. Operations with `x-codeSamples` also get [their own example page](/reference/sdks/samples/list-users).
 
 This example uses [openapi-fetch](https://openapi-ts.dev/openapi-fetch/) in a browser on the same origin as the sandbox. Set `baseUrl` to your API server when using it elsewhere.
 
@@ -74,13 +83,24 @@ x-websockets:
     url: /sandbox/v1/socket
     messages:
       - title: Subscribe
+        description: Receive new workspace members.
+        schema:
+          type: object
+          required: [type, topic]
+          properties:
+            type: {type: string, const: subscribe}
+            topic: {type: string, const: user.created}
         example: {type: subscribe, topic: user.created}
       - title: Ping
         example: {type: ping}
     incoming: {type: user.created, user_id: usr_01HQ8X}
 ```
 
-Choose **Connect** on the [WebSockets page](/websockets) to open a connection. The demo server runs with `npm run dev` or `npm run start`. Replace the URL with a server you operate when importing your own API. A static export requires a separate WebSocket server and a playground mode that allows live requests.
+Open [Workspace events](/reference/websockets/workspace) and choose **Connect**. Send **Subscribe** and inspect the received `user.created` event. Select **Ping** to load another message without disconnecting. **Preview** shows the current JSON. Use **Code** to copy a browser example for the same URL and payload. **Copy link** shares the [selected message](/reference/websockets/workspace#message-2). Your edits stay in your tab.
+
+Add `schema` to a message and `incomingSchema` to the channel to show field names, types and required values. Examples can use local schema references. The event log keeps the latest 20 messages. Timing runs from the last send to the next incoming message, which could be a push event.
+
+The demo server runs with `npm run dev` or `npm run start`. Replace the URL with a server you operate when importing your own API. A static export requires a separate WebSocket server and a playground mode that allows live requests.
 
 ## Describe an MCP server
 
@@ -101,7 +121,7 @@ x-mcp:
       inputSchema:
         type: object
         properties:
-          user_id: { type: string }
+          user_id: { type: string, example: usr_01HQ8X }
         required: [user_id]
       outputSchema: { $ref: '#/components/schemas/User' }
   resources:
@@ -118,8 +138,10 @@ x-mcp:
 
 Use your server's protocol version. Replace the schema reference with one from your document. When a tool name matches an `operationId`, Grantha links to the endpoint. To omit that link, set `x-mcp: { docs: { hide: true } }` on the operation or path. Hiding a link does not remove data from the public spec.
 
+Try [Look up a user](/reference/mcp/tools/get-user), [the directory](/reference/mcp/resources/workspace-users) or [the profile prompt](/reference/mcp/prompts/summarize-profile). Change the arguments, inspect the **Preview** and copy the JSON-RPC request. The **Code** example assumes a connected TypeScript MCP client.
+
 <Note>
-  Only the bundled example offers live MCP requests. Imported MCP servers are documented without connecting to them. Installation commands and SDK code are displayed for readers to run. Authored code and extensions are public in [openapi.json](/openapi.json). Use placeholders for secrets.
+  A custom server starts in preview mode. To enable live calls, list its exact HTTPS URL or same-origin path in `site.mcpPlaygroundServers` in `grantha.config.ts` and declare the same URL and protocol version under `x-mcp`. The browser sends requests without saved credentials. Keep secrets out of [openapi.json](/openapi.json), including extension fields.
 </Note>
 
 ## Verify your changes

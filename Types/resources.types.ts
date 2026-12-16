@@ -1,6 +1,7 @@
-import type { Entry, DocLink } from './openapi.types';
+import type { Entry, DocLink, SchemaField } from './openapi.types';
 
 export interface CodeSample {
+  sourceIndex: number;
   language: string;
   label: string;
   source: string;
@@ -8,6 +9,8 @@ export interface CodeSample {
 }
 
 export interface Sdk {
+  sourceKey: string;
+  operationId?: string;
   name: string;
   language: string;
   version: string;
@@ -32,13 +35,20 @@ export interface Mcp {
 }
 
 export interface McpEntry {
+  sourceIndex: number;
   name: string;
   title: string;
   description: string;
   tags: string[];
   uri: string;
   mimeType: string;
-  arguments: { name: string; description: string; required: boolean }[];
+  arguments: {
+    name: string;
+    title: string;
+    description: string;
+    required: boolean;
+    example: string;
+  }[];
   input?: string;
   output?: string;
   security?: string;
@@ -50,12 +60,35 @@ export interface SocketChannel {
   title: string;
   description: string;
   url: string;
-  messages: { title: string; json: string }[];
+  messages: {
+    sourceIndex: number;
+    title: string;
+    description: string;
+    json: string;
+    schema?: SchemaField;
+  }[];
   incoming?: string;
+  incomingSchema?: SchemaField;
 }
 
 export type ResourceKind = 'specification' | 'sdks' | 'mcp' | 'websockets';
 
 export interface ResourceEntry extends Entry {
   kind: ResourceKind;
+}
+
+export type McpSection = 'tools' | 'resources' | 'prompts';
+export type ResourceSection = 'clients' | 'samples' | 'channels' | McpSection;
+
+export interface ResourceDetail extends ResourceEntry {
+  section: ResourceSection;
+  index: number;
+  key: string;
+  segments: string[];
+  badge: string;
+  identifier: string;
+}
+
+export interface ResourceGroup extends ResourceEntry {
+  children: (Entry & Pick<ResourceDetail, 'badge' | 'section'>)[];
 }

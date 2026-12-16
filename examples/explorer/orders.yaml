@@ -1,0 +1,102 @@
+openapi: 3.0.4
+info:
+  title: Orders API
+  version: 1.2.0
+  description: Place an order and look up its delivery status.
+servers:
+  - url: https://orders.example.com
+security:
+  - StoreKey: []
+paths:
+  /orders:
+    post:
+      tags: [Orders]
+      operationId: createOrder
+      summary: Place an order
+      description: Reserve stock for a product and return an order number.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sku, quantity]
+              properties:
+                sku:
+                  type: string
+                  example: MUG-01
+                quantity:
+                  type: integer
+                  minimum: 1
+                  example: 2
+      responses:
+        '201':
+          description: Order created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '409':
+          description: Insufficient stock.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  available:
+                    type: integer
+                    example: 1
+      x-codeSamples:
+        - lang: JavaScript
+          label: Fetch
+          source: |-
+            const response = await fetch("https://orders.example.com/orders", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Store-Key": storeKey
+              },
+              body: JSON.stringify({ sku: "MUG-01", quantity: 2 })
+            })
+            const order = await response.json()
+  /orders/{orderId}:
+    get:
+      tags: [Orders]
+      operationId: getOrder
+      summary: Check delivery status
+      parameters:
+        - name: orderId
+          in: path
+          description: The order number from the confirmation.
+          required: true
+          schema:
+            type: string
+            example: ord_162
+      responses:
+        '200':
+          description: Current order status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Order'
+        '404':
+          description: No order matched this number.
+components:
+  securitySchemes:
+    StoreKey:
+      type: apiKey
+      in: header
+      name: X-Store-Key
+      description: The store key issued to your application.
+  schemas:
+    Order:
+      type: object
+      required: [id, status]
+      properties:
+        id:
+          type: string
+          example: ord_162
+        status:
+          type: string
+          enum: [confirmed, shipped, delivered]
+          example: confirmed

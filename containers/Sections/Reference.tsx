@@ -13,7 +13,6 @@ import {
 } from './ReferencePayload';
 import { SchemaFields } from './SchemaFields';
 import { DocsLink } from '@/ui/components/DocsLink';
-import { pointer } from '@/lib/openapi/explorer';
 import { destination } from '@/lib/authorization';
 import { Copy } from '@/ui/components/Copy';
 import { Method } from '@/ui/components/Method';
@@ -55,6 +54,7 @@ interface ReferenceProps {
   op: Operation;
   home: string;
   prefix: string;
+  sourcePointer: string;
   referenceUrls: Map<string, string>;
   t?: Translate;
   children?: ReactNode;
@@ -64,6 +64,7 @@ export const Reference = ({
   op,
   home,
   prefix,
+  sourcePointer,
   referenceUrls,
   children,
   t = english,
@@ -96,11 +97,11 @@ export const Reference = ({
         <Description>{op.description}</Description>
       </div>
       <div className="operationDocs">
-        <Link className="docsLink" href={prefix + '/specification' + pointer('paths', op.path)}>
+        <Link className="docsLink" href={prefix + '/specification' + sourcePointer}>
           {t('View in OpenAPI')} <ChevronRight size={13} />
         </Link>
         {op.samples.length > 0 && (
-          <Link className="docsLink" href={prefix + '/sdks#sample-' + encodeURIComponent(op.slug)}>
+          <Link className="docsLink" href={home + '/sdks/samples/' + encodeURIComponent(op.slug)}>
             {t('SDK examples')} <ChevronRight size={13} />
           </Link>
         )}

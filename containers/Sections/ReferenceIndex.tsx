@@ -1,7 +1,9 @@
 import { overviewFor } from '@/lib/docs';
 import { Guide } from './Guide';
 import { Incoming } from './Incoming';
-import { ResourceLinks } from './ResourcePage';
+import Link from 'next/link';
+import { ArrowRight, FileJson } from 'lucide-react';
+import { TopicIcon } from '@/ui/components/TopicIcon';
 import { resourceMenu } from '@/lib/openapi/resources';
 import { DocsLink } from '@/ui/components/DocsLink';
 import { loadSpec } from '@/lib/source';
@@ -17,6 +19,9 @@ export const ReferenceIndex = async ({ edition }: { edition: Edition }) => {
   const { catalog, resources } = await loadSpec(edition);
   const { title, version, description, operations, webhooks, docs, tagDocs } = catalog;
   const overview = overviewFor(edition);
+  const pages = resourceMenu(resources.pages, t);
+  const links = pages.filter((page) => page.kind !== 'specification');
+  const explorer = pages.find((page) => page.kind === 'specification');
   const items = operations.map(
     ({ id, method, group, groupLabel, icon, url, title, path, deprecated, auth }) => ({
       id,
@@ -34,7 +39,13 @@ export const ReferenceIndex = async ({ edition }: { edition: Edition }) => {
   return (
     <article className="referenceIndex">
       <div className="trail">
-        <span>{title}</span> · {version}
+        {explorer && (
+          <Link className="specOrigin" href={explorer.url} title={explorer.title}>
+            <FileJson size={15} aria-hidden="true" />
+            <span>{title}</span>
+          </Link>
+        )}
+        <bdi>{version}</bdi>
         <Copy label="Copy link" link text="Copy link" />
       </div>
       <h1>{t(overview?.grantha.title || 'API Reference')}</h1>
@@ -49,7 +60,17 @@ export const ReferenceIndex = async ({ edition }: { edition: Edition }) => {
         <Description>{description}</Description>
       )}
       <DocsLink link={docs} />
-      <ResourceLinks pages={resourceMenu(resources.pages, t)} />
+      {links.length > 0 && (
+        <nav className="resourceLinks" aria-label={title}>
+          {links.map((page) => (
+            <Link href={page.url} key={page.kind}>
+              <TopicIcon name={page.icon ?? page.kind} size={17} />
+              <span>{page.title}</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          ))}
+        </nav>
+      )}
       {operations.length > 0 && <Endpoints items={items} />}
       <Incoming t={t} items={webhooks} prefix={edition.prefix} />
       {Object.keys(tagDocs).length > 0 && (

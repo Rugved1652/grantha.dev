@@ -49,6 +49,9 @@ test('the CLI starter is repeatable and contains only the generated site', async
   const files = await makeStarter();
   assert.deepEqual(await makeStarter(), files);
   const entries = Object.keys(files);
+  assert.ok(files['containers/Sections/ExplorerPage.tsx']);
+  assert.doesNotMatch(files['grantha.config.ts'], /explorerExamples/);
+  assert.ok(!entries.some((file) => file.startsWith('examples/explorer/')));
   for (const entry of entries) {
     assert.doesNotMatch(entry, /\.zip(?:\.sha256)?$/i);
     assert.doesNotMatch(
@@ -67,9 +70,20 @@ test('the CLI starter is repeatable and contains only the generated site', async
   assert.equal(pkg.scripts.prebuild, undefined);
   assert.equal(pkg.scripts['pack:cli'], undefined);
   assert.ok(!entries.includes('content/docs/quickstart.mdx'));
+  assert.ok(!entries.includes('content/docs/hi/introduction.mdx'));
+  assert.match(files['content/docs/introduction.mdx'], /<ApiIntro \/>/);
+  assert.doesNotMatch(files['content/docs/introduction.mdx'], /\/guides\/quickstart/);
+  assert.match(files['examples/docs/hi/introduction.mdx'], /<ApiIntro \/>/);
   assert.match(files['content/home/index.mdx'], /<GuideLinks/);
   assert.match(files['app/(default)/page.tsx'], /Documentation/);
   assert.match(files['containers/Sections/Documentation.tsx'], /landingComponents/);
+  for (const file of [
+    'lib/openapi/resource-pages.ts',
+    'lib/openapi/mcp.ts',
+    'containers/Sections/PlaygroundPanel.tsx',
+  ])
+    assert.equal(files[file], await readFile(file, 'utf8'));
+  assert.match(files['grantha.config.ts'], /mcpPlaygroundServers: \[\]/);
   assert.match(files['.gitignore'], /\.env/);
 });
 

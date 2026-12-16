@@ -40,7 +40,31 @@ export const searchIndex = async (edition: Edition) => {
     edition.prefix + site.reference,
     [intro?.text, intro?.description, catalog.description].filter(Boolean).join(' '),
   ]);
+  const details = resources.details.map(
+    ({ url, identifier, title, kind, section, description, index }) => [
+      url,
+      [
+        identifier,
+        title,
+        kind,
+        section,
+        description,
+        ...(section === 'channels'
+          ? resources.channels[index].messages.map((message) => message.title)
+          : []),
+        ...(section === 'clients'
+          ? [resources.sdks[index].language, resources.sdks[index].packageName]
+          : []),
+        ...(section === 'samples' ? operations[index].samples.map((sample) => sample.label) : []),
+      ].join(' '),
+    ]
+  );
   return Response.json(
-    Object.fromEntries([...entries, ...articles, ...resourceTerms(document, resources, catalog)])
+    Object.fromEntries([
+      ...entries,
+      ...articles,
+      ...resourceTerms(document, resources, catalog),
+      ...details,
+    ])
   );
 };

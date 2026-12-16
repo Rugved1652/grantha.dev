@@ -1,3 +1,4 @@
+import { resourceDetails } from './resource-pages';
 import { readChannels } from './channels';
 import type { Mcp, McpEntry, ResourceEntry, Sdk } from '@/Types/resources.types';
 import type { Catalog } from '@/Types/openapi.types';
@@ -6,16 +7,17 @@ import { docLink, docUrl } from './links';
 import { object, list, str, type Node } from './values';
 
 const readSdks = (value: unknown, base?: string): Sdk[] => {
-  const items = Array.isArray(value)
-    ? value.map(object)
-    : Object.entries(object(value)).map(([language, raw]): Node => ({ language, ...object(raw) }));
-  return items.flatMap((item) => {
+  const array = Array.isArray(value);
+  return Object.entries(array ? value : object(value)).flatMap(([sourceKey, raw]) => {
+    const item: Node = array ? object(raw) : { language: sourceKey, ...object(raw) };
     const name = str(item.name) || str(item.package) || str(item.language);
     if (!name) return [];
     return [
       {
         name,
+        sourceKey,
         language: str(item.language),
+        operationId: str(item.operationId) || undefined,
         version: str(item.version),
         packageName: str(item.package),
         description: str(item.description),
@@ -30,13 +32,14 @@ const readSdks = (value: unknown, base?: string): Sdk[] => {
 
 const json = (value: unknown) => (value === undefined ? undefined : JSON.stringify(value, null, 2));
 const mcpEntries = (value: unknown): McpEntry[] =>
-  list(value).flatMap((raw) => {
+  list(value).flatMap((raw, sourceIndex) => {
     const item = object(raw);
     const name = str(item.name);
     if (!name || object(item.docs).hide === true) return [];
     return [
       {
         name,
+        sourceIndex,
         title: str(item.title),
         description: str(item.description),
         uri: str(item.uri),
@@ -50,6 +53,8 @@ const mcpEntries = (value: unknown): McpEntry[] =>
           .filter((arg) => str(arg.name))
           .map((arg) => ({
             name: str(arg.name),
+            title: str(arg.title),
+            example: str(arg.example),
             description: str(arg.description),
             required: Boolean(arg.required),
           })),
@@ -102,23 +107,23 @@ export const readResources = (document: Node, catalog: Catalog, prefix = '') => 
   const base = docUrl(document.$self);
   const sdks = readSdks(document['x-sdks'], base);
   const mcp = readMcp(document['x-mcp'], base);
-  const channels = readChannels(document['x-websockets']);
+  const channels = readChannels(document['x-websockets'], document);
   const pages: ResourceEntry[] = [
     {
       kind: 'specification',
       title: 'OpenAPI explorer',
-      description: 'Browse every field, schema, security scheme and webhook in this specification.',
+      description: 'See how your OpenAPI specification turns into interactive documentation.',
       url: prefix + '/specification',
       icon: 'FileJson',
     },
   ];
-  if (sdks.length || catalog.operations.some((op) => op.samples.length))
+  if (channels.length)
     pages.push({
-      kind: 'sdks',
-      title: 'SDKs & examples',
-      description: 'Set up a client and copy examples for individual endpoints.',
-      url: prefix + '/sdks',
-      icon: 'CodeXml',
+      kind: 'websockets',
+      title: 'WebSocket reference',
+      description: 'Connect to a channel, send JSON messages and inspect incoming events.',
+      url: prefix + '/websockets',
+      icon: 'Radio',
     });
   if (mcp)
     pages.push({
@@ -128,15 +133,16 @@ export const readResources = (document: Node, catalog: Catalog, prefix = '') => 
       url: prefix + '/mcp',
       icon: 'Workflow',
     });
-  if (channels.length)
+  if (sdks.length || catalog.operations.some((op) => op.samples.length))
     pages.push({
-      kind: 'websockets',
-      title: 'WebSockets',
-      description: 'Connect to a channel, send JSON messages and inspect incoming events.',
-      url: prefix + '/websockets',
-      icon: 'Radio',
+      kind: 'sdks',
+      title: 'SDK reference',
+      description: 'Set up a client and copy examples for individual endpoints.',
+      url: prefix + '/sdks',
+      icon: 'CodeXml',
     });
-  return { sdks, mcp, channels, pages };
+  const details = resourceDetails(sdks, mcp, channels, catalog.operations, prefix);
+  return { sdks, mcp, channels, pages, details };
 };
 
 export type Resources = ReturnType<typeof readResources>;
@@ -158,19 +164,21 @@ export const resourceTerms = (
     if (kind === 'websockets')
       return [
         url,
-        channels
-          .flatMap((channel) => [
+        [
+          'WebSockets',
+          ...channels.flatMap((channel) => [
             channel.title,
             channel.name,
             channel.description,
             ...channel.messages.map((item) => item.title),
-          ])
-          .join(' '),
+          ]),
+        ].join(' '),
       ];
     if (kind === 'sdks')
       return [
         url,
         [
+          'SDKs',
           ...sdks.map((sdk) =>
             [sdk.name, sdk.description, sdk.language, sdk.packageName].join(' ')
           ),

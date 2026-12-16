@@ -1,0 +1,44 @@
+overlay: 1.0.0
+info: { title: Weather alerts in Hindi, version: 1.0.0 }
+actions:
+  - target: $.info
+    update:
+      title: मौसम के अलर्ट
+      description: स्टेशन की ताज़ा रीडिंग देखें और तापमान बढ़ने पर अलर्ट पाएँ।
+  - target: $['x-websockets'][0]
+    update:
+      title: मौसम स्टेशन की रीडिंग
+      description: मौसम स्टेशन के तापमान की ताज़ा जानकारी पाने के लिए सदस्यता लें।
+  - target: $['x-websockets'][0].messages[0]
+    update:
+      title: सदस्यता लें
+      description: स्टेशन की आईडी देकर उसे चुनें।
+  - target: $['x-websockets'][0].messages[1]
+    update:
+      title: सदस्यता छोड़ें
+      description: अपडेट पाना बंद करें।
+  - target: $['x-mcp']
+    update:
+      title: मौसम सहायक
+      description: स्टेशन की आईडी देकर मौसम की जानकारी लें।
+  - target: $['x-mcp'].tools[0]
+    update:
+      title: अभी का मौसम देखें
+      description: किसी स्टेशन का ताज़ा तापमान देखें।
+  - target: $['x-mcp'].tools[0].inputSchema.properties.station
+    update:
+      description: स्टेशन की आईडी।
+  - target: $['x-mcp'].prompts[0]
+    update:
+      title: अलर्ट का सारांश बनाएँ
+      description: ताज़ा रीडिंग से मौसम का संक्षिप्त पूर्वानुमान लिखें।
+  - target: $['x-mcp'].prompts[0].arguments[0]
+    update:
+      description: स्टेशन की आईडी
+  - target: $.webhooks.heatAlert.post
+    update:
+      summary: गर्मी का अलर्ट
+      description: स्टेशन का तापमान तय सीमा से ऊपर गया।
+  - target: $.webhooks.heatAlert.post.responses['204']
+    update:
+      description: अलर्ट मिल गया।

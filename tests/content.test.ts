@@ -172,6 +172,35 @@ test('duplicate index paths fail with both source filenames', () => {
   );
 });
 
+test('groups topics under the local guide and preserves direct routes and author indexes', () => {
+  const files: [string, DocumentModule][] = [
+    ['overview.mdx', document('Introduction')],
+    ['usage.mdx', document('Usage guide')],
+    ['deep/first call.mdx', document('First call')],
+    ['other.mdx', document('New guide')],
+  ];
+  const base = '/hi/v2/guides';
+  const sections = { overview: [], usage: ['deep/first call'] };
+  const index = (documents: typeof files) =>
+    createGuideIndex(documents, base, Object.keys(sections), 'hi', sections);
+  const { guides, guideFor } = index(files);
+  assert.deepEqual(
+    guides.filter((g) => !g.parentUrl).map((g) => g.title),
+    ['Introduction', 'Usage guide', 'New guide']
+  );
+  assert.equal(guideFor([]), guideFor(['overview']));
+  assert.equal(guides[0].indexUrl, base);
+  const detail = guideFor(['deep', 'first%20call']);
+  assert.ok(detail);
+  assert.equal(guides[detail.index].parentUrl, base + '/usage');
+  const missing = index(files.filter(([name]) => name !== 'usage.mdx'));
+  assert.ok(missing.guides.every((g) => !g.parentUrl));
+  assert.equal(
+    index([...files, ['index.mdx', document('Home')]]).guideFor([])?.grantha.title,
+    'Home'
+  );
+});
+
 test('encoded and decoded guide paths select the same page and pager position', () => {
   const { guideFor, guides } = createGuideIndex(
     [

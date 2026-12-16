@@ -7,13 +7,13 @@ import { list, object, str, type Node } from './values';
 
 export const codeSamples = (operation: Node, base?: string): CodeSample[] => {
   const items = list(operation['x-codeSamples'] ?? operation['x-code-samples']);
-  return items.flatMap((value) => {
+  return items.flatMap((value, sourceIndex) => {
     const sample = object(value);
     const language = str(sample.lang) || str(sample.language);
     const source = str(sample.source);
     const link = docUrl(object(sample.source).$ref, base);
     if (!language || (!source.trim() && !link)) return [];
-    return [{ language, label: str(sample.label) || language, source, link }];
+    return [{ sourceIndex, language, label: str(sample.label) || language, source, link }];
   });
 };
 

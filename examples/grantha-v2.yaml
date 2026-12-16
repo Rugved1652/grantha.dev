@@ -8,6 +8,7 @@ externalDocs:
   description: Sandbox guide
 x-sdks:
   - name: openapi-fetch
+    operationId: listUsers
     language: TypeScript
     package: openapi-fetch
     description: Use a typed browser client with the sandbox. Save the OpenAPI document as `openapi.json` in your app before generating the types.
@@ -27,6 +28,7 @@ x-sdks:
     documentation: https://openapi-ts.dev/openapi-fetch/
     repository: https://github.com/openapi-ts/openapi-typescript
   - name: Fetch
+    operationId: testWebhook
     language: JavaScript
     description: Open a browser console on this site to test a webhook with the built-in Fetch API.
     usage: |-
@@ -46,13 +48,47 @@ x-websockets:
     description: Subscribe to user.created to receive a sample event. Publish another event or ping the server to measure the round trip.
     messages:
       - title: Subscribe
+        description: Start receiving user.created events on this connection.
+        schema:
+          type: object
+          required: [type, topic]
+          properties:
+            type: {type: string, const: subscribe}
+            topic: {type: string, const: user.created, description: The event to listen for.}
         example: {type: subscribe, topic: user.created}
       - title: Publish an event
+        description: Send another sample event to this connection after subscribing.
+        schema:
+          type: object
+          required: [type]
+          properties:
+            type: {type: string, const: publish}
         example: {type: publish}
       - title: Ping
+        description: Request a pong to check the connection.
+        schema:
+          type: object
+          required: [type]
+          properties:
+            type: {type: string, const: ping}
         example: {type: ping}
       - title: Unsubscribe
+        description: Stop receiving user.created events without closing the connection.
+        schema:
+          type: object
+          required: [type]
+          properties:
+            type: {type: string, const: unsubscribe}
         example: {type: unsubscribe}
+    incomingSchema:
+      type: object
+      required: [type, user_id, sequence, version, created_at]
+      properties:
+        type: {type: string, const: user.created}
+        user_id: {type: string, description: The new workspace member.}
+        sequence: {type: integer, minimum: 1, description: Message number on this connection.}
+        version: {type: string, const: v2}
+        created_at: {type: string, format: date-time}
     incoming:
       type: user.created
       user_id: usr_01HQ8X
@@ -80,7 +116,7 @@ x-mcp:
       inputSchema:
         type: object
         properties:
-          user_id: {type: string, description: Workspace user ID}
+          user_id: {type: string, title: User ID, description: Workspace user ID, example: usr_01HQ8X}
         required: [user_id]
       outputSchema:
         $ref: '#/components/schemas/User'
@@ -95,6 +131,8 @@ x-mcp:
       description: Prepare a short profile summary for a teammate.
       arguments:
         - name: user_id
+          title: User ID
+          example: usr_01HQ8X
           description: The member to look up.
           required: true
 servers:

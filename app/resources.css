@@ -139,6 +139,7 @@
   flex-wrap: wrap;
 }
 .resourceLinks {
+  align-items: stretch;
   margin: 22px 0 27px;
 }
 .resourceLinks a {

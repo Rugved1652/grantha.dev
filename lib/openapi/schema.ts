@@ -1,4 +1,5 @@
 import type { Media, SchemaField } from '@/Types/openapi.types';
+import { resolvePreviewSchema } from './explorer';
 
 import { isObject, object, str, list, asText, firstDefined, type Node } from './values';
 import { docLink, docUrl } from './links';
@@ -180,6 +181,22 @@ const sample = (value: unknown, request: boolean, path: Branch = []): unknown =>
     default:
       return formats.get(str(schema.format)) ?? 'string';
   }
+};
+
+// Protocol extensions use the same field model as HTTP. Only resolve the schema,
+// since strings such as "$ref" can be literal data in a message example.
+export const jsonContract = (
+  schema: unknown,
+  example: unknown,
+  document: Node,
+  request: boolean
+) => {
+  const value = schema === undefined ? undefined : resolvePreviewSchema(schema, document);
+  const payload = example === undefined && value !== undefined ? sample(value, request) : example;
+  return {
+    json: JSON.stringify(payload, null, 2) || undefined,
+    schema: value === undefined ? undefined : field('body', value, false, request),
+  };
 };
 
 export const media = (value: unknown, request = false, base?: string): Media[] =>

@@ -30,7 +30,7 @@ test('preserves the public spec and resolves references for HTML, MDX, and reque
 
 test('resolves Unicode operation IDs in metadata and encoded page parameters', async () => {
   const { catalog } = await parseSpec(
-    spec.replace('operationId: listUsers', 'operationId: 書籍一覧')
+    spec.replaceAll('operationId: listUsers', 'operationId: 書籍一覧')
   );
   const { operations } = catalog;
   const slug = '書籍一覧';

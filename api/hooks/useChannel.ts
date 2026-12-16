@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { object, str } from '@/lib/openapi/values';
+import { jsonPreview } from '@/lib/json-preview';
 import { canSend } from '@/lib/playground-policy';
 
 type Status = 'Disconnected' | 'Connecting' | 'Connected';
@@ -11,12 +12,14 @@ interface Frame {
   text: string;
   incoming: boolean;
   elapsed?: number;
+  bytes: number;
+  time: string;
 }
 
 const display = (text: string) => {
   try {
     const json = JSON.parse(text);
-    return { label: str(object(json).type) || 'JSON', text: JSON.stringify(json, null, 2) };
+    return { label: str(object(json).type) || 'JSON', text: jsonPreview(text).pretty ?? text };
   } catch {
     return { label: 'Text', text };
   }
@@ -37,25 +40,34 @@ export const useChannel = (address: string) => {
         ? Math.round(performance.now() - start.current)
         : undefined;
     if (incoming) start.current = null;
-    const frame = { ...display(raw), incoming, elapsed, id: ++sequence.current };
+    const frame = {
+      ...display(raw),
+      incoming,
+      elapsed,
+      id: ++sequence.current,
+      bytes: new TextEncoder().encode(raw).byteLength,
+      time: new Date().toLocaleTimeString(undefined, { hour12: false }),
+    };
     setFrames((list) => [frame, ...list.slice(0, 19)]);
   };
-  const disconnect = () => {
+  const disconnect = useCallback(() => {
     clearTimeout(deadline.current);
     const socket = current.current;
     current.current = null;
+    start.current = null;
+    setError('');
     socket?.close();
     setStatus('Disconnected');
-  };
-  useEffect(
-    () => () => {
-      clearTimeout(deadline.current);
-      const socket = current.current;
-      current.current = null;
-      socket?.close();
-    },
-    [address]
-  );
+  }, []);
+  useEffect(() => {
+    // Edition links load a new document and can put the old page in the
+    // browser's back/forward cache without unmounting the React tree.
+    window.addEventListener('pagehide', disconnect);
+    return () => {
+      window.removeEventListener('pagehide', disconnect);
+      disconnect();
+    };
+  }, [address, disconnect]);
 
   const connect = () => {
     if (!live || current.current || !address) return;
@@ -127,5 +139,18 @@ export const useChannel = (address: string) => {
       setError('Connection closed. Check the WebSocket server and reconnect.');
     }
   };
-  return { live, status, connect, disconnect, send, error, frames, clear: () => setFrames([]) };
+  return {
+    live,
+    status,
+    connect,
+    disconnect,
+    send,
+    error,
+    frames,
+    clear: () => {
+      start.current = null;
+      setFrames([]);
+    },
+    clearError: () => setError(''),
+  };
 };

@@ -19,8 +19,15 @@ export const EditionPicker = ({ menu, path }: Props) => {
   const language = locales.find((item) => item.code === locale);
   // Open a new document for the new API context. In-memory secrets, drafts
   // and a previous server's responses cannot move to a different version.
-  const visit = (code: string, id: string) =>
-    window.location.assign(menuPath(menu, path, code, id));
+  const visit = (code: string, id: string) => {
+    const url = menuPath(menu, path, code, id);
+    // Translations preserve keys. A different API version may have different paths.
+    const current = window.location.hash;
+    const socket = /\/websockets(?:\/[^/]+)?$/.test(url) && /^#message-\d+$/.test(current);
+    const explorer = /\/specification(?:\/[^/]+)?$/.test(url);
+    const hash = id === version && (explorer || socket) ? current : '';
+    window.location.assign(url + hash);
+  };
   return (
     <div className="editionPicker" role="group" aria-label={t('Documentation settings')}>
       {versions.length > 1 && (

@@ -32,7 +32,7 @@ app/auth.css
 app/demo-links.css
 app/editions.css
 app/endpoints.css
-app/explorer.css
+app/spec-preview.css
 app/globals.css
 app/icon.svg
 app/landing.css
@@ -59,6 +59,7 @@ containers/Sections/DemoLinks.tsx
 containers/Sections/Documentation.tsx
 containers/Sections/EditionPicker.tsx
 containers/Sections/Endpoints.tsx
+containers/Sections/ExplorerPage.tsx
 containers/Sections/Guide.tsx
 containers/Sections/GuidePage.tsx
 containers/Sections/Incoming.tsx
@@ -70,6 +71,7 @@ containers/Sections/OnThisPage.tsx
 containers/Sections/OperationPage.tsx
 containers/Sections/PayloadFields.tsx
 containers/Sections/Playground.tsx
+containers/Sections/PlaygroundPanel.tsx
 containers/Sections/QuickTry.tsx
 containers/Sections/Reference.tsx
 containers/Sections/ReferenceIndex.tsx
@@ -85,10 +87,12 @@ containers/Sections/SiteLayout.tsx
 containers/Sections/SocketPlayground.tsx
 containers/Sections/SocketReference.tsx
 containers/Sections/SpecExplorer.tsx
+containers/Sections/SpecPreview.tsx
+containers/Sections/SpecPreviewParts.tsx
+containers/Sections/SpecSource.tsx
 containers/Sections/Timings.tsx
 content/docs/authentication.mdx
 content/docs/errors.mdx
-content/docs/introduction.mdx
 content/docs/pagination.mdx
 content/i18n/hi.json
 content/reference/index.mdx
@@ -144,9 +148,12 @@ lib/openapi/explorer.ts
 lib/openapi/import.ts
 lib/openapi/links.ts
 lib/openapi/location.mjs
+lib/openapi/mcp.ts
 lib/openapi/methods.ts
 lib/openapi/operations.ts
+lib/openapi/previews.ts
 lib/openapi/references.ts
+lib/openapi/resource-pages.ts
 lib/openapi/resources.ts
 lib/openapi/schema.ts
 lib/openapi/swagger.ts

@@ -4,7 +4,13 @@ description: क्लाइंट सेटअप, कोड के उदा�
 icon: Plug
 ---
 
-[API संदर्भ](/reference) से **OpenAPI एक्सप्लोरर** खोलें। दोनों संस्करणों में [SDK](/sdks), [WebSockets](/websockets), [MCP](/mcp) और [वेबहुक रिसीवर](/reference/test-webhook) मिलते हैं। इन्हें साथ आज़माने के लिए [इवेंट गाइड](/guides/events) पढ़ें। Grantha ये पेज आपकी फ़ाइल से बनाता है। अलग से Next.js पेज बनाने की ज़रूरत नहीं है।
+अनुरोध भेजने के लिए [API संदर्भ](/reference) खोलें। साइडबार में एक ही संस्करण के HTTP, WebSocket, MCP और SDK पेज साथ दिखते हैं। किसी परिभाषा और उसके प्रीव्यू की तुलना करने के लिए ऊपर [OpenAPI एक्सप्लोरर](/specification) खोलें। दोनों संस्करणों में [SDK](/sdks), [WebSockets](/websockets), [MCP](/mcp) और [वेबहुक रिसीवर](/reference/test-webhook) मिलते हैं। इन्हें साथ आज़माने के लिए [इवेंट गाइड](/guides/events) पढ़ें। Grantha ये पेज आपकी फ़ाइल से बनाता है। अलग से Next.js पेज बनाने की ज़रूरत नहीं है।
+
+## किसी परिभाषा का प्रीव्यू देखें
+
+[MCP टूल का प्रीव्यू](/specification#preview/x-mcp/tools/0) खोलें और **इनपुट स्कीमा** चुनें। Grantha सोर्स में `inputSchema` को हाइलाइट करेगा। अब सोर्स में रेखांकित `description` चुनें और देखें कि प्रीव्यू में उसका विवरण कहाँ दिखता है।
+
+[WebSocket चैनल](/specification#preview/x-websockets/0) या [SDK इंस्टॉलेशन](/specification#preview/x-sdks/0) भी देखें। **लिंक कॉपी करें** से साझा किए गए लिंक में वही फ़ील्ड हाइलाइट होती है। **JSON कॉपी करें** से समेटे हुए हिस्से भी कॉपी होते हैं। प्रकाशित API का प्लेग्राउंड सीधे खुलता है। JSON देखने के लिए **फ़ील्ड की तुलना करें** चुनें। WebSocket से जुड़ने के लिए चैनल का लिंक खोलें।
 
 ## पहले से मौजूद गाइड का लिंक दें
 
@@ -20,11 +26,14 @@ SDK इंस्टॉल करने या MCP टूल बताने क�
 
 ## SDK का सेटअप
 
+[TypeScript क्लाइंट](/reference/sdks/openapi-fetch) पर `operationId` से जुड़ा HTTP प्लेग्राउंड देखें। अपने इनपुट से अनुरोध भेजें या नमूना कोड कॉपी करें। `x-codeSamples` वाले ऑपरेशन का [अलग पेज](/reference/sdks/samples/list-users) भी बनता है।
+
 `x-sdks` Grantha का एक्सटेंशन है। इसे फ़ाइल के सबसे ऊपरी स्तर पर जोड़ें। हर क्लाइंट का `name` दें। ज़रूरत के हिसाब से `language`, `version`, `package`, `description`, `install`, `usage`, `documentation` और `repository` जोड़ें।
 
 ```yaml title="openapi.yaml"
 x-sdks:
   - name: openapi-fetch
+    operationId: listUsers
     language: TypeScript
     description: पहले OpenAPI दस्तावेज़ को openapi.json में सेव करें।
     install: |-
@@ -94,10 +103,10 @@ x-mcp:
 
 अपने सर्वर का प्रोटोकॉल संस्करण और अपने दस्तावेज़ के स्कीमा का संदर्भ दें। टूल का नाम किसी `operationId` से मिलने पर Grantha एंडपॉइंट का लिंक दिखाता है। लिंक छिपाने के लिए ऑपरेशन या पाथ में `x-mcp: { docs: { hide: true } }` जोड़ें। इससे सार्वजनिक दस्तावेज़ में मौजूद डेटा नहीं हटता।
 
-[MCP प्लेग्राउंड](/mcp) में **अनुरोध चलाएँ** चुनें या सर्वर का URL अपने MCP क्लाइंट में डालें।
+[MCP प्लेग्राउंड](/mcp) में **अनुरोध चलाएँ** चुनें या सर्वर का URL अपने MCP क्लाइंट में डालें। [उपयोगकर्ता खोजें](/reference/mcp/tools/get-user), [सदस्यों की सूची](/reference/mcp/resources/workspace-users) और [प्रोफ़ाइल प्रॉम्प्ट](/reference/mcp/prompts/summarize-profile) के अलग-अलग पेज हैं। आर्ग्युमेंट बदलकर JSON-RPC का प्रीव्यू देखें और अनुरोध कॉपी करें।
 
 <Note>
-  लाइव MCP अनुरोध सिर्फ़ डेमो में चलते हैं। इम्पोर्ट की हुई फ़ाइल के MCP सर्वर का विवरण दिखता है, उससे कनेक्शन नहीं बनता। इंस्टॉल करने की कमांड और SDK का कोड पाठक खुद चलाते हैं। [openapi.json](/openapi.json) में उदाहरण और एक्सटेंशन सार्वजनिक हैं। असली कुंजियाँ कभी न डालें।
+  इम्पोर्ट की हुई फ़ाइल के MCP सर्वर का प्रीव्यू मिलता है। लाइव अनुरोध चालू करने के लिए `x-mcp` में दिया प्रोटोकॉल संस्करण जाँचें। `grantha.config.ts` में `site.mcpPlaygroundServers` की सूची में उसी सर्वर का पूरा HTTPS URL या अपनी साइट का पाथ जोड़ें। ब्राउज़र सेव की गई कुंजियाँ नहीं भेजता। [openapi.json](/openapi.json) में असली कुंजियाँ कभी न डालें।
 </Note>
 
 ## वेबहुक जोड़ें
@@ -121,7 +130,7 @@ x-websockets:
     incoming: {type: user.created, user_id: usr_01HQ8X}
 ```
 
-`npm run dev` या `npm run start` से डेमो सर्वर चलाएँ। [WebSockets](/websockets) में **कनेक्ट करें** चुनें। अपनी API जोड़ते समय अपने सर्वर का पाथ या पूरा `wss://` URL दें।
+`npm run dev` या `npm run start` से डेमो सर्वर चलाएँ। [कार्यक्षेत्र की घटनाएँ](/reference/websockets/workspace) में **कनेक्ट करें** चुनें। सदस्यता लेने का संदेश भेजें और इवेंट लॉग में `user.created` देखें। उसी कनेक्शन पर पिंग भी भेज सकते हैं। संदेश में `schema` और चैनल में `incomingSchema` देने पर फ़ील्ड और JSON दोनों दिखते हैं। अपनी API जोड़ते समय अपने सर्वर का पाथ या पूरा `wss://` URL दें।
 
 ## बदलाव जाँचें
 

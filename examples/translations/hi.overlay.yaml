@@ -35,13 +35,27 @@ actions:
       title: कार्यक्षेत्र की घटनाएँ
       description: एक उदाहरण पाने के लिए user.created की सदस्यता लें। फिर एक और इवेंट भेजें या पिंग से समय मापें।
   - target: $['x-websockets'][0].messages[0]
-    update: {title: सदस्यता लें}
+    update:
+      title: सदस्यता लें
+      description: इस कनेक्शन पर user.created इवेंट पाना शुरू करें।
+  - target: $['x-websockets'][0].messages[0].schema.properties.topic
+    update: {description: जिस इवेंट की सूचना चाहिए।}
   - target: $['x-websockets'][0].messages[1]
-    update: {title: इवेंट भेजें}
+    update:
+      title: इवेंट भेजें
+      description: सदस्यता लेने के बाद एक और नमूना इवेंट भेजें।
   - target: $['x-websockets'][0].messages[2]
-    update: {title: पिंग}
+    update:
+      title: पिंग
+      description: कनेक्शन जाँचने के लिए pong माँगें।
   - target: $['x-websockets'][0].messages[3]
-    update: {title: सदस्यता हटाएँ}
+    update:
+      title: सदस्यता हटाएँ
+      description: कनेक्शन बंद किए बिना user.created इवेंट पाना बंद करें।
+  - target: $['x-websockets'][0].incomingSchema.properties.sequence
+    update: {description: इस कनेक्शन पर संदेश की क्रम संख्या।}
+  - target: $['x-websockets'][0].incomingSchema.properties.user_id
+    update: {description: कार्यक्षेत्र के नए सदस्य का आईडी।}
   - target: $.webhooks.userCreated.post
     update:
       summary: उपयोगकर्ता बनाया गया

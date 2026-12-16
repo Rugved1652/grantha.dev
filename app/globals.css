@@ -287,7 +287,7 @@ summary::-webkit-details-marker {
   display: flex;
   gap: 10px;
   align-items: center;
-  margin: 0 10px 11px;
+  margin: 0 10px 9px;
   font-size: 11px;
   letter-spacing: 1.1px;
   font-weight: 630;
@@ -297,14 +297,43 @@ summary::-webkit-details-marker {
 :is(.sidebar, .drawer) h2:not(:first-child) {
   margin-top: 31px;
 }
-:is(.sidebar, .drawer) h2 span {
+.referenceSet {
+  margin-top: 17px;
+  border-top: 1px solid var(--line);
+}
+.docsNav > .referenceSet:first-child,
+.docsNav .editionPicker + .referenceSet {
+  border: 0;
+  margin-top: 0;
+}
+.referenceSource {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 18px 8px 4px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.referenceSource svg {
+  color: var(--accent-ink);
+}
+.referenceSource strong {
+  font-size: 14px;
+  font-weight: 640;
+  letter-spacing: -0.2px;
+}
+.referenceSource span {
   font: 500 10.5px/17px var(--mono);
   background: var(--hover);
-  padding: 0 6px;
+  padding: 1px 6px;
+  margin-inline-start: auto;
   border-radius: 5px;
   color: var(--body);
-  text-transform: none;
-  letter-spacing: 0;
+  flex: none;
+  max-width: 50%;
+}
+.referenceSection {
+  margin-top: 12px;
 }
 :is(.sidebar, .drawer) nav a,
 .group button {
@@ -363,8 +392,29 @@ summary::-webkit-details-marker {
   padding-block: 6px 6px;
   padding-inline: 10px 8px;
 }
-.group + .group {
-  margin-top: 3px;
+.docsNav .referenceSection h2 {
+  margin: 0 0 2px;
+}
+.docsNav .referenceSection h2 a {
+  min-height: 30px;
+  padding-block: 5px;
+  justify-content: space-between;
+  gap: 4px;
+}
+.docsNav .referenceSection h2 a:hover,
+.docsNav .referenceSection h2 a[aria-current] {
+  color: var(--accent-ink);
+}
+[dir='rtl'] .referenceSection h2 svg {
+  transform: scaleX(-1);
+}
+.group .method[data-method='WS'] {
+  color: light-dark(#6944af, #ceb6ff);
+  background: light-dark(#eee9fb, #3b3052);
+}
+.group .method:is([data-method='TOOL'], [data-method='READ'], [data-method='PROMPT']) {
+  color: light-dark(#166868, #83dbd2);
+  background: light-dark(#dff3f1, #1f4041);
 }
 .deprecated {
   text-decoration: line-through;
@@ -421,7 +471,18 @@ html:has(dialog[open]) {
   border-radius: 0;
 }
 .drawer > div {
-  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.drawerBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.drawerTitle {
+  flex-shrink: 0;
 }
 .drawerTitle,
 .searchInput {
@@ -437,7 +498,7 @@ html:has(dialog[open]) {
   margin-inline-start: auto;
 }
 .drawer .download {
-  margin: 0 28px 30px;
+  margin: 18px 28px 30px;
 }
 .searchDialog {
   width: min(94vw, 590px);
@@ -547,6 +608,17 @@ html:has(dialog[open]) {
   }
   .sidebar nav {
     padding-inline: 12px;
+  }
+  .sidebar .referenceSource {
+    padding-inline: 7px;
+    gap: 6px;
+  }
+  .sidebar .referenceSource strong {
+    font-size: 13px;
+  }
+  .sidebar .referenceSource span {
+    padding-inline: 5px;
+    font-size: 10px;
   }
   .group > div {
     margin-inline-start: 13px;
@@ -667,13 +739,26 @@ html:has(dialog[open]) {
   display: flex;
   flex-wrap: wrap;
   gap: 3px;
-  padding: 14px 15px;
+  padding: 10px;
   border-bottom: 1px solid var(--line);
 }
 .drawer .drawerTabs a {
+  flex: 1 1 auto;
+  justify-content: center;
+  width: auto;
   margin: 0;
-  padding: 7px 10px;
-  font-size: 13px;
+  padding: 7px 8px;
+  font-size: 12.5px;
+}
+@media (min-width: 1041px) and (max-height: 920px) {
+  .sidebar .docsNav .group button,
+  .sidebar .docsNav > a {
+    min-height: 33px;
+    padding-block: 5px;
+  }
+  .sidebar .referenceSection {
+    margin-top: 8px;
+  }
 }
 @media (max-width: 1040px) {
   .top nav {

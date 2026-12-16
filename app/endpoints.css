@@ -3,6 +3,22 @@
   max-width: 922px;
   overflow-wrap: anywhere;
 }
+.referenceIndex .specOrigin {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent-ink);
+}
+.specOrigin:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.referenceIndex .trail bdi {
+  font: 500 11px var(--mono);
+  background: var(--soft);
+  padding: 3px 6px;
+  border-radius: 5px;
+}
 .referenceIndex > .description {
   margin-top: 12px;
   font-size: 15px;

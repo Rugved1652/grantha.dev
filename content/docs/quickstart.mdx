@@ -1,54 +1,73 @@
 ---
-title: Quickstart
-description: Create a Grantha.dev site and run your first request using the included sandbox.
+title: Usage guide
+description: Create a Grantha site, add a guide with a working request, connect your OpenAPI file and publish your docs.
+icon: Rocket
 ---
 
-Grantha.dev turns an OpenAPI document and MDX guides into a Next.js site. The starter includes an editable [MDX homepage](/guides/customize) and a local sandbox with sample users, teams and projects.
+Start with the sample API, then replace it with your own. You’ll need Node.js 22.19 or newer, npm and a new folder for your project.
 
 ## Create a site
 
-Use Node.js 22.19 or newer and npm. Choose a new or empty folder.
+<Tabs label="Installation method">
+  <Tab title="GitHub">
+    Run these commands in the directory where you want to create `my-docs`.
 
-<Details title="Working from a checkout before the first npm release?">
-  Until `create-grantha` is published, clone the [Grantha repository](https://github.com/Rugved1652/grantha.dev) and run these commands from its root.
+    ```sh title="Terminal"
+    git clone https://github.com/Rugved1652/grantha.dev.git
+    cd grantha.dev
+    npm ci
+    npm run create -- ../my-docs
+    cd ../my-docs
+    npm ci
+    npm run dev
+    ```
+  </Tab>
+  <Tab title="npm">
+    Once the CLI is published, you can create the same project with one command.
 
-  ```sh title="Local package"
-  npm ci
-  npm run pack:cli
-  npx --yes --package=./dist/create-grantha-0.1.0.tgz create-grantha ../my-docs --example
-  cd ../my-docs
-  npm run dev
-  ```
-</Details>
+    ```sh title="Terminal"
+    npx create-grantha@latest my-docs --example
+    cd my-docs
+    npm run dev
+    ```
 
-Once the CLI is published, create a project from any directory.
+    To start with your own API, replace `--example` with `--spec ./openapi.yaml`.
+  </Tab>
+</Tabs>
 
-```sh title="Terminal"
-npx create-grantha@latest my-docs --example
-cd my-docs
-npm run dev
+Open [localhost:3000](http://localhost:3000), then [List users](http://localhost:3000/reference/list-users). Choose **Send request** and check for `200 OK`.
+
+## Write your first guide
+
+Save this file inside `my-docs`. Grantha adds the page to the sidebar and search.
+
+```mdx title="content/docs/first-call.mdx"
+---
+title: List your users
+---
+
+Set the page size to 2 and send the request.
+
+<Playground id="listUsers" />
 ```
 
-The default starter and `--example` include the same complete sandbox. Open [localhost:3000](http://localhost:3000). Run `npx create-grantha@latest` without a folder to choose one interactively. Pass `--no-install` if you want to run `npm ci` yourself.
+Open [your new guide](http://localhost:3000/guides/first-call). You can [add more MDX components](/guides/writing-mdx) or [edit the homepage](/guides/customize) in `content/home/index.mdx`.
 
-Already have an API? Create the site with your spec in one command.
+## Connect your API
 
-```sh title="Terminal"
-npx create-grantha@latest my-docs --spec ./openapi.yaml
+1. Save your OpenAPI document as `content/openapi.yaml`. See [Connect OpenAPI](/guides/openapi) to import a multi-file spec or try the `/ping` example.
+2. Replace `listUsers` in the MDX file with an `operationId` from your spec. Update the title and instructions to match.
+3. Restart `npm run dev` and check the [generated reference](http://localhost:3000/reference). Requests now use the servers in your spec.
+
+See [SDKs, webhooks, WebSockets and MCP](/guides/integrations) for optional integrations. You can also organize guides by [version](/guides/versions) and [language](/guides/localization).
+
+## Publish your docs
+
+Run these checks from `my-docs` before deploying.
+
+```sh title="Build"
+npm run check:spec
+npm run build
 ```
 
-## Send your first request
-
-Try the sandbox below or open its [standalone reference](/reference/list-users). Set `limit` to `2`, choose **Send request**, then select **Timing** to compare the time to first headers with the time to read the body.
-
-<Playground />
-
-Next, follow the [event guide](/guides/events) to deliver a webhook, subscribe over WebSockets and call an MCP tool. Try a client from the [SDK examples](/sdks). Switch versions or languages in the sidebar to compare the same instructions.
-
-## Make it yours
-
-1. [Connect an OpenAPI document](/guides/openapi) to replace the example API and generate your reference.
-2. [Write a guide](/guides/writing-mdx) in `content/docs/` and embed a request with its operation ID.
-3. [Edit the homepage](/guides/customize) in `content/home/index.mdx` and set your brand.
-4. Add [API versions](/guides/versions) and [languages](/guides/localization) when your readers need them.
-5. [Publish your site](/guides/deployment) with a Next.js host or a static build.
+Check `/openapi.json` for private data. Choose which requests readers can send, then follow the [deployment guide](/guides/deployment) for Next.js or static hosting.

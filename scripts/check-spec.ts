@@ -1,9 +1,21 @@
 import { labels } from '../lib/language-files';
 import { settings } from '../lib/settings';
-import { loadCatalog } from '../lib/source';
+import { loadExamples, loadSpec } from '../lib/source';
+
+for (const locale of settings.locales) {
+  for (const { id, catalog } of await loadExamples(locale.code))
+    console.log(
+      'PREVIEW',
+      locale.code,
+      catalog.title,
+      catalog.version,
+      '→',
+      '/specification/' + id
+    );
+}
 
 for (const edition of settings.editions) {
-  const catalog = await loadCatalog(edition);
+  const { catalog, resources } = await loadSpec(edition);
   await labels(edition.locale.code);
   console.log(
     edition.prefix,
@@ -15,8 +27,13 @@ for (const edition of settings.editions) {
   );
   const primary =
     edition.version === settings.base.version && edition.locale === settings.base.locale;
-  for (const op of catalog.operations) {
-    const canonical = primary ? op.url.slice(edition.prefix.length) : op.url;
-    console.log(op.method, op.path, '→', canonical);
-  }
+  const canonical = (url: string) => (primary ? url.slice(edition.prefix.length) : url);
+  for (const op of catalog.operations) console.log(op.method, op.path, '→', canonical(op.url));
+  for (const item of resources.details)
+    console.log(
+      item.section === 'samples' ? 'SAMPLE' : item.badge,
+      item.identifier,
+      '→',
+      canonical(item.url)
+    );
 }

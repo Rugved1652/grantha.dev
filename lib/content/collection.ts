@@ -4,14 +4,18 @@ export const createGuideIndex = (
   files: Iterable<[string, DocumentModule]>,
   baseUrl: string,
   guideOrder: readonly string[],
-  locale = 'en'
+  locale = 'en',
+  sections: Record<string, readonly string[]> = {}
 ) => {
   const pages = new Map<string, DocumentModule & { index: number }>();
   const notes = new Map<string, DocumentModule>();
   const sources = new Map<string, string>();
   const articles = [];
-  const order = new Map(guideOrder.map((key, i) => [key, i]));
-  const rank = (key: string) => (key === '' ? -1 : (order.get(key) ?? guideOrder.length));
+  const ordered = [
+    ...new Set([...guideOrder, ...Object.keys(sections), ...Object.values(sections).flat()]),
+  ];
+  const order = new Map(ordered.map((key, i) => [key, i]));
+  const rank = (key: string) => (key === '' ? -1 : (order.get(key) ?? order.size));
 
   for (const [path, doc] of files) {
     const slugs = path.replace(/\.mdx$/, '').split('/');
@@ -55,11 +59,24 @@ export const createGuideIndex = (
       a.nav.title.localeCompare(b.nav.title, locale) ||
       a.nav.url.localeCompare(b.nav.url, locale)
   );
+  // Group only articles whose parent exists in this edition. Other MDX
+  // pages remain visible, including pages added by starter projects.
+  const parents = new Map<string, string>();
+  for (const { key, nav } of articles) {
+    if (!Object.hasOwn(sections, key)) continue;
+    for (const topic of sections[key]) {
+      if (!Object.hasOwn(sections, topic)) parents.set(topic, nav.url);
+    }
+  }
   const guides = articles.map(({ key, encoded, doc, nav }, index) => {
     const page = { default: doc.default, grantha: doc.grantha, index };
     pages.set(key, page);
     pages.set(encoded, page);
-    return nav;
+    // An authored index sorts first. Otherwise the first section can
+    // double as the landing page for this edition's /guides route.
+    const indexUrl = index === 0 && key && Object.hasOwn(sections, key) ? baseUrl : undefined;
+    if (indexUrl) pages.set('', page);
+    return { ...nav, parentUrl: parents.get(key), indexUrl };
   });
   return {
     guides,

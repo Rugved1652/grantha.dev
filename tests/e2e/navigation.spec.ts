@@ -119,3 +119,95 @@ test('finds and filters operations in the full reference', async ({ page }) => {
   await expect(page).toHaveURL(/create-team$/);
   await expect(page.getByRole('button', { name: 'Send request' })).toBeVisible();
 });
+
+test('groups the active example by protocol and opens only the selected reference topic', async ({
+  page,
+  request,
+}) => {
+  const doc = await (await request.get('/openapi.json')).json();
+  await page.goto('/guides/introduction');
+  const sidebar = page.locator('.sidebar');
+  const reference = sidebar.getByRole('group', { name: 'Example API', exact: true });
+  await expect(sidebar.getByText('Developer resources')).toHaveCount(0);
+  await expect(sidebar.locator('a[href$="/specification"]')).toHaveCount(0);
+  await expect(reference.locator('.referenceSource span')).toHaveText('v' + doc.info.version);
+  await expect(reference.locator('h2 a')).toHaveText([
+    'API Reference',
+    'WebSocket reference',
+    'MCP reference',
+    'SDK reference',
+  ]);
+  const sections = reference.locator('.referenceSection');
+  await expect(sections.nth(0).getByRole('button')).toHaveText(
+    doc.tags.map((tag: { name: string }) => tag.name)
+  );
+  await expect(sections.nth(1).getByRole('button')).toHaveText(['Channels']);
+  await expect(sections.nth(2).getByRole('button')).toHaveText(['Tools', 'Resources', 'Prompts']);
+  await expect(sections.nth(3).getByRole('button')).toHaveText(['Clients', 'Code examples']);
+  await expect(reference.locator('button[aria-expanded=true]')).toHaveCount(0);
+  for (const [index, url] of ['/reference', '/websockets', '/mcp', '/sdks'].entries()) {
+    const header = sections.nth(index).locator('h2 a');
+    await expect(header).toHaveAttribute('href', url);
+    await header.click();
+    await expect(header).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('.top nav [aria-current]')).toHaveText('Example API');
+  }
+  const examples = reference.getByRole('button', { name: 'Code examples' });
+  await examples.press('Enter');
+  await expect(examples).toHaveAttribute('aria-expanded', 'true');
+  const sample = reference.locator('a[href="/reference/sdks/samples/list-users"]');
+  await expect(sample.locator('.method')).toHaveText('GET');
+  await sample.click();
+  await expect(sample).toHaveAttribute('aria-current', 'page');
+  await expect(reference.locator('button[aria-expanded=true]')).toHaveText(['Code examples']);
+  await page.reload();
+  await expect(sample).toHaveAttribute('aria-current', 'page');
+  await expect(reference.locator('a[aria-current]')).toHaveCount(1);
+  await expect(reference.getByRole('button', { name: 'Users' })).toHaveAttribute(
+    'aria-expanded',
+    'false'
+  );
+});
+
+test('keeps the active drawer item and close button reachable, with a separate explorer menu', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 688 });
+  await page.goto('/reference/sdks/fetch');
+  const open = page.getByRole('button', { name: 'Open navigation' });
+  const drawer = page.getByRole('dialog', { name: 'Documentation navigation' });
+  await open.click();
+  await expect(drawer.locator('.referenceSet [aria-current]')).toBeInViewport();
+  await expect(drawer.getByRole('button', { name: 'Close navigation' })).toBeInViewport();
+  await drawer.locator('.drawerTabs a[href="/specification"]').click();
+  await expect(page.locator('.explorerPage')).toBeVisible();
+  await expect(page.locator('.sidebar')).toHaveCount(0);
+  await open.click();
+  await expect(drawer.locator('.docsNav')).toHaveCount(0);
+  await drawer.getByRole('link', { name: 'Example API', exact: true }).click();
+  await expect(page.locator('.referenceIndex')).toBeVisible();
+  await expect(drawer).toBeHidden();
+});
+
+test('keeps the version and title together in the compact sidebar', async ({ page }) => {
+  for (const prefix of ['/en/v2', '/hi/v2']) {
+    await page.goto(prefix + '/reference');
+    await page.evaluate(() => document.fonts.ready);
+    const source = page.locator('.sidebar .referenceSource');
+    await expect(source.locator('span')).toHaveText('v2.0.0-beta');
+    for (const width of [1041, 1170, 1230, 1231]) {
+      await page.setViewportSize({ width, height: 800 });
+      const wraps = await source.locator('strong, span').evaluateAll((items) =>
+        items
+          .filter((item) => {
+            const style = getComputedStyle(item);
+            const height =
+              item.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+            return height > Math.ceil(parseFloat(style.lineHeight));
+          })
+          .map((item) => item.textContent)
+      );
+      expect(wraps, prefix + ' at ' + width + ' px').toEqual([]);
+    }
+  }
+});

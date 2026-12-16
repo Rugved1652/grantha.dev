@@ -1,24 +1,131 @@
+.sdkTitle,
+.sampleIntro {
+  margin: 18px 0 12px;
+}
+.sdkDirectory a {
+  color: var(--ink);
+  font-weight: 530;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-block: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.sdkDirectory svg {
+  margin-inline-start: auto;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.sdkDirectory a:hover,
+.sdkEndpoint:hover {
+  color: var(--accent-ink);
+}
+.sdkSetup > .resourceCode:first-child {
+  margin: 0;
+}
+.protocolManual {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.protocolManual .trail {
+  flex-wrap: wrap;
+}
+.protocolManual .description {
+  color: var(--body);
+  line-height: 1.65;
+}
+.protocolManual > .description {
+  font-size: 15px;
+}
+.protocolManual :is(.copyLine, .endpoint) code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.protocolManual :is(.copyLine, .endpoint, .trail) .copy {
+  flex-shrink: 0;
+}
+.protocolManual .endpoint {
+  margin-block: 16px;
+  font-size: 13.5px;
+}
+.channelLinks,
+.channelLinks a,
+.directionTitle,
+.messageOptions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.channelLinks {
+  gap: 8px 15px;
+  margin-top: 9px;
+}
+.channelLinks a {
+  font-weight: 550;
+  color: var(--accent-ink);
+  gap: 5px;
+}
+.channelLinks a:hover,
+.protocolManual h3 a:hover,
+.protocolManual h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.channelLinks a,
+.protocolManual [id],
+.protocolManual[id] {
+  scroll-margin-top: calc(var(--header) + 20px);
+}
+.directionTitle {
+  gap: 9px;
+}
+.directionTitle svg {
+  color: var(--accent-ink);
+}
+.directionTitle.received svg {
+  color: var(--success);
+}
+.directionTitle span {
+  background: var(--soft);
+  border-radius: 5px;
+  color: var(--muted);
+  padding: 3px 6px;
+  font: 540 12px var(--mono);
+}
+.messageOptions {
+  margin-top: 16px;
+  gap: 7px;
+}
+.messageOptions button {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 7px;
+  font-weight: 500;
+  color: var(--body);
+  border: 1px solid var(--border);
+  text-align: start;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.messageOptions button:hover {
+  background: var(--soft);
+}
+.messageOptions button[aria-pressed='true'] {
+  color: var(--accent-ink);
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--page));
+  background: var(--accent-soft);
+}
+.protocolManual .schemaBox {
+  margin-top: 14px;
+}
 .protocolAddress,
-.mcpActions,
 .protocolBar,
 .connectionState,
-.frames summary {
+.frames summary,
+.frameFilters {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.protocolAddress {
-  margin-top: 20px;
-}
-.protocolAddress .copyLine {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding-block: 5px;
-}
-.protocolAddress .copyLine code {
-  min-width: 0;
-  overflow-wrap: anywhere;
 }
 .protocolButton {
   height: 40px;
@@ -42,250 +149,293 @@
   cursor: not-allowed;
   opacity: 1;
 }
-.protocolBox,
-.mcpExchange {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 20px;
-  gap: 15px;
-  min-width: 0;
+
+.protocolSandbox > .panel {
+  flex: none;
 }
-.protocolBox {
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  overflow: hidden;
-  gap: 0;
-}
-.protocolInputs,
-.protocolLog {
-  padding: 18px;
-  display: flex;
-  min-width: 0;
-  gap: 13px;
-  flex-direction: column;
+.protocolSandbox .protocolButton:disabled {
+  background: var(--control);
+  color: var(--quiet);
+  box-shadow: inset 0 0 0 1px var(--edge);
 }
 .protocolInputs {
-  border-inline-end: 1px solid var(--line);
+  display: flex;
+  gap: 14px;
+  flex-direction: column;
 }
-.protocolLog {
-  background: var(--side);
-}
-.protocolLog .protocolBar button,
-.protocolEditor button {
-  font-size: 12.5px;
-  min-height: 25px;
-  padding-inline: 5px;
-}
-.protocolBar {
-  font-size: 13px;
+.protocolAddress {
   justify-content: space-between;
-  min-height: 26px;
   flex-wrap: wrap;
 }
-.protocolBar strong {
-  font-weight: 610;
-  color: var(--ink);
+.protocolAddress > div {
+  flex: 1 1 132px;
+  min-width: 0;
 }
-.protocolBar button:not(:disabled):hover {
-  color: var(--accent-ink);
+.protocolAddress code {
+  display: block;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.protocolAddress button {
+  height: 35px;
+  font-size: 12.5px;
+  padding-inline: 12px;
 }
 .connectionState {
-  font-size: 12px;
-  gap: 6px;
+  font-weight: 550;
+  gap: 8px;
 }
 .connectionState::before {
   content: '';
   width: 7px;
   height: 7px;
-  background: var(--muted);
+  background: var(--quiet);
   border-radius: 50%;
 }
 .connectionState[data-live='true'] {
-  color: var(--success);
+  color: var(--green);
 }
 .connectionState[data-live='true']::before {
-  background: var(--success);
+  background: var(--green);
+  box-shadow: 0 0 0 4px #69e2b111;
+}
+.protocolSandbox .rpcVersion,
+.protocolSandbox .rpcAddress {
+  font-size: 12px;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+.rpcAddress {
+  margin-top: -7px;
+}
+.rpcIdentity {
+  display: grid;
+  grid-template-columns: minmax(90px, 35%) minmax(0, 1fr);
+  gap: 10px;
+  color: var(--medium);
+  font: 400 12.5px/1.6 var(--mono);
+  overflow-wrap: anywhere;
+}
+.rpcIdentity code {
+  color: var(--light);
+}
+.rpcResultSource {
+  display: block;
+  padding: 12px 18px 0;
+  color: var(--medium);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.rpcMethod {
+  color: var(--panel-accent);
+}
+.mcpExchange .protocolResult:not([data-error='true']) {
+  color: var(--green);
+  font-size: 12px;
+}
+.protocolSandbox .protocolInputs .sendActions {
+  margin-top: 4px;
+}
+.protocolInputs .sendActions .protocolButton {
+  flex: 1;
+}
+.protocolInputs label + label {
+  margin-top: 0;
+}
+.protocolManual .resourceTitle :is(h2, h3) a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.protocolManual .resourceTitle :is(h2, h3) svg {
+  color: var(--accent-ink);
+  flex: none;
+}
+.protocolManual > .mcpServer {
+  margin-top: 16px;
+}
+.protocolManual > .docsLink {
+  margin-top: 16px;
+}
+.protocolManual .mcpSchema summary {
+  font-weight: 550;
+}
+.protocolManual .resourceJumps:empty {
+  display: none;
+}
+.protocolNote,
+.protocolResult,
+.protocolInputs [role='alert'] {
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.protocolInputs [role='alert'],
+.protocolResult[data-error='true'] {
+  color: var(--red);
+}
+.protocolBar {
+  font-size: 13px;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.protocolBar strong {
+  font-weight: 570;
+  color: var(--light);
+}
+.protocolBar button {
+  min-height: 28px;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: var(--quiet);
+}
+.protocolBar button:not(:disabled):hover,
+.protocolBar button[aria-pressed='true'] {
+  background: var(--separator);
+  color: var(--light);
 }
 .protocolEditor {
-  background: var(--side);
-  border: 1px solid var(--border);
   overflow: hidden;
+  border: 1px solid var(--edge);
+  background: var(--code);
   border-radius: var(--round);
 }
 .protocolEditor:focus-within {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 1px;
+  border-color: var(--panel-accent);
 }
 .protocolEditor .protocolBar {
   padding: 5px 8px 5px 13px;
   gap: 3px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--separator);
+  background: var(--control);
   font: 500 12px var(--mono);
 }
-.protocolEditor .protocolBar span {
+.protocolEditor .protocolBar > span {
   margin-inline-end: auto;
+  color: var(--medium);
 }
-.protocolEditor textarea {
-  color: var(--ink);
+.protocolInputs .protocolEditor textarea {
   display: block;
-  font: 400 13px/1.65 var(--mono);
+  background: var(--code);
+  color: var(--light);
+  font: 400 13px/1.6 var(--mono);
   box-shadow: none;
   margin: 0;
   outline: 0;
-  background: var(--side);
-  width: 100%;
   padding: 11px 14px;
+  border: none;
+  border-radius: 0;
+  height: auto;
+  min-height: calc(5lh + 22px);
+}
+.protocolSandbox .resourceCode {
+  margin: 0;
+  min-width: 0;
+}
+.protocolSandbox .resourceCode .panel {
   border: 0;
   border-radius: 0;
+  box-shadow: none;
+}
+.protocolSandbox .resourceCode .codeBlock {
+  font-size: 12.5px;
+  padding: 14px 17px;
+  max-height: 365px;
 }
 .protocolEmpty {
-  flex: 1;
   display: flex;
-  gap: 11px;
+  gap: 10px;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  min-height: 154px;
-  background: var(--side);
-  border-radius: var(--round);
-  color: var(--muted);
-  padding: 20px 10px;
-  line-height: 1.6;
-  font-size: 13px;
+  min-height: 162px;
+  background: var(--code);
+  color: var(--quiet);
+  padding: 24px 14px;
 }
 .protocolEmpty p {
-  max-width: 28ch;
+  max-width: 30ch;
 }
-.protocolEmpty svg {
-  color: var(--accent-ink);
-}
-.frames {
-  max-height: 405px;
-  overflow: auto;
-  scrollbar-width: thin;
-}
-.frames details {
-  padding: 6px 0;
-  border-top: 1px solid var(--line);
-}
-.frames summary {
-  min-height: 32px;
-  font-size: 12px;
-}
+.protocolEmpty svg,
 .frames summary svg {
-  color: var(--accent-ink);
-  flex-shrink: 0;
+  color: var(--panel-accent);
 }
-.frames summary code {
-  color: var(--ink);
-  font-size: 12.5px;
+.protocolLog > .protocolBar,
+.mcpExchange > .protocolBar {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--separator);
 }
-.frames summary span {
-  margin-inline-start: auto;
-  white-space: nowrap;
-  color: var(--success);
+.protocolLog strong {
+  margin-inline-end: auto;
 }
-.frames .resourceCode {
-  margin-block: 4px 7px;
+.protocolLog strong span {
+  color: var(--quiet);
+  font: 480 12px var(--mono);
+  margin-inline-start: 5px;
 }
-.frames .resourceCode .codeBlock {
-  max-height: 226px;
-}
-.mcpActions {
-  align-items: flex-end;
-  margin-top: 18px;
+.frameFilters {
+  gap: 2px;
   flex-wrap: wrap;
 }
-.mcpActions label {
-  display: grid;
-  flex: 1 1 160px;
-  gap: 6px;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 530;
-  min-width: 0;
-}
-.mcpActions :is(.vayuSelect, input) {
-  font: 400 13px var(--mono);
-  color: var(--ink);
-  background: var(--page);
-  border: 1px solid var(--border);
-  border-radius: var(--round);
-  height: 40px;
-  width: 100%;
-  min-width: 0;
-  padding: 8px 11px;
-  direction: ltr;
-}
-.mcpExchange .protocolEmpty {
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
-}
-.mcpExchange .resourceCode {
-  margin: 0;
-  min-width: 0;
-}
-.mcpExchange .panel {
-  background: var(--code);
-}
-.mcpExchange .resourceCodeHead {
-  background: var(--panel);
-}
-.mcpExchange .codeBlock {
-  max-height: 305px;
+.frames {
   overflow: auto;
+  max-height: min(51vh, 475px);
+  scrollbar-width: thin;
 }
-.protocolResult:not(:empty),
-.resourceCard [role='alert'] {
-  font-size: 13px;
-  margin-top: 10px;
+.frames details + details {
+  border-top: 1px solid var(--separator);
 }
-.resourceCard [role='alert'] {
-  color: var(--danger);
+.frames summary {
+  background: var(--panel);
+  padding: 10px 16px;
+  font: 500 12px/1.6 var(--mono);
+  flex-wrap: wrap;
+  gap: 6px 11px;
 }
-.protocolBox .resourceCode .codeBlock,
-.mcpExchange .codeBlock {
-  font-size: 12px;
-  line-height: 1.6;
-  padding: 13px 14px;
+.frames summary:hover {
+  background: var(--control);
 }
-@media (max-width: 1010px) and (min-width: 901px), (max-width: 720px) {
-  .protocolBox,
-  .mcpExchange {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .protocolInputs {
-    border-inline-end: 0;
-    border-bottom: 1px solid var(--line);
-  }
+.frames code {
+  margin-inline-end: auto;
+  overflow-wrap: anywhere;
+}
+.frames span,
+.frames time {
+  color: var(--quiet);
+  font-size: 11.5px;
+}
+.frames .elapsed,
+.frames [data-direction='in'] summary svg {
+  color: var(--green);
+}
+.frames .resourceCodeHead {
+  background: var(--code);
+  padding-block: 4px;
+}
+.frames .resourceCode .codeBlock {
+  max-height: 245px;
 }
 @media (max-width: 540px) {
-  .protocolAddress,
-  .mcpActions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .protocolAddress .copyLine,
-  .mcpActions label {
-    flex: auto;
-  }
-  .protocolInputs,
-  .protocolLog {
-    padding: 12px;
-  }
-  .mcpSandbox.resourceCard {
-    padding: 13px;
-  }
-  .mcpActions label,
-  .mcpActions input,
-  .protocolEditor textarea {
+  .protocolInputs .protocolEditor textarea {
     font-size: 16px;
   }
-  .protocolBox .resourceCode .codeBlock,
-  .mcpExchange .codeBlock {
+  .protocolSandbox .playTabs {
+    gap: 12px;
+    padding-inline: 12px;
+  }
+  .protocolSandbox .resourceCode .codeBlock {
+    padding: 12px 11px;
     font-size: 12px;
-    padding: 11px 9px;
+  }
+  .protocolLog > .protocolBar {
+    padding: 9px 12px;
   }
 }
 

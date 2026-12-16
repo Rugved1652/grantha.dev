@@ -245,7 +245,8 @@
   border-bottom: 1px solid var(--separator);
   background: var(--panel);
 }
-.responseTitle h3 {
+.responseTitle h2 {
+  margin: 0;
   font-size: 13px;
   font-weight: 570;
 }
@@ -464,13 +465,19 @@
   border: 1px solid var(--edge);
   max-height: 92dvh;
 }
-.expanded .playground {
+.expanded > .playground {
   gap: 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.expanded > .playground > .request:only-child {
+  grid-column: 1 / -1;
 }
 .expanded .panel {
   border-radius: 0;
   border: 0;
+}
+#playground > .playground .expandedPath {
+  display: none;
 }
 .expandedPath {
   margin: 14px 0;
@@ -516,7 +523,7 @@
   }
 }
 @media (max-width: 800px) {
-  .expanded .playground {
+  .expanded > .playground {
     grid-template-columns: minmax(0, 1fr);
   }
   .expanded .panel {

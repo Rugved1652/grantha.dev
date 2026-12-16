@@ -1,5 +1,6 @@
 import type { SocketChannel } from '@/Types/resources.types';
-import { list, object, str } from './values';
+import { list, object, str, type Node } from './values';
+import { jsonContract } from './schema';
 
 // x-websockets is an optional Grantha extension. Reject credentials,
 // non-WebSocket protocols and network-path references before rendering.
@@ -20,18 +21,21 @@ export const socketUrl = (input: string, origin = '') => {
   }
 };
 
-export const readChannels = (input: unknown): SocketChannel[] =>
+export const readChannels = (input: unknown, document: Node = {}): SocketChannel[] =>
   list(input).flatMap((entry, index) => {
     const channel = object(entry);
     const name = str(channel.name);
     const url = socketUrl(str(channel.url));
     if (!url || !name) return [];
-    const messages = list(channel.messages).flatMap((raw) => {
+    const messages = list(channel.messages).flatMap((raw, sourceIndex) => {
       const item = object(raw);
       const title = str(item.title);
-      if (!title || item.example === undefined) return [];
-      return [{ title, json: JSON.stringify(item.example, null, 2) }];
+      if (!title) return [];
+      const { json, schema } = jsonContract(item.schema, item.example, document, true);
+      if (!json) return [];
+      return [{ sourceIndex, title, description: str(item.description), json, schema }];
     });
+    const incoming = jsonContract(channel.incomingSchema, channel.incoming, document, false);
     return [
       {
         index,
@@ -40,7 +44,8 @@ export const readChannels = (input: unknown): SocketChannel[] =>
         title: str(channel.title) || name,
         description: str(channel.description),
         messages,
-        incoming: JSON.stringify(channel.incoming, null, 2),
+        incoming: incoming.json,
+        incomingSchema: incoming.schema,
       },
     ];
   });

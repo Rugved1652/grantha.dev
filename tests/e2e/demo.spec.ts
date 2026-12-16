@@ -42,7 +42,7 @@ test('shows the full tour and sends a webhook from the mobile landing page', asy
   expect(await tabs.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
   await noOverflow(page);
   await page.locator('.demoLinks a[href="/websockets"]').click();
-  await expect(page.locator('h1')).toHaveText('WebSockets');
+  await expect(page.locator('h1')).toHaveText('WebSocket reference');
 });
 
 test('edits the reference in MDX, previews the webhook and authorizes only the public demo request', async ({
@@ -108,9 +108,10 @@ test('keeps the active MDX guide, API endpoint, links and search index aligned a
   await expect(page.locator('.guide a[href="/hi/v2/websockets"]')).toBeVisible();
   await expect(page.locator('.top nav a').first()).toHaveAttribute(
     'href',
-    '/hi/v2/guides/quickstart'
+    '/hi/v2/guides/introduction'
   );
-  await expect(page.locator('.top nav a').last()).toHaveAttribute('href', '/hi/v2/reference');
+  await expect(page.locator('.top nav a').nth(1)).toHaveAttribute('href', '/hi/v2/reference');
+  await expect(page.locator('.top nav a').last()).toHaveAttribute('href', '/hi/v2/specification');
   const sent = page.waitForResponse('**/sandbox/v2/webhooks/test');
   await button(page, 'अनुरोध भेजें').click();
   expect((await sent).status()).toBe(202);
@@ -155,10 +156,10 @@ test('opens a WebSocket only on request, validates frames and follows the select
   await expect(page.locator('.protocolLog')).toContainText('Connect and send a message');
   await expect(page.locator('select')).toHaveCount(0);
   await page.getByRole('link', { name: 'View in OpenAPI' }).click();
-  await expect(page.locator('.definition h2')).toHaveText('Workspace events');
+  await expect(page.locator('.previewResult h2')).toHaveText('Workspace events');
   await expect(page).toHaveURL(/\/specification#\/x-websockets\/0$/);
   await page.reload();
-  await expect(page.locator('.definition h2')).toHaveText('Workspace events');
+  await expect(page.locator('.previewResult h2')).toHaveText('Workspace events');
 });
 
 test('runs MCP tools, reports missing users, reads resources and formats the JSON-RPC exchange', async ({

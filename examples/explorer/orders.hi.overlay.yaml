@@ -1,0 +1,32 @@
+overlay: 1.0.0
+info: { title: Orders in Hindi, version: 1.0.0 }
+actions:
+  - target: $.info
+    update:
+      title: ऑर्डर API
+      description: ऑर्डर दें और उसकी डिलीवरी की स्थिति देखें।
+  - target: $.paths['/orders'].post
+    update:
+      summary: ऑर्डर दें
+      description: किसी उत्पाद के लिए स्टॉक आरक्षित करें और ऑर्डर नंबर पाएँ।
+  - target: $.paths['/orders'].post.responses['201']
+    update:
+      description: ऑर्डर दर्ज हो गया।
+  - target: $.paths['/orders'].post.responses['409']
+    update:
+      description: पर्याप्त स्टॉक नहीं है।
+  - target: $.paths['/orders/{orderId}'].get
+    update:
+      summary: डिलीवरी की स्थिति देखें
+  - target: $.paths['/orders/{orderId}'].get.parameters[0]
+    update:
+      description: पुष्टि के समय मिला ऑर्डर नंबर।
+  - target: $.paths['/orders/{orderId}'].get.responses['200']
+    update:
+      description: ऑर्डर की मौजूदा स्थिति।
+  - target: $.paths['/orders/{orderId}'].get.responses['404']
+    update:
+      description: इस नंबर का कोई ऑर्डर नहीं मिला।
+  - target: $.components.securitySchemes.StoreKey
+    update:
+      description: आपके ऐप को जारी की गई स्टोर कुंजी।
